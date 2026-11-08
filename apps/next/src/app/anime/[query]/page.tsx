@@ -1,7 +1,7 @@
-import '~/styles/pages/anime-page.scss';
+import './styles.scss';
 
 import { Metadata } from 'next';
-import { cache, Suspense } from 'react';
+import { Suspense } from 'react';
 import { headers } from 'next/headers';
 import Link from 'next/link';
 import Skeleton from 'react-loading-skeleton';
@@ -11,7 +11,7 @@ import Routes from '~/routes';
 import AnimeItem from '~/shared/components/AnimeItem';
 import Carousel from '~/shared/components/Carousel';
 import StyledImage from '~/shared/components/styled/StyledImage';
-import API from '~/shared/lib/api';
+import { getCachedAnime } from '~/shared/lib/cached-api';
 import { IAnimePageParams, IAnimePageSearchParams, IRSCProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';
@@ -23,21 +23,6 @@ import WatchCheckMobile from './_components/WatchCheckMobile';
 import WatchDetail from './_components/WatchDetail';
 import WatchEditLibs from './_components/WatchEditLibs';
 import { WatchRating, WatchSectionLabel } from './_components/WatchUI';
-
-
-
-
-const getCachedAnime = cache(async (query: string) => {
-  return await API.Anime.getAnime({
-    params: {
-      qr: query
-    },
-    searchParams: {
-      is_extended: true,
-      get_episodes: true,
-    }
-  });
-});
 
 
 

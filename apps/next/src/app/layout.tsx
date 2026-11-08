@@ -1,6 +1,5 @@
 import '~/styles/_main.scss';
 
-import axios from 'axios';
 import { Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
 import { ToastContainer } from 'react-toastify';
@@ -70,10 +69,12 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
     }
   }
 
-  // Ping API
+  // Check API's health
   if (!authToken) {
     try {
-      await axios.options(`${conf.variables.api_url}/ping`);
+      const res = await fetch(`${conf.variables.api_url}/healthcheck`);
+      if (!res.ok) throw new Error('API is not healthy');
+
       isServerAlive = true;
     } catch (e) { /*  */ }
   }

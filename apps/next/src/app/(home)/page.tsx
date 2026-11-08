@@ -1,9 +1,5 @@
-import '~/styles/pages/home-page.scss';
+import './styles.scss';
 
-import Link from 'next/link';
-
-import conf from '~/conf';
-import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
 import StyledIcon from '~/shared/components/styled/StyledIcon';
 import API from '~/shared/lib/api';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
@@ -41,12 +37,12 @@ export default async function HomePageRSC() {
     </div> */}
 
     {/* Updated recently */}
-    <div className="wrapper gap-[32px]">
+    {/* <div className="wrapper gap-[32px]">
       {feed.updated_recently.length > 0 && <HomeCategory label="Оновлено нещодавно" icon={<StyledIcon icon="Schedule" size={32} color="#fff" className="max-md:w-[24x] max-md:h-[24px]" />} animes={feed.updated_recently} />}
-    </div>
+    </div> */}
 
     {/* Telegram advertisment */}
-    <div className="wrapper !flex-row gap-[60px] py-[60px] !px-[16px] items-center !my-[60px] max-md:!flex-col">
+    {/* <div className="wrapper !flex-row gap-[60px] py-[60px] !px-[16px] items-center !my-[60px] max-md:!flex-col">
       <IcoNekomiLogoWhite width={256} height={256} className="shrink-0 max-md:w-[128px] max-md:h-[128px]" fill="#fff" />
 
       <div className="flex flex-col gap-[24px]">
@@ -61,7 +57,7 @@ export default async function HomePageRSC() {
           </Link>
         </div>
       </div>
-    </div>
+    </div> */}
 
     {/* Hight rate */}
     <div className="wrapper gap-[32px]">

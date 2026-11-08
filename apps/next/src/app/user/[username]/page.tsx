@@ -1,7 +1,6 @@
-import '~/styles/pages/user-page.scss';
+import './styles.scss';
 
 import { Metadata } from 'next';
-import { cache } from 'react';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
@@ -9,27 +8,14 @@ import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';
-import API from '~/shared/lib/api';
 import { TUserLib } from '~/shared/lib/api/api-types';
+import { getCachedUser } from '~/shared/lib/cached-api';
 import { IRSCProps, IUserPageProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
 
 import { UserLibItem, UserTitle } from './_components/UserUI';
-
-
-
-const getCachedUser = cache(async (query: string) => {
-  return await API.User.getUserByQuery({
-    params: {
-      qr: query
-    },
-    searchParams: {
-      is_extended: true
-    }
-  });
-});
 
 
 
