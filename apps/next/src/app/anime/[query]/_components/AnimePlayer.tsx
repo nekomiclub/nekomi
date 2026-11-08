@@ -282,7 +282,7 @@ const AnimePlayer: FC<IProps> = (props) => {
       <div className="ap-player">
         <div className="ap-player-video_layer" ref={videoRef}>
           {/* Mobile settings */}
-          <MediaQuery maxWidth={conf.vars.breakpoints.breakLG}>
+          <MediaQuery maxWidth={conf.variables.breakpoints.breakLG}>
             <div className="wrapper ap-player-video-settings">
               <div className="ap-player-video-settings_group">
                 <AnimePlayerGroupTitle icon="Movie" title="Плеер:" size="h3" />
@@ -302,14 +302,14 @@ const AnimePlayer: FC<IProps> = (props) => {
           </div>
 
           {/* Mid-size episodes under player */}
-          <MediaQuery maxWidth={conf.vars.breakpoints.breakXXL - 1}>
+          <MediaQuery maxWidth={conf.variables.breakpoints.breakXXL - 1}>
             <AnimePLayerEpisodesList className="ap-player-video_episodes" />
           </MediaQuery>
         </div>
 
         {/* Settings */}
         <article className="ap-player_settings" ref={settingsRef}>
-          <MediaQuery minWidth={conf.vars.breakpoints.breakLG}>
+          <MediaQuery minWidth={conf.variables.breakpoints.breakLG}>
             <div className="ap-player_preferences">
               {/* Player select */}
               <div className="ap-player-selectProvider">
@@ -339,19 +339,19 @@ const AnimePlayer: FC<IProps> = (props) => {
       </div>
 
       {/* Mobile next episode */}
-      <MediaQuery maxWidth={conf.vars.breakpoints.breakLG}>
+      <MediaQuery maxWidth={conf.variables.breakpoints.breakLG}>
         <div className="wrapper">
           <AnimePlayerNextEpisode style="mobile" />
         </div>
       </MediaQuery>
 
       {/* Desktop episodes list */}
-      <MediaQuery minWidth={conf.vars.breakpoints.breakXXL}>
+      <MediaQuery minWidth={conf.variables.breakpoints.breakXXL}>
         <AnimePLayerEpisodesList />
       </MediaQuery>
 
       {/* Mobile episodes list */}
-      <MediaQuery maxWidth={conf.vars.breakpoints.breakLG}>
+      <MediaQuery maxWidth={conf.variables.breakpoints.breakLG}>
         <AnimePLayerEpisodesList />
       </MediaQuery>
     </section>

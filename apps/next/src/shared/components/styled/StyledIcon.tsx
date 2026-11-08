@@ -1,6 +1,6 @@
 'use client';
 
-import { ComponentType, FC, lazy, Suspense, SVGProps } from 'react';
+import { ComponentType, FC, lazy, Suspense, SVGProps, useMemo } from 'react';
 import TMaterialSymbolName from '@nekomi/icons/types';
 
 
@@ -29,13 +29,21 @@ const getIcon = (icon: TMaterialSymbolName) =>
 
 const iconCache = new Map<string, ComponentType<SVGProps<SVGSVGElement>>>();
 
-const StyledIcon: FC<IProps> = ({ icon, ...props }) => {
-  let Icon = iconCache.get(icon);
 
-  if (!Icon) {
-    Icon = getIcon(icon);
-    iconCache.set(icon, Icon);
-  }
+
+const StyledIcon: FC<IProps> = ({ icon, ...props }) => {
+  let Icon = useMemo(() => {
+    let Icon = iconCache.get(icon);
+
+    if (!Icon) {
+      Icon = getIcon(icon);
+      iconCache.set(icon, Icon);
+    }
+
+    return Icon;
+  }, [icon]);
+
+
 
   return (
     <Suspense fallback={null}>

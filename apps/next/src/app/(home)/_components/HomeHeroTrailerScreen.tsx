@@ -86,7 +86,7 @@ const HomeHeroTrailerScreen: FC<IProps> = (props) => {
   return <>
     {/* Trailer */}
     <div className="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-black">
-      {props.hero.video && <video src={props.hero.video} muted controls={false} ref={videoRef} preload="metadata" className="absolute top-0 left-0 w-full h-full object-cover" />}
+      {props.hero.video && <video src={props.hero.video} muted controls={false} ref={videoRef} preload="auto" playsInline className="absolute top-0 left-0 w-full h-full object-cover" />}
       <div className="absolute top-0 left-0 w-full h-full block z-[2]" style={{ background: 'linear-gradient(180deg, rgba(18, 18, 18, 0), rgba(18, 18, 18, .5))' }}></div>
 
       {/* Loading */}

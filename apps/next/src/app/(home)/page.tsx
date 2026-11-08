@@ -55,7 +55,7 @@ export default async function HomePageRSC() {
         </div>
 
         <div className="flex flex-col gap-[8px] w-fit max-[650px]:w-full">
-          <Link href={conf.URL.telegram} target="_blank" className="px-[16px] py-[16px] rounded-[2px] bg-dark-medium border border-dark-light flex items-center justify-center gap-[16px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light active:scale-[.95]">
+          <Link href={conf.variables.telegram_channel} target="_blank" className="px-[16px] py-[16px] rounded-[2px] bg-dark-medium border border-dark-light flex items-center justify-center gap-[16px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light active:scale-[.95]">
             <StyledIcon icon="Ungroup" size={24} color="#fff" />
             <p className="text-white text-[24px] uppercase max-[650px]:text-[16px] ">підписатися</p>
           </Link>

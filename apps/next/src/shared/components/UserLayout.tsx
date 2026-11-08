@@ -4,7 +4,6 @@ import { FC, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { conf } from '~/conf';
 import Routes from '~/routes';
 import { useAppDispatch, useAppSelector } from '~/shared/hooks/redux';
 import API from '~/shared/lib/api';
@@ -84,7 +83,7 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
 
 
   function copyLink() {
-    copyToClipboard(`${conf.URL.nekomiSite}${pathname}`);
+    copyToClipboard(window.location.href);
     setIsLinkCopied(true);
 
     NotifySuccess({ title: 'Copied!', message: 'Посилання на команду скопійовано в буфер обміну' });

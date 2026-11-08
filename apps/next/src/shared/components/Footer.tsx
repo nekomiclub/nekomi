@@ -21,7 +21,7 @@ const Footer: FC = () => {
 
       <ul className="h-[50px] flex items-center gap-y-[8px] gap-[32px] flex-wrap max-2xl:h-auto">
         <li>
-          <Link href={conf.URL.nekomiRepository} className="cui-footer-link">
+          <Link href={conf.variables.github_repository} className="cui-footer-link">
             <StyledIcon icon="CodeBlocks" size={20} color="#fff" />
             <p className="text-white ">Вихідний код</p>
           </Link>
@@ -44,7 +44,7 @@ const Footer: FC = () => {
 
       <ul className="h-[50px] flex justify-center items-center gap-[16px]">
         <li>
-          <Link href={conf.URL.telegram} className="cui-footer-social">
+          <Link href={conf.variables.telegram_channel} className="cui-footer-social">
             <IcoSocialTelegram width={32} height={32} fill="#fff" />
           </Link>
         </li>

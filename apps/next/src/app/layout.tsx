@@ -73,7 +73,7 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
   // Ping API
   if (!authToken) {
     try {
-      await axios.options(`${conf.URL.nekomiApi}/ping`);
+      await axios.options(`${conf.variables.api_url}/ping`);
       isServerAlive = true;
     } catch (e) { /*  */ }
   }

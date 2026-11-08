@@ -5,7 +5,7 @@ import { AxiosError } from 'axios';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import conf, { IsDevelopment } from '~/conf';
+import conf, { isDevelopment } from '~/conf';
 
 import { NotifyError } from './nofity/NotifyStatus';
 import StyledButton from './styled/StyledButton';
@@ -19,7 +19,7 @@ interface IErrorWentWrongProps {
 
 export function HandleClientError(e: unknown) {
   if (e instanceof AxiosError) {
-    if (IsDevelopment) console.error(e);
+    if (isDevelopment) console.error(e);
 
     NotifyError({ message: e.response?.data?.message ?? e.message, title: `HTTP - ${e.status ?? e.code}` });
   } else {
@@ -44,7 +44,7 @@ export const ErrorNoConnection: FC<IErrorNoConnectionProps> = (props) => {
       {props.code && <StyledXS text={props.code} color="text-muted" center />}
     </div>
 
-    <Link href={conf.URL.telegramChat} target="_blank">
+    <Link href={conf.variables.telegram_channel} target="_blank">
       <StyledButton as="div" text="Повідомити про проблему" color="secondary" iconLeading="EmergencyHome" />
     </Link>
   </div>;
@@ -85,7 +85,7 @@ export const ErrorWentWrong: FC<IErrorWentWrongProps> = (props) => {
     <div className="flex items-center gap-2">
       <StyledButton text="Спробувати ще раз" color="primary" iconLeading="Refresh" onClick={refreshPage} />
 
-      <Link href={conf.URL.telegramChat} target="_blank">
+      <Link href={conf.variables.telegram_channel} target="_blank">
         <StyledButton as="div" text="Повідомити про помилку" color="secondary" iconLeading="EmergencyHome" />
       </Link>
     </div>

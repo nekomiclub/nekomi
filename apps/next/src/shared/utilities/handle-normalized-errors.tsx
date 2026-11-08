@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import { IsDevelopment, IsProduction } from '~/conf';
+import { isDevelopment, isProduction } from '~/conf';
 import { ErrorNoConnection, ErrorWentWrong } from '~/shared/components/Errors';
 import { NotifyError } from '~/shared/components/nofity/NotifyStatus';
 import { NoConnectionTypeErrorCodes, NotFoundErrorStatuses } from '~/shared/types/types';
@@ -17,7 +17,7 @@ import { NormalizedErrorType } from './normalize-error';
  * Emit server log on fatal errors (>=500) only in production mode
  */
 export async function HandleServerNormalizedError(e: NormalizedErrorType) {
-  if (IsDevelopment) console.error(e);
+  if (isDevelopment) console.error(e);
 
   // Handle no connection errors
   if (e.code && NoConnectionTypeErrorCodes.includes(e.code)) {
@@ -31,7 +31,7 @@ export async function HandleServerNormalizedError(e: NormalizedErrorType) {
 
   // Handle server errors
   if (e.status && e.status >= 500) {
-    if (IsProduction) console.error(e);
+    if (isProduction) console.error(e);
 
     return <ErrorWentWrong code={e.code} />;
   }

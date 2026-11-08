@@ -39,13 +39,13 @@ export const ReportModal: FC = (props) => {
       </div>
 
       <div className="flex gap-[8px]">
-        <Link href={conf.URL.telegram} target="_blank" className="p-[16px] w-full bg-dark-medium rounded-[2px] border border-dark-light flex flex-col items-center gap-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
+        <Link href={conf.variables.telegram_channel} target="_blank" className="p-[16px] w-full bg-dark-medium rounded-[2px] border border-dark-light flex flex-col items-center gap-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
           <IcoSocialTelegram width={64} height={64} fill="#fff" />
 
           <p className="text-white text-center ">Написати в телеграм</p>
         </Link>
 
-        <Link href={`${conf.URL.nekomiRepository}/issues`} target="_blank" className="p-[16px] w-full bg-dark-medium rounded-[2px] border border-dark-light flex flex-col items-center gap-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
+        <Link href={`${conf.variables.github_repository_client}/issues`} target="_blank" className="p-[16px] w-full bg-dark-medium rounded-[2px] border border-dark-light flex flex-col items-center gap-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
           <IcoSocialGithub width={64} height={64} fill="#fff" />
 
           <p className="text-white text-center ">Створити issue на гітхаб</p>

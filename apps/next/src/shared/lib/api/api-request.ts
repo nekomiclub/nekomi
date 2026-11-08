@@ -60,7 +60,7 @@ export default async function APIRequest<TSchema>(url: string, payload: APIReque
     Log.debug(`[api]: Request ${schema.method.toUpperCase()} ${finalUrl}. traceId=${traceId}`);
 
     // Execute the request
-    const request = await fetch(`${conf.URL.nekomiApi}${finalUrl}`, {
+    const request = await fetch(`${conf.variables.api_url}${finalUrl}`, {
       method: schema.method.toUpperCase(),
       headers,
       body: payload.body ? JSON.stringify(payload.body) : undefined,

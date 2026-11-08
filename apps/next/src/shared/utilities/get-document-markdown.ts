@@ -17,7 +17,7 @@ const DocumentMarkdownLinkMap: Record<DocumentMarkdownNameType, string> = {
 
 
 /** Get server-side document markdown text */
-export const getServerDocumentMarkdown = async (name: DocumentMarkdownNameType) => fs.readFileSync(path.resolve(`public/docs/${name}`))
+export const getDocumentMarkdown = async (name: DocumentMarkdownNameType) => fs.readFileSync(path.resolve(`public/docs/${name}`))
   .toString()
   .replaceAll('<br />', '\n') // Replcae br tags with new line
   .replaceAll(/\]\(\.\/([^)]*\.md)\)/g, (_, path) => `](${DocumentMarkdownLinkMap[path]})`); // Replace local md files with exist urls

@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 import { ILegalPagesQueryParams, IRSCProps } from '~/shared/types/PagesParams';
-import { getServerDocumentMarkdown } from '~/shared/utilities/server-utils';
+import { getDocumentMarkdown } from '~/shared/utilities/get-document-markdown';
 import siteMetadata from '~/shared/utilities/site-metadata';
 
 import LegalMarkdown from '../_components/LegalMarkdown';
@@ -33,7 +33,7 @@ export default async function PrivacyPolicyRSC(props: PageParamsType) {
   let { lang } = await props.searchParams;
   if (!lang) lang = 'uk';
 
-  const markdown = await getServerDocumentMarkdown(lang === 'uk' ? 'privacy_policy.uk.md' : 'privacy_policy.md');
+  const markdown = await getDocumentMarkdown(lang === 'uk' ? 'privacy_policy.uk.md' : 'privacy_policy.md');
 
   return <LegalWrapper>
     <LegalHeader />

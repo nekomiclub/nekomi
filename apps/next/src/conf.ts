@@ -1,20 +1,13 @@
 import { initializeApp } from 'firebase/app';
 
-
-
-export const IsDevelopment = process.env.NODE_ENV === 'development';
-export const IsProduction = process.env.NODE_ENV === 'production';
+import env from './shared/utilities/env';
 
 
 
-/** @deprecated */
-const env = {
-  API_KEY_SK: String(process.env['API_KEY_SK']),
+export const isDevelopment = process.env.NODE_ENV === 'development';
+export const isProduction = process.env.NODE_ENV === 'production';
 
-  NEXT_PUBLIC_NEKOMI_API_URL: String(process.env['NEXT_PUBLIC_NEKOMI_API_URL']),
-  NEXT_PUBLIC_TELEGRAM_BOT_URL: String(process.env['NEXT_PUBLIC_TELEGRAM_BOT_URL']),
-  NEXT_PUBLIC_NEKOMI_NEXTJS_URL: String(process.env['NEXT_PUBLIC_NEKOMI_NEXTJS_URL']),
-};
+
 
 export const firebaseApp = initializeApp({
   apiKey: 'AIzaSyD0w3_nOwF59xSx4Ey7yJRbhBxBqGkV4-g',
@@ -29,23 +22,15 @@ export const firebaseApp = initializeApp({
 
 export const conf = {
   domain: 'nekomi.club',
-  env,
-  /** @deprecated */
-  URL: {
-    nekomiRepository: 'https://github.com/nekomiclub/nekomi',
-    nekomiSite: env.NEXT_PUBLIC_NEKOMI_NEXTJS_URL,
-    nekomiApi: env.NEXT_PUBLIC_NEKOMI_API_URL,
-
-    telegram: 'https://t.me/nekomiclub',
-    telegramChat: 'https://t.me/nekomiclub',
-    telegramBot: env.NEXT_PUBLIC_TELEGRAM_BOT_URL,
-    discord: 'https://discord.gg/UmDfKTpsh5',
-    discordCreateTicket: 'https://discord.gg/ZXEHQjevEw',
-    tiktok: 'https://tiktok.com/@nekomiclub'
-  },
-  vars: {
+  variables: {
     authorization_cookie_name: 'nekomi:auth',
 
+    api_url: env('NEXT_PUBLIC_NEKOMI_API_URL'),
+    github_repository: 'https://github.com/nekomiclub',
+    github_repository_client: 'https://github.com/nekomiclub/nekomi',
+    telegram_channel: 'https://t.me/nekomiclub',
+
+    /** @deprecated rework to css media queries */
     breakpoints: {
       breakSM: 640,
       breakMD: 768,

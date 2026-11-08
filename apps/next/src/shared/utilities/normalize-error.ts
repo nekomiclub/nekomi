@@ -3,7 +3,7 @@
 import { AxiosError } from 'axios';
 import z, { ZodError } from 'zod';
 
-import { IsDevelopment } from '~/conf';
+import { isDevelopment } from '~/conf';
 import { BaseResponseSchema } from '~/shared/lib/api/routes/@generated.schema';
 
 import Log from './console-utils';
@@ -70,7 +70,7 @@ export default async function normalizeError(e: any, traceId?: string): Promise<
     if (response.success) {
       const data = response.data;
 
-      if (IsDevelopment) console.log(e);
+      if (isDevelopment) console.log(e);
       Log.error(`[AxiosError]: ❌ Internal Client Error: Response failed with valid basic data structure: "${data.message ?? e.message}". traceId=${traceId}`, JSON.stringify(data.error, null, 2));
 
       return {
@@ -110,7 +110,7 @@ export default async function normalizeError(e: any, traceId?: string): Promise<
       const data = response.data;
 
       Log.error(`[FetchError]: ❌ Internal Client Error: Response failed with valid basic data structure: "${data.message ?? e.statusText}". traceId=${traceId}`, JSON.stringify(data.error, null, 2));
-      if (IsDevelopment) console.error(e, response.data);
+      if (isDevelopment) console.error(e, response.data);
 
       return {
         traceId,
