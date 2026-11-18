@@ -11,6 +11,7 @@ import { StyledM, StyledTextFontType } from './StyledText';
 
 
 
+/** @deprecated */
 export interface IStyledButtonProps {
   text?: string
   iconProps?: IMaterialSymbolProps
@@ -51,6 +52,7 @@ export interface IStyledButtonProps {
 
 
 
+/** @deprecated */
 const StyledButton: FC<IStyledButtonProps> = (props) => {
   const color = props.disabled ? 'default' : props.color ?? 'default';
   const Tag: keyof JSX.IntrinsicElements = props.as ?? 'button';

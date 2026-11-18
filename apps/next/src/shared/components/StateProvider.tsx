@@ -51,7 +51,7 @@ const StateProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
 
         {children}
       </PopupLayer>
-    </BProgress>;
+    </BProgress>
   </Provider>;
 };
 

@@ -1,0 +1,71 @@
+@use "./tokens.scss" as *;
+
+// Widgets must be prefixed with nkw
+
+.nkw-nav {
+  &-header {
+    $border-color: #{$colors-dark-800};
+
+    display: block;
+    position: sticky;
+    inset: 0;
+    z-index: 5;
+    transition: 0.2s ease-in-out;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 $spacings-spacing-100;
+    border-bottom: 1px solid $border-color;
+
+    &--scrolled {
+      top: $spacings-spacing-100;
+      border-bottom-color: transparent;
+    }
+
+    &-content {
+      padding: 0 $spacings-spacing-100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacings-spacing-100;
+      width: 100%;
+      height: $header-height;
+      background: transparent;
+      transition: 0.1s ease-in-out;
+      border: 1px solid transparent;
+      border-radius: $radius-radius-025;
+
+      &--scrolled {
+        background: $colors-dark-950;
+        border-color: $border-color;
+      }
+    }
+
+    &-user {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-200;
+    }
+
+    &-search {
+      padding: $spacings-spacing-050 $spacings-spacing-100;
+      border-radius: $spacings-spacing-012;
+      background: $colors-dark-950;
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      border: 1px solid $colors-dark-800;
+      max-width: 400px;
+      width: 100%;
+      transition: 0.1s ease-in-out;
+
+      &:hover {
+        background: $colors-dark-900;
+      }
+
+      &_title {
+        color: $colors-text-muted;
+      }
+    }
+  }
+}

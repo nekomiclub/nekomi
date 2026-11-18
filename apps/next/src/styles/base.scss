@@ -1,4 +1,7 @@
+@use "./tokens.scss" as *;
 @use "~/styles/variables-old.scss" as *;
+
+// Base styles must be prefixed with nkb
 
 * {
   &::-webkit-scrollbar {
