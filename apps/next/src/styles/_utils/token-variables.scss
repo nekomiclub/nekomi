@@ -1,0 +1,11 @@
+@use "sass:meta";
+@use "../tokens.scss";
+
+// Generate css variables from scss tokens
+:root {
+  $token-map: meta.module-variables("tokens");
+
+  @each $name, $value in $token-map {
+    --#{$name}: #{$value};
+  }
+}

@@ -31,6 +31,9 @@
       "~/assets/*": [
         "./src/assets/*"
       ],
+      "~/tokens": [
+        "./src/styles/tokens.scss"
+      ]
     }
   },
   "include": [

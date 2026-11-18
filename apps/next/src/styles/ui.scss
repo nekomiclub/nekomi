@@ -1,4 +1,4 @@
-@use "./variables.scss" as *;
+@use "~/styles/variables-old.scss" as *;
 
 .ui {
   &-buttonJam {
@@ -159,6 +159,10 @@ $sizes: 10, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64;
 
 @function rem($px) {
   @return calc($px / 16) + rem;
+}
+
+* {
+  font-family: var(--font-manrope);
 }
 
 .ui-typo {

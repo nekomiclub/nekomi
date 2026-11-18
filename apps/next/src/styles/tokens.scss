@@ -1,0 +1,60 @@
+/*
+
+  * Notes
+
+  Variables defined in this file will be compiled in css variables by "token-variables.scss". Changing scss variable will cause cumulative css variable update.
+
+*/
+
+// =============================================================================
+// COLORS
+// =============================================================================
+$colors-accent-600: #f73b43;
+$colors-border: #404040;
+$colors-brand-400: #ff646b;
+$colors-brand-500: #ff464e;
+$colors-brand-500-10: rgba($colors-brand-500, 0.1);
+$colors-brand-500-20: rgba($colors-brand-500, 0.2);
+$colors-brand-500-50: rgba($colors-brand-500, 0.5);
+$colors-dark-700: #404040;
+$colors-dark-800: #272727;
+$colors-dark-900: #1a1a1a;
+$colors-dark-950: #0d0d0d;
+$colors-green: #1eae53;
+$colors-green-10: rgba($colors-green, 0.1);
+$colors-green-20: rgba($colors-green, 0.2);
+$colors-red: #fa1e29;
+$colors-red-10: rgba($colors-red, 0.1);
+$colors-red-20: rgba($colors-red, 0.2);
+$colors-text: #fafafa;
+$colors-text-muted: #4d4d4d;
+$colors-text-secondary: #a8a8a8;
+$colors-yellow: #e5b500;
+$colors-yellow-10: rgba($colors-yellow, 0.1);
+$colors-yellow-20: rgba($colors-yellow, 0.2);
+
+// =============================================================================
+// RADIUS
+// =============================================================================
+$radius-radius-012: 0.125rem;
+$radius-radius-025: 0.25rem;
+$radius-radius-050: 0.5rem;
+$radius-radius-200: 2rem;
+$radius-radius-full: 12rem;
+
+// =============================================================================
+// SPACING
+// =============================================================================
+$spacings-spacing-012: 0.125rem;
+$spacings-spacing-025: 0.25rem;
+$spacings-spacing-050: 0.5rem;
+$spacings-spacing-075: 0.75rem;
+$spacings-spacing-100: 1rem;
+$spacings-spacing-125: 1.25rem;
+$spacings-spacing-150: 1.5rem;
+$spacings-spacing-200: 2rem;
+$spacings-spacing-225: 2.25rem;
+$spacings-spacing-250: 2.5rem;
+$spacings-spacing-300: 3rem;
+$spacings-spacing-400: 4rem;
+$spacings-spacing-500: 5rem;

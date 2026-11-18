@@ -1,4 +1,4 @@
-import '~/styles/_main.scss';
+import '~/styles/_utils/_main.scss';
 
 import { Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
