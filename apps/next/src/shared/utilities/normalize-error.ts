@@ -4,10 +4,10 @@ import { AxiosError } from 'axios';
 import z, { ZodError } from 'zod';
 
 import { isDevelopment } from '~/conf';
-import { BaseResponseSchema } from '~/shared/lib/api/routes/@generated.schema';
+import { ErrorResponseSchema } from '~/shared/lib/api/routes/@generated.schema';
 
 import Log from './console-utils';
-import { IDv7 } from './utilities';
+import { IDv7 } from './create-id';
 
 
 
@@ -64,7 +64,7 @@ export default async function normalizeError(e: any, traceId?: string): Promise<
 
   // Handle axios error
   if (e instanceof AxiosError) {
-    const response = BaseResponseSchema.safeParse(e.response?.data);
+    const response = ErrorResponseSchema.safeParse(e.response?.data);
     const message = `❌ Internal Client Error: Axios request failed`;
 
     if (response.success) {
@@ -103,7 +103,7 @@ export default async function normalizeError(e: any, traceId?: string): Promise<
       } catch (e) {/*  */ }
     }
 
-    const response = BaseResponseSchema.safeParse(responseData);
+    const response = ErrorResponseSchema.safeParse(responseData);
     const status = e.status;
 
     if (response.success) {

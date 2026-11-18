@@ -47,7 +47,7 @@ const HomeHeroPosterScreen: FC<IProps> = (props) => {
         <h1 className="text-white text-[60px] font-black text-ellipsis line-clamp-[2] uppercase max-lg:text-[40px] max-sm:text-[32px] max-sm:line-clamp-4  w-fit" title={props.hero.title}>{props.hero.title}</h1>
       </div>
 
-      <p className={cn(`text-[24px] text-ellipsis line-clamp-[3] max-md:text-[16px]  w-fit`, props.hero.synopsys ? 'text-white' : 'text-grey-new')} title={props.hero.synopsys ?? undefined}>{props.hero.synopsys ?? 'Опис відсутній'}</p>
+      <p className={cn(`text-[24px] text-ellipsis line-clamp-[3] max-md:text-[16px]  w-fit`, props.hero.synopsis ? 'text-white' : 'text-grey-new')} title={props.hero.synopsis ?? undefined}>{props.hero.synopsis ?? 'Опис відсутній'}</p>
     </div>
 
     {/* Watch */}
