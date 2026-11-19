@@ -97,3 +97,56 @@ svg {
     text-overflow: ellipsis;
   }
 }
+
+$nkb-text-sizes: (
+  3xl: 2.5rem,
+  2xl: 1.5rem,
+  xl: 1.25rem,
+  lg: 1.125rem,
+  md: 1rem,
+  sm: 0.875rem,
+  xs: 0.75rem
+);
+
+.nkb-text {
+  position: relative;
+  width: fit-content;
+  margin: 0;
+
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.4;
+  color: $colors-text;
+  overflow-wrap: anywhere;
+
+  transition: color 0.1s ease-in-out;
+
+  // Smoother glyph rendering on macOS / iOS (avoids subpixel clipping)
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @each $name, $size in $nkb-text-sizes {
+    &--#{$name} {
+      font-size: $size;
+    }
+  }
+
+  &--h1,
+  &--h2,
+  &--h3 {
+    text-wrap: balance;
+  }
+
+  &--center {
+    width: 100%;
+    text-align: center;
+  }
+
+  &--clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--nkb-line-clamp);
+    line-clamp: var(--nkb-line-clamp);
+    overflow: hidden;
+  }
+}

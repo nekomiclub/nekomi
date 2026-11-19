@@ -4,7 +4,7 @@ import cn from '~/shared/utilities/classnames';
 
 
 
-
+/** @deprecated */
 export interface IStyledTextProps {
   tag: 'h1' | 'h2' | 'h3' | 'p' | 'b' | 'i'
   size: StyledTextSizeType
@@ -26,12 +26,16 @@ export interface IStyledTextProps {
   children?: React.ReactElement | React.ReactElement[]
 }
 
+/** @deprecated */
 export type StyledTextColorType = 'inherit' | 'text' | 'text-secondary' | 'text-muted' | 'accent'
+/** @deprecated */
 export type StyledTextSizeType = 'heading' | 'h2' | 'h3' | 'm' | 's' | 'xs'
+/** @deprecated */
 export type StyledTextFontType = Omit<IStyledTextProps, 'tag' | 'size'>
 
 
 
+/** @deprecated */
 const StyledText: FC<IStyledTextProps> = (props) => {
   const Tag: keyof JSX.IntrinsicElements = props.tag;
   const fontWeight = props.bold ? 700 : props.fontWeight;
@@ -58,26 +62,32 @@ export default StyledText;
 
 
 
+/** @deprecated */
 export const StyledHeading: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="h1" size="heading" {...props} />;
 };
 
+/** @deprecated */
 export const StyledH2: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="h2" size="h2" {...props} />;
 };
 
+/** @deprecated */
 export const StyledH3: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="h3" size="h3" {...props} />;
 };
 
+/** @deprecated */
 export const StyledM: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="p" size="m" {...props} />;
 };
 
+/** @deprecated */
 export const StyledS: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="p" size="s" {...props} />;
 };
 
+/** @deprecated */
 export const StyledXS: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="p" size="xs" {...props} />;
 };

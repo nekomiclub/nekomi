@@ -1,0 +1,2 @@
+export { default as StyledText, Text3XL, Text2XL, TextXL, TextLG, TextMD, TextSM, TextXS } from './StyledText';
+export type { IStyledTextProps, IStyledTextTypo, StyledTextSizeType, StyledTextTagType, StyledTextWeightType } from './StyledText';

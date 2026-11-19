@@ -11,9 +11,9 @@ import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
 import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import StyledButton from '~/shared/components/styled/StyledButton';
 import StyledIcon from '~/shared/components/styled/StyledIcon';
-import { StyledS } from '~/shared/components/styled/StyledText';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { InvokeGoogleSignin } from '~/shared/lib/auth-lib';
+import { TextSM } from '~/shared/ui/StyledText';
 import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { setter, state } from '~/shared/utilities/utilities';
@@ -55,7 +55,7 @@ const NavigationWidget: FC<IProps> = (props) => {
         <button className="nkw-nav-header-search nku-squish">
           <StyledIcon icon="Search" size={20} color="var(--colors-text-muted)" />
 
-          <StyledS text={`Пошук ...`} className="nkw-nav-header-search_title" />
+          <TextSM text={`Пошук ...`} className="nkw-nav-header-search_title" />
         </button>
 
         <div className="nkw-nav-header-user">

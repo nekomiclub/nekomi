@@ -1,6 +1,6 @@
 import '~/styles/_utils/_main.scss';
 
-import { Manrope } from 'next/font/google';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
 import { ToastContainer } from 'react-toastify';
 
@@ -23,11 +23,18 @@ export const metadata = siteMetadata({});
 
 
 
-const manrope = Manrope({
+const fontManrope = Manrope({
   weight: ['400', '700'],
   fallback: ['system-ui'],
   subsets: ['cyrillic', 'latin'],
   variable: '--font-manrope'
+});
+
+const fontCG = Cormorant_Garamond({
+  weight: ['700'],
+  fallback: ['system-ui'],
+  subsets: ['cyrillic', 'latin'],
+  variable: '--font-cg'
 });
 
 
@@ -82,7 +89,7 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
 
 
   return <html lang="uk">
-    <body className={`bg-[var(--color-dark)] ${manrope.variable}`}>
+    <body className={`bg-[var(--color-dark)] ${fontManrope.variable} ${fontCG.variable}`}>
       {isServerAlive ? <StateProvider user={user} isSessionExpired={isSessionExpired}>
         <SkeletonTheme baseColor="#181818" highlightColor="#222">
           <NavigationWidget />
