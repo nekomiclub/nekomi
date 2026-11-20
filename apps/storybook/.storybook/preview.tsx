@@ -16,6 +16,12 @@ const preview: Preview = {
     })
   ],
   parameters: {
+    backgrounds: {
+      options: {
+        dark: { name: 'dark', value: '#0D0D0D' },
+      },
+    },
+
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -29,6 +35,9 @@ const preview: Preview = {
       // 'off' - skip a11y checks entirely
       test: 'todo'
     }
+  },
+  initialGlobals: {
+    backgrounds: { value: 'dark' },
   },
 };
 

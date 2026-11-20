@@ -81,5 +81,21 @@ export const Demo: FC = () => {
       <TextLG text={`p`} color="#000" tag="p" />
       <TextLG text={`i`} color="#000" tag="i" />
     </div>
+
+    <hr />
+
+    <div style={{ width: '120px', border: '1px solid red' }}>
+      <TextXL text={`Line clamped text`} color="#000" lineClamp={2} />
+    </div>
+
+    <hr />
+
+    <TextXL>
+      <div style={{ width: 40, height: 40, background: 'red', display: 'inline-block' }}></div>
+
+      <TextXL text={'Custom'} color="#000" tag="span" />
+      <TextXL text={'children'} color="#000" tag="span" bold />
+      <TextXL text={'inside'} color="#000" tag="i" />
+    </TextXL>
   </main>;
 };

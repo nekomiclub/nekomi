@@ -107,7 +107,7 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
 
       <div className="w-full flex items-center justify-between gap-[24px] pb-[24px] max-lg:pb-[4px] max-lg:pt-[12px] max-md:p-0">
         <div className="flex flex-col gap-[8px] max-lg:gap-[4px]">
-          <Text2XL tag="h1" text={user?.username ?? dubber?.name} className={cn(`text-[32px]`)} lineClamp={1} bold color="text" />
+          <Text2XL tag="h1" text={user?.username ?? dubber?.name ?? ''} className={cn(`text-[32px]`)} lineClamp={1} bold color="text" />
           {isDubber && <StyledH2 text={`@${dubber?.slug}`} color="text-muted" className="text-[20px]" lineClamp={1} />}
         </div>
 

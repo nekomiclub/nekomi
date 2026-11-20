@@ -1,51 +1,78 @@
 'use client';
 
-import { ElementType, FC } from 'react';
+import { FC, KeyboardEvent, ReactNode } from 'react';
+import { Checkbox } from '@base-ui/react';
+import MaterialCheckSmall from '@nekomi/icons/MaterialCheckSmall.js';
+import MaterialCloseSmall from '@nekomi/icons/MaterialCloseSmall.js';
+
 import useMixedState from '#ui/shared/hooks/useMixedState.js';
 import { StateSetter } from '#ui/shared/types/types.js';
-import { setter, state } from '#ui/shared/utilities/utilities.js';
-import { TextSM } from '../StyledText';
-import { StyledIcon } from '../StyledIcon';
 import cn from '#ui/shared/utilities/clsx.js';
+import { setter, state } from '#ui/shared/utilities/utilities.js';
+
+import { TextSM } from '../StyledText';
 
 
 
-export type IStyledCheckboxProps = {
-  isChecked?: boolean
-  setIsChecked?: StateSetter<boolean>
+
+type IStyledCheckboxBaseProps = {
+  checked?: boolean
+  setChecked?: StateSetter<boolean>
 
   as?: 'div' | 'button'
 
-  label?: string
   className?: string
   disabled?: boolean
 }
 
+/** Either `label` or `children`, never both */
+type IStyledCheckboxContentProps =
+  | { label: string | number; children?: never }
+  | { label?: never; children?: ReactNode }
+
+export type IStyledCheckboxProps = IStyledCheckboxBaseProps & IStyledCheckboxContentProps
 
 
+
+/** 
+ * Styled checkbox component
+ * 
+ * @scss nkb-checkbox
+ * @storybook ui/checkbox
+ */
 const StyledCheckbox: FC<IStyledCheckboxProps> = (props) => {
-  const Tag: ElementType = props.as ?? 'button';
-
-  const isChecked = useMixedState<boolean>(props.isChecked ?? false, props.setIsChecked);
+  const isChecked = useMixedState<boolean>(props.checked ?? false, props.setChecked);
 
 
 
-  function toggle() {
+  function onKeyDown(e: KeyboardEvent<HTMLElement>) {
+    if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      onCheckedChange(!state(isChecked));
+    }
+  };
+
+  function onCheckedChange(value: boolean) {
     if (props.disabled) return;
 
-    setter(isChecked, prev => !prev);
+    setter(isChecked, value);
   }
 
 
 
-  return <Tag className={cn(`nkb-checkbox`, state(isChecked) && 'nkb-checkbox--checked', props.disabled && 'nkb-checkbox--disabled')} role="checkbox" tabIndex={0} aria-checked={state(isChecked)} disabled={props.disabled} onClick={toggle}>
-    <div className="nkb-checkbox_item">
-      {props.disabled && <StyledIcon icon="CloseSmall" size={16} color={props.isChecked ? 'var(--colors-text)' : 'var(--colors-text-muted)'} />}
-      {!props.disabled && <StyledIcon icon="CheckSmall" size={16} className="nkb-checkbox_mark" />}
-    </div>
+  return <label
+    className={cn(`nkb-checkbox`, state(isChecked) && 'nkb-checkbox--checked', props.disabled && 'nkb-checkbox--disabled', props.className)}
+  >
+    <Checkbox.Root checked={state(isChecked)} {...{ onCheckedChange, onKeyDown }}>
+      <Checkbox.Indicator className={`nkb-checkbox-indicator`} keepMounted>
+        <MaterialCheckSmall size={16} className="nkb-checkbox-indicator_svg nkb-checkbox-indicator_check" />
+        <MaterialCloseSmall size={16} className="nkb-checkbox-indicator_svg nkb-checkbox-indicator_close" />
+      </Checkbox.Indicator>
+    </Checkbox.Root>
 
-    {props.label && <TextSM text={props.label} color={!props.disabled ? 'var(--colors-text-secondary)' : 'var(--colors-text-muted)'} />}
-  </Tag>;
+    {props.label && <TextSM text={props.label} className="nkb-checkbox_label" />}
+    {props.children}
+  </label>;
 };
 
 export default StyledCheckbox;

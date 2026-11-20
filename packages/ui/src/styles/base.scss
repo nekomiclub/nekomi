@@ -119,6 +119,10 @@ $nkb-text-sizes: (
   color: $colors-text;
   overflow-wrap: anywhere;
 
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+
   transition: color 0.1s ease-in-out;
 
   // Smoother glyph rendering on macOS / iOS (avoids subpixel clipping)
@@ -153,75 +157,91 @@ $nkb-text-sizes: (
 
 // StyledCheckbox
 .nkb-checkbox {
+  --nkb-bg-color: #{$colors-dark-900};
+  --nkb-border-color: #{$colors-dark-700};
+  --nkb-label-color: #{$colors-text-secondary};
+  --nkb-check-fill: #{$colors-text};
+
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: $spacings-spacing-050;
+  cursor: pointer;
+  transition: 0.1s ease-in-out;
+  outline-offset: 2px;
+  width: fit-content;
 
-  &_item {
-    width: 20px;
-    height: 20px;
-    background: $colors-dark-900;
-    border: 1px solid $colors-dark-700;
-    transition: 0.1s ease-in-out;
-    border-radius: $spacings-spacing-012;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  &:not(&--disabled):not(&--checked):hover,
+  &:not(&--disabled):not(&--checked) span:focus-visible {
+    --nkb-bg-color: #{$colors-brand-500-20};
+    --nkb-border-color: #{$colors-brand-500-10};
+    --nkb-check-fill: #{$colors-brand-500};
 
-    // Fix IOS clip subpixel
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-    -webkit-font-smoothing: antialiased;
+    .nkb-checkbox-indicator_check {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 
   &--checked {
-    .nkb-checkbox_item {
-      background: $colors-brand-500;
-      border-color: $colors-brand-500;
-    }
+    --nkb-bg-color: #{$colors-brand-500};
+    --nkb-border-color: #{$colors-brand-500};
 
-    .nkb-checkbox_mark {
-      color: $colors-text;
+    .nkb-checkbox-indicator_check {
       opacity: 1;
-    }
-
-    &:hover {
-      .nkb-checkbox_item {
-        background: $colors-brand-500 !important;
-      }
-
-      .nkb-checkbox_mark {
-        color: $colors-text !important;
-      }
+      visibility: visible;
     }
   }
 
   &--disabled {
-    cursor: not-allowed !important;
+    --nkb-bg-color: #{$colors-dark-800};
+    --nkb-border-color: #{$colors-dark-800};
+    --nkb-label-color: #{$colors-text-muted};
+    --nkb-check-fill: #{$colors-text-muted};
+
+    cursor: not-allowed;
   }
 
-  &_mark {
+  &--disabled:not(&--checked) {
+    .nkb-checkbox-indicator_close {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &-indicator {
+    width: 20px;
+    height: 20px;
+    display: block;
+    background-color: var(--nkb-bg-color);
+    border: 1px solid var(--nkb-border-color);
+    border-radius: $radius-radius-012;
+    position: relative;
     transition: 0.1s ease-in-out;
-    opacity: 0;
+
+    &_svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: 0.1s ease-in-out;
+    }
+
+    &_check {
+      fill: var(--nkb-check-fill);
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    &_close {
+      fill: $colors-text-muted;
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 
-  &:not(:disabled) {
-    &:hover {
-      .nkb-checkbox_item {
-        background: $colors-dark-800;
-      }
-
-      .nkb-checkbox_mark {
-        color: $colors-text-secondary;
-        opacity: 1;
-      }
-    }
-
-    &:active,
-    &:focus-visible {
-      .nkb-checkbox_item {
-        transform: scale(0.95) translateZ(0);
-      }
-    }
+  &_label {
+    user-select: none;
+    color: var(--nkb-label-color);
+    transition: 0.1s ease-in-out;
   }
 }

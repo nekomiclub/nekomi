@@ -27,15 +27,21 @@ type IStyledTextBaseProps = {
 } & Omit<HTMLAttributes<HTMLElement>, 'color' | 'children'>
 
 /** Either `text` or `children`, never both */
-type StyledTextContentProps =
+type IStyledTextContentProps =
   | { text: string | number; children?: never }
-  | { text?: never; children?: ReactNode }
+  | { text?: never; children: ReactNode }
 
-export type IStyledTextProps = IStyledTextBaseProps & StyledTextContentProps
+export type IStyledTextProps = IStyledTextBaseProps & IStyledTextContentProps
 export type IStyledTextTypo = DistributiveOmit<IStyledTextProps, 'tag' | 'size'> & { tag?: StyledTextTagType }
 
 
 
+/** 
+ * Generic text component
+ * 
+ * @scss nkb-text
+ * @storybook ui/typography
+ */
 const StyledText: FC<IStyledTextProps> = ({
   tag,
   size,

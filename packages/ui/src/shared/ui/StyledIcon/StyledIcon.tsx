@@ -18,9 +18,7 @@ type IProps = {
 
 const getIcon = (icon: TMaterialSymbolName) =>
   lazy(async () => {
-    const module = await import(
-      `@nekomi/icons/Material${icon}.js`
-    );
+    const module = await import(`@nekomi/icons/Material${icon}.js`);
 
     return {
       default: module.default as ComponentType<SVGProps<SVGSVGElement>>,

@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
-import { StateTuple } from '~/shared/types/types';
-import { setterFn, state } from '~/shared/utilities/utilities';
+import { StateTuple } from '../types/types';
+import { setterFn, state } from '../utilities/utilities';
 
 
 

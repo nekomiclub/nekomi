@@ -264,7 +264,7 @@ const AnimeItemEditMenuLib: FC<IAnimeItemEditMenuLibProps> = ({ type, animeId })
 
 
   return <button className="flex items-center gap-[16px] p-[12px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light" onClick={toggleLib}>
-    <StyledCheckbox isChecked={isChecked} as="div" />
+    <StyledCheckbox checked={isChecked} />
 
     <StyledIcon icon={icon} size={24} color="#fff" />
 
