@@ -63,11 +63,6 @@ export default StyledText;
 
 
 /** @deprecated */
-export const StyledHeading: FC<StyledTextFontType> = (props) => {
-  return <StyledText tag="h1" size="heading" {...props} />;
-};
-
-/** @deprecated */
 export const StyledH2: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="h2" size="h2" {...props} />;
 };
@@ -85,9 +80,4 @@ export const StyledM: FC<StyledTextFontType> = (props) => {
 /** @deprecated */
 export const StyledS: FC<StyledTextFontType> = (props) => {
   return <StyledText tag="p" size="s" {...props} />;
-};
-
-/** @deprecated */
-export const StyledXS: FC<StyledTextFontType> = (props) => {
-  return <StyledText tag="p" size="xs" {...props} />;
 };

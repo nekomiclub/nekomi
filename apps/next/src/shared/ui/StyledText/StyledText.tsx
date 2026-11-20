@@ -58,6 +58,7 @@ const StyledText: FC<IStyledTextProps> = ({
   const mergedStyle = {
     fontFamily: font,
     ...(weight !== undefined && { fontWeight: weight }),
+    ...(color !== undefined && { color }),
     ...(lineClamp ? { '--nkb-line-clamp': lineClamp } : null),
     ...style,
   } as CSSProperties;
@@ -70,7 +71,6 @@ const StyledText: FC<IStyledTextProps> = ({
       'nkb-text',
       `nkb-text--${size}`,
       `nkb-text--${tag}`,
-      color,
       center && 'nkb-text--center',
       lineClamp && 'nkb-text--clamp',
       className,

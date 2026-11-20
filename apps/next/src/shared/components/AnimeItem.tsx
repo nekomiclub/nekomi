@@ -14,10 +14,10 @@ import { cn } from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 
 import { NotifyWarn } from './nofity/NotifyStatus';
-import StyledCheckbox from './styled/StyledCheckbox';
 import StyledIcon from './styled/StyledIcon';
 import StyledImage from './styled/StyledImage';
 
+import StyledCheckbox from '../ui/StyledCheckbox/StyledCheckbox';
 import { parseUserLibUI } from '../utilities/data-mappers';
 
 

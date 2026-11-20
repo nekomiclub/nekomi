@@ -150,3 +150,78 @@ $nkb-text-sizes: (
     overflow: hidden;
   }
 }
+
+// StyledCheckbox
+.nkb-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &_item {
+    width: 20px;
+    height: 20px;
+    background: $colors-dark-900;
+    border: 1px solid $colors-dark-700;
+    transition: 0.1s ease-in-out;
+    border-radius: $spacings-spacing-012;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Fix IOS clip subpixel
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  &--checked {
+    .nkb-checkbox_item {
+      background: $colors-brand-500;
+      border-color: $colors-brand-500;
+    }
+
+    .nkb-checkbox_mark {
+      color: $colors-text;
+      opacity: 1;
+    }
+
+    &:hover {
+      .nkb-checkbox_item {
+        background: $colors-brand-500 !important;
+      }
+
+      .nkb-checkbox_mark {
+        color: $colors-text !important;
+      }
+    }
+  }
+
+  &--disabled {
+    cursor: not-allowed !important;
+  }
+
+  &_mark {
+    transition: 0.1s ease-in-out;
+    opacity: 0;
+  }
+
+  &:not(:disabled) {
+    &:hover {
+      .nkb-checkbox_item {
+        background: $colors-dark-800;
+      }
+
+      .nkb-checkbox_mark {
+        color: $colors-text-secondary;
+        opacity: 1;
+      }
+    }
+
+    &:active,
+    &:focus-visible {
+      .nkb-checkbox_item {
+        transform: scale(0.95) translateZ(0);
+      }
+    }
+  }
+}

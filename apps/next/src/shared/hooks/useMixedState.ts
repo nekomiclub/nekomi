@@ -1,13 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { StateSetter } from '~/shared/types/types';
+import { StateTuple } from '../types/types';
+import { setterFn, state } from '../utilities/utilities';
 
 
+
+
+type StateSetter<S> = React.Dispatch<React.SetStateAction<S>>;
+type InitialState<S> = S | (() => S);
 
 export default function useMixedState<S = undefined>(): [S | undefined, StateSetter<S | undefined>];
-export default function useMixedState<S>(initialState: S | (() => S)): [S, StateSetter<S>];
+export default function useMixedState<S>(initialState: InitialState<S>): [S, StateSetter<S>];
 export default function useMixedState<S>(state: S, setter?: StateSetter<S>): [S, StateSetter<S>];
 
 
@@ -18,19 +23,30 @@ export default function useMixedState<S>(state: S, setter?: StateSetter<S>): [S,
  * @param initialStateOrValue Initial state, can be undefined, value or function. If externalSetter not specified, will return default state
  * @param externalSetter External state setter. If specified will return external state
  */
-export default function useMixedState<S>(initialStateOrValue?: S | (() => S), externalSetter?: StateSetter<S>) {
-  const isControlled = arguments.length === 2 && externalSetter !== undefined;
+export default function useMixedState<S>(initialStateOrValue?: InitialState<S>, externalSetter?: StateSetter<S>) {
+  const isControlled = externalSetter !== undefined;
 
-  const [defaultState, defaultSetter] = useState<S | undefined>(initialStateOrValue);
+  const [state, setter] = useState<S | undefined>(initialStateOrValue);
 
 
 
-  if (isControlled) {
-    return [
-      initialStateOrValue as S,
-      externalSetter as StateSetter<S>
-    ];
-  }
+  // Update local primitive state if external state updated without provided external setter
+  useEffect(() => {
+    if ((
+      typeof initialStateOrValue === 'boolean'
+      || typeof initialStateOrValue === 'string'
+      || typeof initialStateOrValue === 'number'
+    ) && externalSetter === undefined) setter(initialStateOrValue);
+  }, [initialStateOrValue]);
 
-  return [defaultState, defaultSetter];
+  // Return conrolled state
+  if (isControlled) return [initialStateOrValue as S, externalSetter as StateSetter<S>];
+
+  // Return default state
+  return [state, setter];
 }
+
+
+
+/** Mixed state hook adapted for tuples */
+export const useMixedTupleState = <T>(initialValue: T, tuple?: StateTuple<T>) => useMixedState<T>(tuple ? state(tuple) : initialValue, tuple ? setterFn(tuple) : undefined);

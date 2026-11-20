@@ -9,7 +9,9 @@ import conf, { isDevelopment } from '~/conf';
 
 import { NotifyError } from './nofity/NotifyStatus';
 import StyledButton from './styled/StyledButton';
-import { StyledHeading, StyledM, StyledXS } from './styled/StyledText';
+import { StyledM } from './styled/StyledText';
+
+import { Text2XL, TextXL, TextXS } from '../ui/StyledText';
 
 
 
@@ -39,9 +41,9 @@ export const ErrorNoConnection: FC<IErrorNoConnectionProps> = (props) => {
     <Image src={'/assets/NoConnectionIllust.svg'} alt="Server is not available illustration" width={380} height={491} />
 
     <div className="flex flex-col gap-2 items-center">
-      <StyledHeading text={`Неможливо зв’язатись з сервером`} center bold />
+      <Text2XL tag="h1" text={`Неможливо зв’язатись з сервером`} center bold />
       <StyledM text={`Перевірте ваше підключення до інтернету або зачекайте поки ми вирішимо проблему`} color="text-secondary" center />
-      {props.code && <StyledXS text={props.code} color="text-muted" center />}
+      {props.code && <TextXS text={props.code} color="var(--colors-text-muted)" center />}
     </div>
 
     <Link href={conf.variables.telegram_channel} target="_blank">
@@ -57,7 +59,7 @@ export const ErrorNotFound: FC = () => {
     <Image src={'/assets/NotFoundIllust.svg'} alt="Page not found illustration" width={540} height={267} />
 
     <div className="flex flex-col gap-2 items-center">
-      <StyledHeading text={`Сторінку не знайдено`} center bold />
+      <Text2XL tag="h1" text={`Сторінку не знайдено`} center bold />
       <StyledM text={`Ми шукали всюди, але все ж не змогли знайти сторінку, яку ви шукаєте`} color="text-secondary" center />
     </div>
 
@@ -78,7 +80,7 @@ export const ErrorWentWrong: FC<IErrorWentWrongProps> = (props) => {
     <Image src={'/assets/WentWrongIllust.svg'} alt="Something went wrong illustration" width={610} height={258} />
 
     <div className="flex flex-col gap-2 items-center">
-      <StyledHeading text={`Щось пішло не так`} center bold />
+      <TextXL tag="h1" text={`Щось пішло не так`} center bold />
       <StyledM text={`Спробуйте пізніше або повідомте нам про помилку`} color="text-secondary" center />
     </div>
 
@@ -90,6 +92,6 @@ export const ErrorWentWrong: FC<IErrorWentWrongProps> = (props) => {
       </Link>
     </div>
 
-    {props.code && <StyledXS text={props.code} color="text-muted" className="absolute bottom-[40px] left-[50%] translate-x-[-50%]" />}
+    {props.code && <TextXS text={props.code} color="var(--colors-text-muted)" className="absolute bottom-[40px] left-[50%] translate-x-[-50%]" />}
   </div>;
 };
