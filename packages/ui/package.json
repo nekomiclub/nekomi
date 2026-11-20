@@ -1,0 +1,16 @@
+{
+  "name": "@nekomi/ui",
+  "type": "module",
+  "exports": {
+    "./*.js": "./src/*.ts",
+    "./*.jsx": "./src/*.tsx"
+  },
+  "scripts": {},
+  "peerDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "19",
+    "react": "^19",
+    "react-dom": "^19",
+    "next": "^16"
+  }
+}

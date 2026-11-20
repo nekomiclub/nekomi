@@ -1,8 +1,8 @@
 'use client';
 
 import { ElementType, FC } from 'react';
+import useMixedState from '@nekomi/ui/shared/hooks/useMixedState.js';
 
-import useMixedState from '~/shared/hooks/useMixedState';
 import { StateSetter } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
 import { setter, state } from '~/shared/utilities/utilities';
