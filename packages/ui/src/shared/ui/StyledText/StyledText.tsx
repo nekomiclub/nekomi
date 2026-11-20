@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { CSSProperties, ElementType, FC, HTMLAttributes, ReactNode } from 'react';
+
 import cn from '#ui/shared/utilities/clsx.js';
 
 
@@ -19,7 +20,7 @@ type IStyledTextBaseProps = {
   lineClamp?: number
   color?: string
   center?: boolean
-  fontFamily?: 'manrope' | 'cg'
+  fontFamily?: 'manrope' | 'cormorant'
 
   bold?: boolean
   fontWeight?: StyledTextWeightType
@@ -86,7 +87,7 @@ export default StyledText;
 
 function createStyledText(size: StyledTextSizeType, displayName: string) {
   const Component: FC<IStyledTextTypo> = (props) => (
-    <StyledText {...(props as IStyledTextTypo)} tag={'p'} size={size} />
+    <StyledText {...(props as IStyledTextTypo)} tag={props.tag ?? 'p'} size={size} />
   );
 
   Component.displayName = displayName;

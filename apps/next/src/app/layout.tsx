@@ -1,4 +1,4 @@
-import '~/styles/_utils/_main.scss';
+import '@nekomi/ui/styles';
 
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
@@ -34,7 +34,7 @@ const fontCG = Cormorant_Garamond({
   weight: ['700'],
   fallback: ['system-ui'],
   subsets: ['cyrillic', 'latin'],
-  variable: '--font-cg'
+  variable: '--font-cormorant'
 });
 
 

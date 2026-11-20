@@ -1,11 +1,25 @@
+import '@nekomi/ui/styles';
+
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/cormorant-garamond'
+import './main.scss'
+
+import React from 'react';
 import type { Preview } from '@storybook/react-vite'
 
+
+
 const preview: Preview = {
+  decorators: [
+    (Story => {
+      return <Story />
+    })
+  ],
   parameters: {
     controls: {
       matchers: {
-       color: /(background|color)$/i,
-       date: /Date$/i,
+        color: /(background|color)$/i,
+        date: /Date$/i,
       },
     },
 

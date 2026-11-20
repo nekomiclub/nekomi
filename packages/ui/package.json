@@ -8,19 +8,28 @@
   "exports": {
     "./*": "./src/*/index.ts",
     "./*.js": "./src/*.ts",
-    "./*.jsx": "./src/*.tsx"
+    "./*.jsx": "./src/*.tsx",
+    "./styles": "./src/styles/_utils/_main.scss",
+    "./tokens": "./src/styles/tokens.scss"
   },
   "scripts": {},
   "dependencies": {
-    "clsx": "^2.1.1",
+    "@nekomi/configs": "workspace:*",
     "@nekomi/icons": "workspace:*",
-    "@nekomi/configs": "workspace:*"
+    "clsx": "^2.1.1"
   },
   "peerDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "19",
     "next": "^16",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "@fullkekw/fkw-menu": "^1.1.1",
+    "@fullkekw/popup": "^2.0.9",
+    "react-loading-skeleton": "^3.3.1",
+    "swiper": "^11.0.5"
+  },
+  "devDependencies": {
+    "@storybook/nextjs-vite": "^10.6.7"
   }
 }
