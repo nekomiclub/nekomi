@@ -245,3 +245,165 @@ $nkb-text-sizes: (
     transition: 0.1s ease-in-out;
   }
 }
+
+// StyledButton
+.nkb-button {
+  --nkb-bg-color: #{$colors-dark-900};
+  --nkb-loading-bg-color: #{$colors-dark-900};
+  --nkb-border-color: #{$colors-dark-800};
+  --nkb-paddings: #{$spacings-spacing-075} #{$spacings-spacing-125};
+  --nkb-gap: #{$spacings-spacing-075};
+  --nkb-fg-color: #{$colors-text};
+  --nkb-icon-size: 22px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nkb-gap);
+
+  width: fit-content;
+  padding: var(--nkb-paddings);
+  background-color: var(--nkb-bg-color);
+  border: 1px solid var(--nkb-border-color);
+  border-radius: $radius-radius-025;
+
+  cursor: pointer;
+  transition: 0.1s ease-in-out;
+
+  &--sm {
+    --nkb-paddings: #{$spacings-spacing-050} #{$spacings-spacing-100};
+    --nkb-gap: #{$spacings-spacing-050};
+    --nkb-icon-size: 14px;
+  }
+
+  &--default:not(&--inactive):hover {
+    --nkb-bg-color: #{$colors-dark-800};
+    --nkb-border-color: #{$colors-dark-800};
+  }
+
+  &--primary {
+    --nkb-bg-color: #{$colors-brand-500};
+    --nkb-border-color: #{$colors-brand-500};
+    --nkb-loading-bg-color: #{$colors-brand-500};
+  }
+
+  &--primary:not(&--inactive):hover {
+    --nkb-bg-color: #{$colors-brand-600};
+    --nkb-border-color: #{$colors-brand-600};
+  }
+
+  &--secondary {
+    --nkb-bg-color: #{$colors-brand-500-10};
+    --nkb-border-color: #{$colors-brand-500-50};
+    --nkb-fg-color: #{$colors-brand-500};
+    --nkb-loading-bg-color: #{$colors-brand-500};
+  }
+
+  &--secondary:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-text};
+    --nkb-bg-color: #{$colors-brand-600};
+    --nkb-border-color: #{$colors-brand-600};
+  }
+
+  &--transparent {
+    --nkb-bg-color: transparent;
+    --nkb-border-color: transparent;
+    --nkb-loading-bg-color: #{$colors-dark-900};
+  }
+
+  &--transparent:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-brand-500};
+    --nkb-bg-color: #{$colors-brand-500-20};
+    --nkb-border-color: transparent;
+  }
+
+  &--inline {
+    --nkb-bg-color: transparent;
+    --nkb-border-color: transparent;
+    --nkb-paddings: 0;
+    --nkb-loading-bg-color: #{$colors-dark-900};
+
+    &.nkb-button--disabled {
+      --nkb-bg-color: transparent;
+      --nkb-border-color: transparent;
+    }
+  }
+
+  &--inline:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-brand-500};
+  }
+
+  &--disabled {
+    --nkb-bg-color: #{$colors-dark-900};
+    --nkb-border-color: #{$colors-dark-900};
+    --nkb-fg-color: #{$colors-text-muted};
+
+    cursor: not-allowed;
+  }
+
+  &--loading {
+    cursor: wait;
+    border-color: var(--nkb-loading-bg-color);
+
+    .nkb-button--loading-overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      background: var(--nkb-loading-bg-color);
+      transition: 0.1s ease-in-out;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &--icon {
+    &.nkb-button--md {
+      padding: $spacings-spacing-075 !important;
+    }
+
+    &.nkb-button--sm {
+      padding: $spacings-spacing-050 !important;
+    }
+  }
+
+  &--keybind {
+    --nkb-fg-color: #{$colors-text-secondary};
+
+    padding: 0 $spacings-spacing-025 !important;
+  }
+
+  &--keybind:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-text};
+  }
+
+  &-icon {
+    svg {
+      fill: var(--nkb-fg-color);
+      width: var(--nkb-icon-size);
+      height: var(--nkb-icon-size);
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+  &_label {
+    color: var(--nkb-fg-color);
+  }
+
+  // only press-scale when it's actually clickable
+  @media only screen and (min-width: $break-md) {
+    &:not(&--inactive):active {
+      transform: scale(0.95) translateZ(0);
+    }
+  }
+}

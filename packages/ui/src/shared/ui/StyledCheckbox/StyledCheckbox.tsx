@@ -26,11 +26,11 @@ type IStyledCheckboxBaseProps = {
 }
 
 /** Either `label` or `children`, never both */
-type IStyledCheckboxContentProps =
+type IContentProps =
   | { label: string | number; children?: never }
   | { label?: never; children?: ReactNode }
 
-export type IStyledCheckboxProps = IStyledCheckboxBaseProps & IStyledCheckboxContentProps
+export type IStyledCheckboxProps = IStyledCheckboxBaseProps & IContentProps
 
 
 

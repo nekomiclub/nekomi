@@ -17,12 +17,13 @@ export type StyledTextWeightType = 'inherit' | 100 | 200 | 300 | 400 | 500 | 600
 type IStyledTextBaseProps = {
   tag: StyledTextTagType
   size: StyledTextSizeType
+
   lineClamp?: number
   color?: string
   center?: boolean
-  fontFamily?: 'manrope' | 'cormorant'
 
   bold?: boolean
+  fontFamily?: 'manrope' | 'cormorant'
   fontWeight?: StyledTextWeightType
 } & Omit<HTMLAttributes<HTMLElement>, 'color' | 'children'>
 

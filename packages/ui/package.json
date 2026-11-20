@@ -18,7 +18,8 @@
     "@base-ui/react": "^1.9.0",
     "@nekomi/configs": "workspace:*",
     "@nekomi/icons": "workspace:*",
-    "clsx": "^2.1.1"
+    "clsx": "^2.1.1",
+    "ldrs": "^1.1.9"
   },
   "peerDependencies": {
     "@fullkekw/fkw-menu": "^1.1.1",
