@@ -1,6 +1,8 @@
 'use client';
 
 import { FC, useEffect, useRef, useState } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { Text2XL } from '@nekomi/ui/shared/ui/StyledText';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -15,14 +17,12 @@ import { NotifySuccess, NotifyWarn } from './nofity/NotifyStatus';
 import { ReportButton } from './Report';
 import StyledAvatar from './styled/StyledAvatar';
 import StyledButton from './styled/StyledButton';
-import StyledIcon from './styled/StyledIcon';
 import StyledImage from './styled/StyledImage';
 import { StyledH2, StyledM } from './styled/StyledText';
 import Tooltip from './Tooltip';
 
 import { ROLE_PERMISSION_ENUM, TTeam, TUserMinified } from '../lib/api/api-types';
 import userSlice from '../store/reducers/userSlice';
-import { Text2XL } from '../ui/StyledText';
 import { copyToClipboard } from '../utilities/utilities';
 
 

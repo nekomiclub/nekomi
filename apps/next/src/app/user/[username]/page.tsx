@@ -1,10 +1,10 @@
 import './styles.scss';
 
 import { Metadata } from 'next';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';

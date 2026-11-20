@@ -1,13 +1,12 @@
 'use client';
 
 import { FC } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { ToastContentProps } from 'react-toastify';
 
 import { IDv4 } from '~/shared/utilities/create-id';
 
 import { TriggerNotify } from './Notify';
-
-import StyledIcon from '../styled/StyledIcon';
 
 
 

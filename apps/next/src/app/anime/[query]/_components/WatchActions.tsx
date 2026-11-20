@@ -1,9 +1,9 @@
 'use client';
 
 import { FC, useMemo } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import StyledImage from '~/shared/components/styled/StyledImage';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { TAnime } from '~/shared/lib/api/api-types';

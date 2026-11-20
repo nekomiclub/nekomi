@@ -1,6 +1,7 @@
 import './styles.scss';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+
 import API from '~/shared/lib/api';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';

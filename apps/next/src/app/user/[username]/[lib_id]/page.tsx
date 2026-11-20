@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { notFound } from 'next/navigation';
 
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
 import AnimeItem from '~/shared/components/AnimeItem';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledH2, StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';

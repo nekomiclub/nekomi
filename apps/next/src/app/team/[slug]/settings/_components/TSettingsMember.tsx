@@ -2,10 +2,10 @@
 
 import { FC, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import Routes from '~/routes';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import StyledImage from '~/shared/components/styled/StyledImage';
 import { ROLE_PERMISSION_ENUM, TEAM_ROLE_ENUM, TTeam, TTeamMemberExtended } from '~/shared/lib/api/api-types';
 import { IUserState } from '~/shared/store/reducers/userSlice';

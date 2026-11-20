@@ -2,12 +2,11 @@
 
 import { NextPage } from 'next';
 import { useEffect, useState } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import ImageNext from 'next/image';
 import Skeleton from 'react-loading-skeleton';
 
 import { cn } from '~/shared/utilities/classnames';
-
-import StyledIcon from './StyledIcon';
 
 
 

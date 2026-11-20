@@ -2,13 +2,13 @@
 
 import { FC, Fragment, useId, useMemo, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
 import { StateSetter } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
 import { isEmpty } from '~/shared/utilities/utilities';
 
 import StyledButton from './StyledButton';
-import StyledIcon from './StyledIcon';
 import { StyledM } from './StyledText';
 
 

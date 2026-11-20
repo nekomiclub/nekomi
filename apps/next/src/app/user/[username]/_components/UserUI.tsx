@@ -2,11 +2,11 @@
 
 import { FC, useMemo, useState } from 'react';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import Routes from '~/routes';
 import StyledButton from '~/shared/components/styled/StyledButton';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import { useAppSelector } from '~/shared/hooks/redux';

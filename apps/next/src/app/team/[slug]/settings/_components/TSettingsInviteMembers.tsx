@@ -2,9 +2,9 @@
 
 import { FC, useEffect, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { useDebounce } from 'use-debounce';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { UIField, UIFieldState } from '~/shared/components/UI/Input';
 import { TTeam } from '~/shared/lib/api/api-types';
 

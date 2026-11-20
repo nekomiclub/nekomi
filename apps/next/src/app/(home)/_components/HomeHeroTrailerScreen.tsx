@@ -1,11 +1,11 @@
 'use client';
 
 import React, { FC, useEffect, useRef, useState } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import * as loader from '@uiball/loaders';
 import { useIdleTimer } from 'react-idle-timer';
 
 import { HomeHeroScreenType } from '~/app/(home)/_utils';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { TFeedHydrated } from '~/shared/lib/api/api-types';
 import { cn } from '~/shared/utilities/classnames';
 

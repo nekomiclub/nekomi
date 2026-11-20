@@ -1,8 +1,8 @@
 import './styles.scss';
 
 import { Metadata } from 'next';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import UserLayout from '~/shared/components/UserLayout';
 import { getCachedTeam } from '~/shared/lib/cached-api';
 import { IRSCProps, ITeamPageParams } from '~/shared/types/PagesParams';

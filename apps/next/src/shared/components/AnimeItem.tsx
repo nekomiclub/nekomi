@@ -3,6 +3,8 @@
 import React, { FC, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledCheckbox } from '@nekomi/ui/shared/ui/StyledCheckbox';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import Routes from '~/routes';
@@ -14,10 +16,8 @@ import { cn } from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 
 import { NotifyWarn } from './nofity/NotifyStatus';
-import StyledIcon from './styled/StyledIcon';
 import StyledImage from './styled/StyledImage';
 
-import StyledCheckbox from '../ui/StyledCheckbox/StyledCheckbox';
 import { parseUserLibUI } from '../utilities/data-mappers';
 
 

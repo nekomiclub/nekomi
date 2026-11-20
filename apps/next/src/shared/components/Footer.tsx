@@ -1,11 +1,11 @@
 import { FC } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
 import { IcoSocialTelegram } from '~/shared/components/Icons';
 
-import StyledIcon from './styled/StyledIcon';
 import StyledImage from './styled/StyledImage';
 
 

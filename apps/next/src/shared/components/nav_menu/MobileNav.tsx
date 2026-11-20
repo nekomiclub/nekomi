@@ -3,6 +3,7 @@
 import { FC, useId } from 'react';
 import { Menu, MenuTrigger } from '@fullkekw/fkw-menu';
 import { PopupButton } from '@fullkekw/popup';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -13,8 +14,6 @@ import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';
 
 import NavMenuDropdown from './NavMenuDropdown';
-
-import StyledIcon from '../styled/StyledIcon';
 
 
 

@@ -1,9 +1,9 @@
 import { FC } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import Routes from '~/routes';
 import { IcoSocialTelegram } from '~/shared/components/Icons';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import StyledImage from '~/shared/components/styled/StyledImage';
 import { TTeamMemberExtended } from '~/shared/lib/api/api-types';
 import cn from '~/shared/utilities/classnames';

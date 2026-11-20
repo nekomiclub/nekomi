@@ -1,8 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { CSSProperties, ElementType, FC, HTMLAttributes, ReactNode } from 'react';
-
-import cn from '~/shared/utilities/classnames';
+import cn from '#ui/shared/utilities/clsx.js';
 
 
 

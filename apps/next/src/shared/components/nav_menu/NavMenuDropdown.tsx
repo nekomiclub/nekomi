@@ -2,14 +2,13 @@
 
 import { FC } from 'react';
 import { MenuWrapper } from '@fullkekw/fkw-menu';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import Routes from '~/routes';
 import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';
-
-import StyledIcon from '../styled/StyledIcon';
 
 
 

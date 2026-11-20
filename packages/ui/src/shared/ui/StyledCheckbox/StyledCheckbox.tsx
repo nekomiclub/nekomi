@@ -1,14 +1,12 @@
 'use client';
 
 import { ElementType, FC } from 'react';
-import useMixedState from '@nekomi/ui/shared/hooks/useMixedState.js';
-
-import { StateSetter } from '~/shared/types/types';
-import cn from '~/shared/utilities/classnames';
-import { setter, state } from '~/shared/utilities/utilities';
-
-import StyledIcon from '../../components/styled/StyledIcon';
+import useMixedState from '#ui/shared/hooks/useMixedState.js';
+import { StateSetter } from '#ui/shared/types/types.js';
+import { setter, state } from '#ui/shared/utilities/utilities.js';
 import { TextSM } from '../StyledText';
+import { StyledIcon } from '../StyledIcon';
+import cn from '#ui/shared/utilities/clsx.js';
 
 
 

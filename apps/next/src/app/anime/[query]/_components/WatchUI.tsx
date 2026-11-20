@@ -3,8 +3,8 @@
 import { NextPage } from 'next';
 import { FC } from 'react';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledH2, StyledH3 } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import { TAnime } from '~/shared/lib/api/api-types';

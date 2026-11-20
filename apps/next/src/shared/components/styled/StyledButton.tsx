@@ -2,11 +2,11 @@ import 'ldrs/react/Ring.css';
 
 import React, { CSSProperties, FC, JSX, ReactNode } from 'react';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { IMaterialSymbolProps, StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { Ring } from 'ldrs/react';
 
 import cn from '~/shared/utilities/classnames';
 
-import StyledIcon, { IMaterialSymbolProps } from './StyledIcon';
 import { StyledM, StyledTextFontType } from './StyledText';
 
 

@@ -3,9 +3,9 @@
 import { FC, useId, useMemo, useState } from 'react';
 import { Menu, MenuTrigger } from '@fullkekw/fkw-menu';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
 import { AnimeItemEditMenu } from '~/shared/components/AnimeItem';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { TAnime } from '~/shared/lib/api/api-types';
 import cn from '~/shared/utilities/classnames';

@@ -22,10 +22,5 @@
     "noImplicitAny": false,
     "rootDir": ".",
     "strictNullChecks": true,
-    "paths": {
-      "~/*": [
-        "./src/*"
-      ]
-    }
   }
 }

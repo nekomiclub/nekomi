@@ -2,6 +2,7 @@
 
 import { FC } from 'react';
 import { PopupButton, PopupWindow } from '@fullkekw/popup';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
@@ -9,7 +10,6 @@ import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
 import { cn } from '~/shared/utilities/classnames';
 
 import StyledButton from './styled/StyledButton';
-import StyledIcon from './styled/StyledIcon';
 import Tooltip from './Tooltip';
 
 

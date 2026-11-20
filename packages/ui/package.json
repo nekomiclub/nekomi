@@ -1,16 +1,25 @@
 {
   "name": "@nekomi/ui",
   "type": "module",
+  "imports": {
+    "#ui/*.js": "./src/*.ts",
+    "#ui/*.tsx": "./src/*.tsx"
+  },
   "exports": {
+    "./*": "./src/*/index.ts",
     "./*.js": "./src/*.ts",
     "./*.jsx": "./src/*.tsx"
   },
   "scripts": {},
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "@nekomi/icons": "workspace:*"
+  },
   "peerDependencies": {
     "@types/react": "^19",
     "@types/react-dom": "19",
+    "next": "^16",
     "react": "^19",
-    "react-dom": "^19",
-    "next": "^16"
+    "react-dom": "^19"
   }
 }

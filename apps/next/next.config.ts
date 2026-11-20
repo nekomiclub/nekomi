@@ -9,6 +9,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  transpilePackages: ['@nekomi/ui', '@nekomi/icons'],
   images: {
     unoptimized: true,
     remotePatterns: [{

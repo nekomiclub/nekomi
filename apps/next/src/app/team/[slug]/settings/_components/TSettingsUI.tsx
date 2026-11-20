@@ -1,9 +1,9 @@
 'use client';
 
 import { FC } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
 import { IcoSocialInstagram, IcoSocialTelegram, IcoSocialTiktok, IcoSocialYoutube, IcoSupportByMeACoffee, IcoSupportDiaka, IcoSupportMonobank, IcoSupportPatreon } from '~/shared/components/Icons';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import { UIField, UIFieldState } from '~/shared/components/UI/Input';

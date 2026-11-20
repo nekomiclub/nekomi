@@ -1,8 +1,8 @@
 import { FC } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 
 import Routes from '~/routes';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { TFeedHydrated } from '~/shared/lib/api/api-types';
 import cn from '~/shared/utilities/classnames';
 

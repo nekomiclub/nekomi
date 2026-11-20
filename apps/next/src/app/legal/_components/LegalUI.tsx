@@ -1,9 +1,9 @@
 'use client';
 
 import React, { FC, ReactNode } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledM } from '~/shared/components/styled/StyledText';
 
 

@@ -2,6 +2,8 @@
 
 import { FC, useLayoutEffect, useState } from 'react';
 import { useRouter } from '@bprogress/next';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import Link from 'next/link';
 
@@ -10,10 +12,8 @@ import { HandleClientError } from '~/shared/components/Errors';
 import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
 import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import StyledButton from '~/shared/components/styled/StyledButton';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { InvokeGoogleSignin } from '~/shared/lib/auth-lib';
-import { TextSM } from '~/shared/ui/StyledText';
 import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { setter, state } from '~/shared/utilities/utilities';

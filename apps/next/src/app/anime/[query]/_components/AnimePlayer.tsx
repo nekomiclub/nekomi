@@ -2,13 +2,13 @@
 
 import { createContext, FC, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import MediaQuery from 'react-responsive';
 
 import conf from '~/conf';
 import { NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
 import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import StyledButton from '~/shared/components/styled/StyledButton';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
 import { StyledM, StyledS } from '~/shared/components/styled/StyledText';
 import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TAnimePlayerVOD, TAnimeVODProvider, TTeamMinified } from '~/shared/lib/api/api-types';

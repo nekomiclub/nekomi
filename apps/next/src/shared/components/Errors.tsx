@@ -1,6 +1,7 @@
 'use client';
 
 import { FC } from 'react';
+import { Text2XL, TextXL, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 import { AxiosError } from 'axios';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,8 +11,6 @@ import conf, { isDevelopment } from '~/conf';
 import { NotifyError } from './nofity/NotifyStatus';
 import StyledButton from './styled/StyledButton';
 import { StyledM } from './styled/StyledText';
-
-import { Text2XL, TextXL, TextXS } from '../ui/StyledText';
 
 
 

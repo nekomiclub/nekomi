@@ -1,9 +1,9 @@
 'use client';
 
 import { FC } from 'react';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
 import { USettingsLinkSocialStatusType } from '~/app/user/[username]/settings/USettingsPageData';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
 import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import cn from '~/shared/utilities/classnames';

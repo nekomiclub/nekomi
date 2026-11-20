@@ -4,6 +4,7 @@ import { NextPage } from 'next';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
 import { PopupWindow } from '@fullkekw/popup';
+import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Skeleton from 'react-loading-skeleton';
@@ -16,8 +17,6 @@ import { TAnimeSearchResult, TTeamSearchResult, TUserSearchResult } from '~/shar
 import { cn } from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { randomNumber } from '~/shared/utilities/utilities';
-
-import StyledIcon from '../styled/StyledIcon';
 
 
 
