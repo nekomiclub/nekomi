@@ -1,4 +1,4 @@
-import { StateSetter, StateTuple } from "../types/types";
+import { StateSetter, StateTuple } from '../types/types';
 
 
 

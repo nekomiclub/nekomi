@@ -13,7 +13,8 @@
   "scripts": {},
   "dependencies": {
     "clsx": "^2.1.1",
-    "@nekomi/icons": "workspace:*"
+    "@nekomi/icons": "workspace:*",
+    "@nekomi/configs": "workspace:*"
   },
   "peerDependencies": {
     "@types/react": "^19",
