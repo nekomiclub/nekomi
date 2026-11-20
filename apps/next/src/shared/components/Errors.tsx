@@ -1,7 +1,11 @@
 'use client';
 
 import { FC } from 'react';
-import { Text2XL, TextXL, TextXS } from '@nekomi/ui/shared/ui/StyledText';
+import MaterialCottage from '@nekomi/icons/MaterialCottage.js';
+import MaterialEmergencyHome from '@nekomi/icons/MaterialEmergencyHome.js';
+import MaterialRefresh from '@nekomi/icons/MaterialRefresh.js';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { Text2XL, TextMD, TextXL, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 import { AxiosError } from 'axios';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,8 +13,7 @@ import Link from 'next/link';
 import conf, { isDevelopment } from '~/conf';
 
 import { NotifyError } from './nofity/NotifyStatus';
-import StyledButton from './styled/StyledButton';
-import { StyledM } from './styled/StyledText';
+
 
 
 
@@ -41,12 +44,12 @@ export const ErrorNoConnection: FC<IErrorNoConnectionProps> = (props) => {
 
     <div className="flex flex-col gap-2 items-center">
       <Text2XL tag="h1" text={`Неможливо зв’язатись з сервером`} center bold />
-      <StyledM text={`Перевірте ваше підключення до інтернету або зачекайте поки ми вирішимо проблему`} color="text-secondary" center />
+      <TextMD text={`Перевірте ваше підключення до інтернету або зачекайте поки ми вирішимо проблему`} color="var(--colors-text-secondary)" center />
       {props.code && <TextXS text={props.code} color="var(--colors-text-muted)" center />}
     </div>
 
     <Link href={conf.variables.telegram_channel} target="_blank">
-      <StyledButton as="div" text="Повідомити про проблему" color="secondary" iconLeading="EmergencyHome" />
+      <StyledButton size="md" as="div" label="Повідомити про проблему" color="secondary" iconLeading={<MaterialEmergencyHome />} />
     </Link>
   </div>;
 };
@@ -59,19 +62,19 @@ export const ErrorNotFound: FC = () => {
 
     <div className="flex flex-col gap-2 items-center">
       <Text2XL tag="h1" text={`Сторінку не знайдено`} center bold />
-      <StyledM text={`Ми шукали всюди, але все ж не змогли знайти сторінку, яку ви шукаєте`} color="text-secondary" center />
+      <TextMD text={`Ми шукали всюди, але все ж не змогли знайти сторінку, яку ви шукаєте`} color="var(--colors-text-secondary)" center />
     </div>
 
-    <StyledButton text="На головну" color="primary" iconLeading="Cottage" />
+    <Link href={'/'}>
+      <StyledButton size="md" color="primary" label={`На головну`} iconLeading={<MaterialCottage />} as="div" />
+    </Link>
   </div>;
 };
 
 
 
 export const ErrorWentWrong: FC<IErrorWentWrongProps> = (props) => {
-  function refreshPage() {
-    window.location.reload();
-  }
+  const refreshPage = () => window.location.reload();
 
 
 
@@ -80,14 +83,14 @@ export const ErrorWentWrong: FC<IErrorWentWrongProps> = (props) => {
 
     <div className="flex flex-col gap-2 items-center">
       <TextXL tag="h1" text={`Щось пішло не так`} center bold />
-      <StyledM text={`Спробуйте пізніше або повідомте нам про помилку`} color="text-secondary" center />
+      <TextMD text={`Спробуйте пізніше або повідомте нам про помилку`} color="var(--colors-text-secondary)" center />
     </div>
 
     <div className="flex items-center gap-2">
-      <StyledButton text="Спробувати ще раз" color="primary" iconLeading="Refresh" onClick={refreshPage} />
+      <StyledButton size="md" color="primary" label="Спробувати ще раз" iconLeading={<MaterialRefresh />} onClick={refreshPage} />
 
       <Link href={conf.variables.telegram_channel} target="_blank">
-        <StyledButton as="div" text="Повідомити про помилку" color="secondary" iconLeading="EmergencyHome" />
+        <StyledButton size="md" color="secondary" as="div" label="Повідомити про помилку" iconLeading={<MaterialEmergencyHome />} />
       </Link>
     </div>
 

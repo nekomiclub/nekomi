@@ -9,7 +9,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@nekomi/ui', '@nekomi/icons'],
+  transpilePackages: ['@nekomi/ui'],
   images: {
     unoptimized: true,
     remotePatterns: [{
@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   },
   devIndicators: false,
   experimental: {
+    optimizePackageImports: ['@nekomi/ui', '@nekomi/icons'],
     serverActions: {
       bodySizeLimit: '100mb'
     }

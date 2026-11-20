@@ -1,3 +1,4 @@
+import '~/shared/styles/grain.scss';
 import '@nekomi/ui/styles';
 
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
@@ -89,7 +90,7 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
 
 
   return <html lang="uk">
-    <body className={`bg-[var(--color-dark)] ${fontManrope.variable} ${fontCG.variable}`}>
+    <body className={`${fontManrope.variable} ${fontCG.variable}`}>
       {isServerAlive ? <StateProvider user={user} isSessionExpired={isSessionExpired}>
         <SkeletonTheme baseColor="#181818" highlightColor="#222">
           <NavigationWidget />
