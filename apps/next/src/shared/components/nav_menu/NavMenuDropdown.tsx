@@ -2,7 +2,9 @@
 
 import { FC } from 'react';
 import { MenuWrapper } from '@fullkekw/fkw-menu';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialFolderCopy from '@nekomi/icons/MaterialFolderCopy.js';
+import MaterialLogout from '@nekomi/icons/MaterialLogout.js';
+import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
 import Link from 'next/link';
 
 import Routes from '~/routes';
@@ -30,13 +32,13 @@ const NavMenuDropdown: FC<IProps> = ({ user, logout, className }) => {
     </Link>
 
     <Link href={`${Routes.user.path({ username: user.username })}#user-libs`} className="flex items-center gap-[16px] px-[16px] py-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
-      <StyledIcon icon="FolderCopy" size={24} color="#fff" />
+      <MaterialFolderCopy size={24} color="#fff" />
 
       <p className="text-white w-full ">Теки</p>
     </Link>
 
     <Link href={Routes.user_settings.path({ username: user.username })} className="flex items-center gap-[16px] px-[16px] py-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
-      <StyledIcon icon="Settings" size={24} color="#fff" />
+      <MaterialSettings size={24} color="#fff" />
 
       <p className="text-white w-full ">Налаштування</p>
     </Link>
@@ -45,7 +47,7 @@ const NavMenuDropdown: FC<IProps> = ({ user, logout, className }) => {
     <span className="w-full h-[1px] block bg-grey"></span>
 
     <button className="flex items-center gap-[16px] px-[16px] py-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light" onClick={logout}>
-      <StyledIcon icon="Logout" size={24} color="#ff464e" />
+      <MaterialLogout size={24} color="#ff464e" />
 
       <p className="text-white text-center w-full font-bold ">Вийти</p>
     </button>

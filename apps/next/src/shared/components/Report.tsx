@@ -2,7 +2,7 @@
 
 import { FC } from 'react';
 import { PopupButton, PopupWindow } from '@fullkekw/popup';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialFlag from '@nekomi/icons/MaterialFlag.js';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
@@ -30,7 +30,7 @@ export const ReportModal: FC = (props) => {
   return <PopupWindow className="px-[24px] py-[40px] max-w-[700px] w-full" id={REPORT_MODAL_ID}>
     <div className="w-full bg-dark-primary flex flex-col gap-[24px] p-[16px] rounded-[4px]">
       <div className="flex flex-col gap-[8px] items-center">
-        <StyledIcon icon="Flag" size={64} color="#fff" />
+        <MaterialFlag size={64} color="#fff" />
 
         <div className="flex flex-col gap-[4px] items-center">
           <p className="text-white text-[24px]  text-center">Репорт</p>
@@ -70,14 +70,14 @@ export const ReportButton: FC<IReportButtonProps> = (props) => {
     </Tooltip>}
 
     {props.type === 'text' && <PopupButton className={cn('flex justify-center items-center gap-[8px]')} popupId={REPORT_MODAL_ID}>
-      <StyledIcon icon="Flag" size={24} color="#555" />
+      <MaterialFlag size={24} color="#555" />
 
       <p className="text-grey-new ">{text}</p>
     </PopupButton>}
 
     {props.type === 'button' && <PopupButton popupId={REPORT_MODAL_ID}>
       <StyledButton as="div" className={cn('flex justify-center items-center gap-[8px] px-[16px] py-[8px]')}>
-        <StyledIcon icon="Flag" size={24} color="#fff" />
+        <MaterialFlag size={24} color="#fff" />
 
         <p className="text-white ">{text}</p>
       </StyledButton>

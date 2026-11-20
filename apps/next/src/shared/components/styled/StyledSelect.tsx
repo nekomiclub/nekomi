@@ -2,7 +2,7 @@
 
 import { FC, Fragment, useId, useMemo, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialExpandAll from '@nekomi/icons/MaterialExpandAll.js';
 
 import { StateSetter } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
@@ -61,7 +61,7 @@ const StyledSelect: FC<IStyledSelectProps> = (props) => {
         {props.triggerContent && <props.triggerContent />}
         {!props.triggerContent && <StyledM text={props.options.find(el => el.slug === props.slug)?.title ?? 'N/A'} color={disabled ? 'text-muted' : 'text'} lineClamp={1} />}
 
-        <StyledIcon icon="ExpandAll" size={16} color="var(--color-text-muted)" className={cn(`sui-select-trigger_arrow`)} />
+        <MaterialExpandAll size={16} color="var(--color-text-muted)" className={cn(`sui-select-trigger_arrow`)} />
       </StyledButton>
     </MenuTrigger>
 

@@ -1,7 +1,9 @@
 'use client';
 
 import { FC } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialCancel from '@nekomi/icons/MaterialCancel.js';
+import MaterialCheckCircle from '@nekomi/icons/MaterialCheckCircle.js';
+import MaterialError from '@nekomi/icons/MaterialError.js';
 import { ToastContentProps } from 'react-toastify';
 
 import { IDv4 } from '~/shared/utilities/create-id';
@@ -43,9 +45,9 @@ const Notification: FC<IProps> = (props) => {
     <div className={`cui-notify_progressBar w-[2px] h-full absolute bottom-0 left-0 z-[2] cui-notify_progressBar--${type}`} id={id}></div>
 
     <div className="flex items-center gap-[16px]">
-      {type === 'success' && <StyledIcon icon="CheckCircle" size={24} color={`var(--color-info-${type})`} />}
-      {type === 'warn' && <StyledIcon icon="Error" size={24} color={`var(--color-info-${type})`} />}
-      {type === 'error' && <StyledIcon icon="Cancel" size={24} color={`var(--color-info-${type})`} />}
+      {type === 'success' && <MaterialCheckCircle size={24} color={`var(--color-info-${type})`} />}
+      {type === 'warn' && <MaterialError size={24} color={`var(--color-info-${type})`} />}
+      {type === 'error' && <MaterialCancel size={24} color={`var(--color-info-${type})`} />}
 
       <p className="text-white text-[20px] ">{title}</p>
     </div>

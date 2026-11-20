@@ -4,6 +4,13 @@ import { NextPage } from 'next';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
 import { PopupWindow } from '@fullkekw/popup';
+import MaterialAcute from '@nekomi/icons/MaterialAcute.js';
+import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
+import MaterialExpandAll from '@nekomi/icons/MaterialExpandAll.js';
+import MaterialLiveHelp from '@nekomi/icons/MaterialLiveHelp.js';
+import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
+import MaterialStar from '@nekomi/icons/MaterialStar.js';
+import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -207,7 +214,7 @@ const NavMenuSearch: NextPage<IProps> = ({ dialogId }) => {
           <MenuTrigger className="flex gap-[12px] items-center p-[12px] border-r border-dark-medium" anchor>
             <MenuSearchSelectTypeButton type={searchType} />
 
-            <StyledIcon icon="ExpandAll" size={12} color="#555" />
+            <MaterialExpandAll size={12} color="#555" />
           </MenuTrigger>
 
           <MenuWrapper className="bg-dark-primary border rounded-t-none border-dark-light flex flex-col rounded-[4px] overflow-hidden min-w-fit w-full">
@@ -221,7 +228,7 @@ const NavMenuSearch: NextPage<IProps> = ({ dialogId }) => {
           <input className="p-[12px] bg-transparent w-full  text-white placeholder: placeholder:text-grey-new" type="text" value={searchText} onChange={e => setSearchText(e.target.value)} placeholder="Що шукаємо?" autoComplete="off" id="search-searchBar" />
 
           <button className="p-[12px] flex justify-center items-center" type="submit">
-            <StyledIcon icon="Search" size={24} color={searchText.length > 0 ? '#fff' : '#555'} className="duration-100" />
+            <MaterialSearch size={24} color={searchText.length > 0 ? '#fff' : '#555'} className="duration-100" />
           </button>
         </form>
       </div>
@@ -231,21 +238,21 @@ const NavMenuSearch: NextPage<IProps> = ({ dialogId }) => {
         <div className={cn('flex flex-col gap-[4px]', searchResults.length && (showStartTyping || showNotFound || usePatcherRouting) && 'pb-[16px]')}>
           {/* Start typing */}
           {showStartTyping && !usePatcherRouting && <div className="flex items-center gap-[16px] px-[12px]">
-            <StyledIcon icon="Star" size={16} color="#555" />
+            <MaterialStar size={16} color="#555" />
 
             <p className="text-grey-new ">Наприклад: {startTypingText}</p>
           </div>}
 
           {/* Not found */}
           {showNotFound && <div className="flex items-center gap-[16px] px-[12px]">
-            <StyledIcon icon="LiveHelp" size={16} color="#555" />
+            <MaterialLiveHelp size={16} color="#555" />
 
             <p className="text-grey-new ">Здається, в нас такого нема...</p>
           </div>}
 
           {/* Patcher hint */}
           {usePatcherRouting && searchType === 'anime' && !showNotFound && <div className="flex items-center gap-[16px] px-[12px]">
-            <StyledIcon icon="Edit" size={16} color="#555" />
+            <MaterialEdit size={16} color="#555" />
 
             <p className="text-grey-new ">Нове аніме буде відкрито в редакторі</p>
           </div>}
@@ -340,14 +347,14 @@ const MenuSearchResult: NextPage<IMenuSearchResultProps> = ({ item, type, usePat
 
         <div className="flex items-center gap-[8px] flex-wrap">
           <div className="flex items-center gap-[8px]">
-            <StyledIcon icon="StarHalf" size={16} color="#ff464e" />
+            <MaterialStarHalf size={16} color="#ff464e" />
 
             <p className="text-primary  font-bold whitespace-nowrap">{animeResult.score.toFixed(2) ?? '—'}</p>
           </div>
           <span className="text-grey-new ">•</span>
 
           <div className="flex items-center gap-[8px]">
-            <StyledIcon icon="Acute" size={16} color="#fff" />
+            <MaterialAcute size={16} color="#fff" />
 
             <p className="text-white  whitespace-nowrap">{`${animeResult.episodes_released ?? '—'} / ${animeResult.episodes_total ?? '—'}`}</p>
           </div>

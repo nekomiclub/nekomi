@@ -1,6 +1,8 @@
 'use client';
 
 import { FC, useMemo, useState } from 'react';
+import MaterialFavoriteFill from '@nekomi/icons/MaterialFavoriteFill.js';
+import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import Link from 'next/link';
@@ -79,12 +81,12 @@ export const UserLibItem: FC<IUserLibItemProps> = (props) => {
 
   return <Link href={Routes.user_lib.path({ username: props.user.username, lib_id: props.lib.id })} className="grow basis-[290px] w-full max-lg:basis-[250px] max-md:basis-[220px] max-sm:basis-[160px]">
     <StyledButton as="div" className="w-full flex flex-col items-center gap-[8px] p-[16px]">
-      {icon === 'Favorite' && <StyledIcon icon={'FavoriteFill'} size={80} color="#fff" />}
+      {icon === 'Favorite' && <MaterialFavoriteFill size={80} color="#fff" />}
       {icon !== 'Favorite' && <StyledIcon icon={icon} size={80} color="#fff" />}
 
       <div className="flex items-center gap-[16px]">
         {isOwner && !isPublic && <Tooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
-          <StyledIcon icon="VisibilityLock" size={20} color="#555" />
+          <MaterialVisibilityLock size={20} color="#555" />
         </Tooltip>}
 
         <div className="flex items-center gap-[8px]">

@@ -2,7 +2,7 @@
 
 import { NextPage } from 'next';
 import { useEffect, useState } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialBrokenImage from '@nekomi/icons/MaterialBrokenImage.js';
 import ImageNext from 'next/image';
 import Skeleton from 'react-loading-skeleton';
 
@@ -70,7 +70,7 @@ const StyledImage: NextPage<IStyledImageProps> = (props) => {
   return <div className={cn('sui-image-wrapper', props.className)} style={{ width, height, borderRadius }}>
     {/* Fallback */}
     {!props.hideFallback && <div className={cn(`sui-image-error`, !isErrored && 'sui-image--hide')}>
-      <StyledIcon icon="BrokenImage" className="sui-image-error_icon" color="var(--color-text-muted)" />
+      <MaterialBrokenImage className="sui-image-error_icon" color="var(--color-text-muted)" />
     </div>}
 
     {/* Loading */}

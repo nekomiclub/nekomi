@@ -1,7 +1,8 @@
 'use client';
 
 import { FC } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialClockLoader40 from '@nekomi/icons/MaterialClockLoader40.js';
+import MaterialUpdate from '@nekomi/icons/MaterialUpdate.js';
 
 import { USettingsLinkSocialStatusType } from '~/app/user/[username]/settings/USettingsPageData';
 import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
@@ -56,8 +57,8 @@ export const USettingsControls: FC<IControlsProps> = (props) => {
 
     <button className={cn('flex gap-[16px] items-center justify-center w-[190px] shrink-0 px-[16px] py-[8px] border border-dark-light bg-dark-medium duration-200 rounded-[4px] hover:bg-dark-light focus-visible:bg-dark-light', isDisabled && 'cursor-not-allowed', props.isSaving && '!cursor-wait')} disabled={isDisabled} onClick={props.saveChanges}>
       <div className="w-[20px] h-[20px] relative max-md:w-full">
-        <StyledIcon icon="Update" size={20} color={!isDisabled ? '#fff' : '#555'} className={cn(`absolute inset-0 duration-200`, props.isSaving && 'opacity-0')} />
-        <StyledIcon icon="ClockLoader40" size={20} color="#555" className={cn(`absolute inset-0 duration-200`, !props.isSaving && 'opacity-0')} />
+        <MaterialUpdate size={20} color={!isDisabled ? '#fff' : '#555'} className={cn(`absolute inset-0 duration-200`, props.isSaving && 'opacity-0')} />
+        <MaterialClockLoader40 size={20} color="#555" className={cn(`absolute inset-0 duration-200`, !props.isSaving && 'opacity-0')} />
       </div>
 
       <p className={cn(' duration-200 whitespace-nowrap', !isDisabled ? 'text-white' : 'text-grey-new')}>

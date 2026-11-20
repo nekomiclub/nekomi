@@ -1,6 +1,6 @@
 import './styles.scss';
 
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 
 import API from '~/shared/lib/api';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
@@ -62,7 +62,7 @@ export default async function HomePageRSC() {
 
     {/* Hight rate */}
     <div className="wrapper gap-[32px]">
-      {feed.highest_rate.length > 0 && <HomeCategory label="З високою оцінкою" icon={<StyledIcon icon="StarHalf" size={32} color="#fff" className="max-md:w-[24x] max-md:h-[24px]" />} animes={feed.highest_rate} />}
+      {feed.highest_rate.length > 0 && <HomeCategory label="З високою оцінкою" icon={<MaterialStarHalf size={32} color="#fff" className="max-md:w-[24x] max-md:h-[24px]" />} animes={feed.highest_rate} />}
     </div>
   </main>;
 }

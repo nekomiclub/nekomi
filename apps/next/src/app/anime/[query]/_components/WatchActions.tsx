@@ -1,7 +1,7 @@
 'use client';
 
 import { FC, useMemo } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialLiveTv from '@nekomi/icons/MaterialLiveTv.js';
 import Link from 'next/link';
 
 import StyledImage from '~/shared/components/styled/StyledImage';
@@ -30,7 +30,7 @@ export const WatchActions: FC<IProps> = (props) => {
   return <div className={cn(`flex gap-[8px] max-sm:flex-col max-sm:gap-[4px]`)}>
     {/* Anime has episodes and does not infringing dmca */}
     {props.hasEpisodes && !isDMCARestricted && <Link href={'#player'} scroll className="ui-button watch-meta-action">
-      <StyledIcon icon="LiveTv" size={24} color="#fff" className="max-md:w-[20px] max-md:h-[20px]" />
+      <MaterialLiveTv size={24} color="#fff" className="max-md:w-[20px] max-md:h-[20px]" />
 
       <p className="text-white  uppercase max-sm:text-[14px]">розпочати перегляд</p>
     </Link>}

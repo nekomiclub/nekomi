@@ -1,6 +1,8 @@
 'use client';
 
 import { createContext, FC, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
+import MaterialStat0 from '@nekomi/icons/MaterialStat0.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import MediaQuery from 'react-responsive';
@@ -419,7 +421,7 @@ const AnimePlayerTeamItem: FC<IAnimePlayerTeamItemProps> = (props) => {
 
       {!isEmpty(props.team.vods) && <StyledS text={`${props.team.vods.length} еп.`} fontWeight={600} color="accent" className="ap-player-team-info_item ap-player-team_episodesReleased" />}
 
-      {props.isSelected && <StyledIcon icon="Stat0" size={16} color="var(--color-accent)" />}
+      {props.isSelected && <MaterialStat0 size={16} color="var(--color-accent)" />}
     </div>
   </StyledButton>;
 };
@@ -482,7 +484,7 @@ const AnimePlayerNextEpisode: FC<IAnimePlayerNextEpisodeProps> = (props) => {
 
         {/* Screenshot does not exist fallback */}
         <div className="ap-player-next_rate ap-player-next_rate--large">
-          <StyledIcon icon="StarHalf" size={20} color="var(--color-text)" />
+          <MaterialStarHalf size={20} color="var(--color-text)" />
 
           <StyledM text={Number(episodeMeta?.score).toFixed(2)} color="text" bold />
         </div>

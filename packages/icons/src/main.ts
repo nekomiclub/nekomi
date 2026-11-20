@@ -12,6 +12,79 @@ const OUT = '_icons';
 
 
 
+const remainMask = [
+  'StarHalf',
+  'VolumeOff',
+  'VolumeUp',
+  'LiveTv',
+  'Stat0',
+  'HourglassBottom',
+  'Translate',
+  'CalendarMonth',
+  'Ungroup',
+  'Star',
+  'Edit',
+  'SupervisorAccount',
+  'IndeterminateQuestionBox',
+  'AlternateEmail',
+  'CalendarAddOn',
+  'Group',
+  'ArrowDropDown',
+  'Update',
+  'ClockLoader40',
+  'VisibilityLock',
+  'ExtensionOff',
+  'FavoriteFill',
+  'MoreHoriz',
+  'Acute',
+  'EmergencyHome',
+  'Cottage',
+  'Refresh',
+  'CodeBlocks',
+  'Contract',
+  'Encrypted',
+  'Flag',
+  'Settings',
+  'Link',
+  'AccountBox',
+  'Backup',
+  'Search',
+  'Home',
+  'FolderCopy',
+  'Menu',
+  'Close',
+  'Login',
+  'Logout',
+  'ExpandAll',
+  'LiveHelp',
+  'CheckCircle',
+  'Error',
+  'Cancel',
+  'BrokenImage',
+  'Target',
+  'QuestionExchange',
+  'CheckSmall',
+  'CloseSmall',
+  'Movie',
+  'AdaptiveAudioMic',
+  'ClosedCaption',
+  'Autoplay',
+  'ArrowRightAlt',
+  'CreateNewFolder',
+  'Favorite',
+  'AutoDelete',
+  'Stack',
+  'BookmarkAdded',
+  'Visibility',
+  'GalleryThumbnail',
+  'QuestionMark',
+  'Slideshow',
+  'Person',
+  'Mic',
+]
+
+
+
 const toPascal = (s) =>
   s.split(/[-_\s]+/).filter(Boolean).map((p) => p[0].toUpperCase() + p.slice(1)).join('');
 
@@ -33,6 +106,10 @@ async function main() {
   for (const file of fs.readdirSync(SRC).filter(el => el.endsWith('.svg'))) {
     const name = toName(path.basename(file, '.svg'));
     const svg = fs.readFileSync(path.join(SRC, file), 'utf8');
+
+    if (!remainMask.includes(name.replace('Material', ''))) continue;
+
+
 
     const code = await transform(svg, {
       plugins: [svgo, jsx],

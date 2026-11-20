@@ -2,7 +2,7 @@
 
 import { FC, useLayoutEffect, useState } from 'react';
 import { useRouter } from '@bprogress/next';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import Link from 'next/link';
@@ -53,7 +53,7 @@ const NavigationWidget: FC<IProps> = (props) => {
 
         {/* Searchbar */}
         <button className="nkw-nav-header-search nku-squish">
-          <StyledIcon icon="Search" size={20} color="var(--colors-text-muted)" />
+          <MaterialSearch size={20} color="var(--colors-text-muted)" />
 
           <TextSM text={`Пошук ...`} className="nkw-nav-header-search_title" />
         </button>

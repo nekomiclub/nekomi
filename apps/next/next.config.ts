@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
   },
   devIndicators: false,
   experimental: {
-    optimizePackageImports: ['@nekomi/ui', '@nekomi/icons'],
+    optimizePackageImports: ['@nekomi/ui'],
     serverActions: {
       bodySizeLimit: '100mb'
     }

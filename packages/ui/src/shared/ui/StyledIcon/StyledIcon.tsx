@@ -29,6 +29,7 @@ const iconCache = new Map<string, ComponentType<SVGProps<SVGSVGElement>>>();
 
 
 
+/** @deprecated prefer standalone icon import */
 const StyledIcon: FC<IProps> = ({ icon, ...props }) => {
   let Icon = useMemo(() => {
     let Icon = iconCache.get(icon);

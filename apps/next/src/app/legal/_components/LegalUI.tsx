@@ -1,7 +1,7 @@
 'use client';
 
 import React, { FC, ReactNode } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialTranslate from '@nekomi/icons/MaterialTranslate.js';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { StyledM } from '~/shared/components/styled/StyledText';
@@ -46,7 +46,7 @@ export const LegalHeader: FC = (props) => {
 
   return <div className="flex items-center gap-[32px] justify-center w-full max-[880px]:flex-col">
     <button className="ui-button flex items-center gap-[16px] py-[8px] px-[16px]" onClick={toggleLocale}>
-      <StyledIcon icon="Translate" size={20} color="#fff" />
+      <MaterialTranslate size={20} color="#fff" />
 
       <StyledM text={locale === 'en' ? 'Українською' : 'English'} className="whitespace-nowrap" />
     </button>

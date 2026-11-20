@@ -1,7 +1,8 @@
 'use client';
 
 import React, { FC, useEffect, useRef, useState } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialVolumeOff from '@nekomi/icons/MaterialVolumeOff.js';
+import MaterialVolumeUp from '@nekomi/icons/MaterialVolumeUp.js';
 import * as loader from '@uiball/loaders';
 import { useIdleTimer } from 'react-idle-timer';
 
@@ -104,8 +105,8 @@ const HomeHeroTrailerScreen: FC<IProps> = (props) => {
 
         <button className="ui-button relative p-[16px] duration-200 rounded-[4px] flex justify-center items-center" tabIndex={0} onClick={mute}>
           <div className="relative w-[40px] h-[40px] max-sm:w-[24px] max-sm:h-[24px]">
-            <StyledIcon icon="VolumeOff" size={40} color="#fff" className={cn(`absolute inset-0 duration-200 max-sm:w-[24px] max-sm:h-[24px]`, isMuted && 'opacity-0')} />
-            <StyledIcon icon="VolumeUp" size={40} color="#fff" className={cn(`absolute inset-0 duration-200 max-sm:w-[24px] max-sm:h-[24px]`, !isMuted && 'opacity-0')} />
+            <MaterialVolumeOff size={40} color="#fff" className={cn(`absolute inset-0 duration-200 max-sm:w-[24px] max-sm:h-[24px]`, isMuted && 'opacity-0')} />
+            <MaterialVolumeUp size={40} color="#fff" className={cn(`absolute inset-0 duration-200 max-sm:w-[24px] max-sm:h-[24px]`, !isMuted && 'opacity-0')} />
           </div>
         </button>
       </div>

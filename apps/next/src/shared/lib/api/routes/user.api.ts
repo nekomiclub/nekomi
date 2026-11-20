@@ -18,6 +18,7 @@ import { NormalizedResponseType } from '../api-types';
 
 
 
+/** @deprecated rework into CSR */
 export const getSearch = APIMethodFactory(`/user/search`, APIOptionsSchemaFactory({
   method: 'get',
   searchParams: OpenAPI.GetUserSearchQueryParams,
@@ -31,7 +32,12 @@ export const getUser = APIMethodFactory(`/user`, APIOptionsSchemaFactory({
   method: 'get',
   searchParams: OpenAPI.GetUserQueryParams,
   response: OpenAPI.GetUserResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60
+  }
+});
 
 
 
@@ -41,7 +47,12 @@ export const getUserByQuery = APIMethodFactory(`/user/:qr`, APIOptionsSchemaFact
   params: OpenAPI.GetUserQrParams,
   searchParams: OpenAPI.GetUserQrQueryParams,
   response: OpenAPI.GetUserQrResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 15
+  }
+});
 
 
 
@@ -49,7 +60,12 @@ export const getLib = APIMethodFactory(`/user/:qr/lib/:libId`, APIOptionsSchemaF
   method: 'get',
   params: OpenAPI.GetUserQrLibLibIdParams,
   response: OpenAPI.GetUserQrLibLibIdResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 15
+  }
+});
 
 
 

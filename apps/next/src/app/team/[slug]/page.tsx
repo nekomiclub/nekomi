@@ -1,7 +1,7 @@
 import './styles.scss';
 
 import { Metadata } from 'next';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 
 import UserLayout from '~/shared/components/UserLayout';
 import { getCachedTeam } from '~/shared/lib/cached-api';
@@ -103,7 +103,7 @@ export default async function TeamPageRSC({ params, searchParams }: IRSCProps<IT
       </div>}
 
       <div className="flex items-center gap-[8px]">
-        <StyledIcon icon="CalendarMonth" size={16} color="#555555" />
+        <MaterialCalendarMonth size={16} color="#555555" />
 
         <p className="text-grey-new text-[12px] ">На nekomi з: {timestampToDayMonth(getUTC(team.created_at).timestamp)}</p>
       </div>

@@ -1,5 +1,8 @@
 import { FC } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
+import MaterialStar from '@nekomi/icons/MaterialStar.js';
+import MaterialSupervisorAccount from '@nekomi/icons/MaterialSupervisorAccount.js';
+import MaterialUngroup from '@nekomi/icons/MaterialUngroup.js';
 import Link from 'next/link';
 
 import Routes from '~/routes';
@@ -25,7 +28,7 @@ export const TeamAboutLink: FC<ITeamAboutLinkProps> = (props) => {
   return <li>
     <Link href={props.link} className="tpg-about_link flex items-center gap-[16px] py-[6px] px-[16px]" prefetch={false}>
       {props.label === 'telegram' && <IcoSocialTelegram width={24} height={24} fill="#555" />}
-      {props.label !== 'telegram' && <StyledIcon icon="Ungroup" size={24} color="#555" />}
+      {props.label !== 'telegram' && <MaterialUngroup size={24} color="#555" />}
 
       <p className="text-grey-new text-[24px]  max-lg:text-[16px]">{`${props.label.charAt(0).toUpperCase()}${props.label.slice(1)}`}</p>
     </Link>
@@ -42,9 +45,9 @@ export const TeamMember: FC<ITeamMemberProps> = (props) => {
       <p className={cn(`text-white  text-[20px] max-md:text-[20px] line-clamp-1 text-ellipsis break-all w-full`, props.member.role === 'leader' && 'font-bold !text-primary')}>@{props.member.username}</p>
 
       <div className="flex items-center gap-[8px]">
-        {props.member.role === 'leader' && <StyledIcon icon="Star" size={24} color="#fff" />}
-        {props.member.role === 'editor' && <StyledIcon icon="Edit" size={24} color="#555" />}
-        {props.member.role === 'member' && <StyledIcon icon="SupervisorAccount" size={24} color="#555" />}
+        {props.member.role === 'leader' && <MaterialStar size={24} color="#fff" />}
+        {props.member.role === 'editor' && <MaterialEdit size={24} color="#555" />}
+        {props.member.role === 'member' && <MaterialSupervisorAccount size={24} color="#555" />}
 
         {props.member.role === 'leader' && <p className="text-white">Лідер</p>}
         {props.member.role !== 'leader' && <p className="text-grey-new">

@@ -1,5 +1,7 @@
 import { FC } from 'react';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialCodeBlocks from '@nekomi/icons/MaterialCodeBlocks.js';
+import MaterialContract from '@nekomi/icons/MaterialContract.js';
+import MaterialEncrypted from '@nekomi/icons/MaterialEncrypted.js';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
@@ -22,21 +24,21 @@ const Footer: FC = () => {
       <ul className="h-[50px] flex items-center gap-y-[8px] gap-[32px] flex-wrap max-2xl:h-auto">
         <li>
           <Link href={conf.variables.github_repository} className="cui-footer-link">
-            <StyledIcon icon="CodeBlocks" size={20} color="#fff" />
+            <MaterialCodeBlocks size={20} color="#fff" />
             <p className="text-white ">Вихідний код</p>
           </Link>
         </li>
 
         <li>
           <Link href={Routes.legal_tos.path()} className="cui-footer-link">
-            <StyledIcon icon="Contract" size={20} color="#fff" />
+            <MaterialContract size={20} color="#fff" />
             <p className="text-white ">Угода користувача</p>
           </Link>
         </li>
 
         <li>
           <Link href={Routes.legal_privacy.path()} className="cui-footer-link">
-            <StyledIcon icon="Encrypted" size={20} color="#fff" />
+            <MaterialEncrypted size={20} color="#fff" />
             <p className="text-white ">Політика конфіденційності</p>
           </Link>
         </li>

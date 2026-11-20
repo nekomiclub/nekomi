@@ -2,6 +2,8 @@
 
 import { NextPage } from 'next';
 import { FC } from 'react';
+import MaterialHourglassBottom from '@nekomi/icons/MaterialHourglassBottom.js';
+import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
@@ -39,7 +41,7 @@ interface IAnimeGroupTitleProps {
 export const WatchNextEpisode: FC<WatchNextEpisodeProps> = ({ timestamp }) => {
   return <Tooltip className="w-full" content="Вказано час та дату виходу епізоду в Японії. Переклад та озвучення вийдуть пізніше.">
     <div className="watch-meta-detail_outlined">
-      <StyledIcon icon="HourglassBottom" size={24} color="#555 max-sm:w-[20px] max-sm:h-[20px]" />
+      <MaterialHourglassBottom size={24} color="#555 max-sm:w-[20px] max-sm:h-[20px]" />
 
       <div className="flex items-center gap-[8px] flex-wrap">
         <p className="text-grey-new  max-sm:text-[14px] whitespace-nowrap">Наступна серія вийде:</p>
@@ -73,7 +75,7 @@ export const WatchRating: NextPage<IWatchGenericProps> = ({ anime }) => {
     <div className="flex items-center gap-[8px]">
       <p className={cn('text-primary text-[24px] font-bold  max-sm:text-[16px]')}>{anime.score.toFixed(2) ?? '―'}</p>
 
-      <StyledIcon icon="StarHalf" size={24} color="#ff464e max-sm:w-[20px] max-sm:h-[20px]" />
+      <MaterialStarHalf size={24} color="#ff464e max-sm:w-[20px] max-sm:h-[20px]" />
     </div>
 
     <p className="text-grey-new  whitespace-nowrap">{anime.scored_by ? scoredByFormatter.format(anime.scored_by) : 'Немає'} оцінок</p>

@@ -1,7 +1,7 @@
 import './styles.scss';
 
 import { Metadata } from 'next';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
@@ -102,7 +102,7 @@ export default async function UserPageRSC(props: IRSCProps<IUserPageProps>) {
       </div>}
 
       <div className="flex items-center gap-[8px]">
-        <StyledIcon icon="CalendarMonth" size={16} color="#555555" />
+        <MaterialCalendarMonth size={16} color="#555555" />
 
         <Tooltip content={`Акаунт зареєстровано: ${timestampToDayMonth(getUTC(user.created_at).timestamp)}`}>
           <StyledM text={`${daysOnNekomi} ${wordDeclination(daysOnNekomi, ['день', 'дні', 'днів'])} на nekomi!`} className="text-[12px]" color="text-muted" />

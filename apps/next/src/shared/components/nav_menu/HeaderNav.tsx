@@ -3,7 +3,8 @@
 import { FC, useId } from 'react';
 import { Menu, MenuTrigger } from '@fullkekw/fkw-menu';
 import { PopupButton } from '@fullkekw/popup';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import MaterialArrowDropDown from '@nekomi/icons/MaterialArrowDropDown.js';
+import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -50,7 +51,7 @@ const HeaderNav: FC<IProps> = ({ user, logout, signin, searchPopupId, forceFocus
       </Tooltip>
 
       <PopupButton popupId={searchPopupId} onClick={forceFocus} className="ui-button max-w-[500px] w-full flex flex-row items-center gap-[8px] px-[12px] py-[8px]">
-        <StyledIcon icon="Search" size={16} color="#555" />
+        <MaterialSearch size={16} color="#555" />
 
         <p className="text-grey-new">Пошук...</p>
       </PopupButton>
@@ -61,7 +62,7 @@ const HeaderNav: FC<IProps> = ({ user, logout, signin, searchPopupId, forceFocus
           <MenuTrigger className="flex items-center gap-[8px] duration-200 relative" anchor>
             <StyledAvatar avatar={user.avatar} initials={user.username} borderRadius={4} width={`40px`} height={`40px`} priority className="rounded-[4px] overflow-hidden" alt="avatar" />
 
-            <StyledIcon icon="ArrowDropDown" size={24} color="#fff" className={cn(`duration-200`, isDropdownMenuOpen && 'rotate-180')} />
+            <MaterialArrowDropDown size={24} color="#fff" className={cn(`duration-200`, isDropdownMenuOpen && 'rotate-180')} />
           </MenuTrigger>
 
           <NavMenuDropdown user={user} logout={logout} />

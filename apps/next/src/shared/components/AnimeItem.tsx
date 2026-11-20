@@ -2,6 +2,9 @@
 
 import React, { FC, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
+import MaterialAcute from '@nekomi/icons/MaterialAcute.js';
+import MaterialMoreHoriz from '@nekomi/icons/MaterialMoreHoriz.js';
+import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledCheckbox } from '@nekomi/ui/shared/ui/StyledCheckbox';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
@@ -121,7 +124,7 @@ const AnimeItem: FC<IProps> = ({ anime, className, libControls }) => {
     {currentUser.id && libControls && <div className="!absolute p-[4px] w-full touch-none pointer-events-none z-[3]">
       <Menu id={editLibsMenuId} className="w-full flex justify-end" settings={{ align: 'stretch' }} gap={4} state={isEditLibsMenuOpen} stateSetter={setIsEditLibsMenuOpen}>
         <MenuTrigger className="w-[32px] h-[20px] flex justify-center items-center bg-dark-medium border border-dark-light rounded-[2px] opacity-[.7] duration-100 hover:opacity-100 touch-auto pointer-events-auto" anchor>
-          <StyledIcon icon="MoreHoriz" size={16} color="#fff" />
+          <MaterialMoreHoriz size={16} color="#fff" />
         </MenuTrigger>
 
         <AnimeItemEditMenu animeId={anime.id} />
@@ -147,13 +150,13 @@ const AnimeItem: FC<IProps> = ({ anime, className, libControls }) => {
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-[4px]">
-              <StyledIcon icon="Acute" size={16} color="#fff" />
+              <MaterialAcute size={16} color="#fff" />
 
               <p className="text-white text-[12px] ">{anime.episodes_total ?? '—'}</p>
             </div>
 
             <div className="flex items-center gap-[4px]">
-              <StyledIcon icon="StarHalf" size={16} color="#FF464E" />
+              <MaterialStarHalf size={16} color="#FF464E" />
 
               <p className="text-primary text-[12px] font-bold ">{anime.score ?? '—'}</p>
             </div>
