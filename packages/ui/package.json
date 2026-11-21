@@ -19,7 +19,8 @@
     "@nekomi/configs": "workspace:*",
     "@nekomi/icons": "workspace:*",
     "clsx": "^2.1.1",
-    "ldrs": "^1.1.9"
+    "ldrs": "^1.1.9",
+    "neko-popup": "^3.1.1"
   },
   "peerDependencies": {
     "@fullkekw/fkw-menu": "^1.1.1",
