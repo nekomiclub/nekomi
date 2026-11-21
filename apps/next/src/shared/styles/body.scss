@@ -12,6 +12,7 @@ body {
     position: fixed;
     z-index: -1;
     opacity: 0.02;
+    isolation: isolate;
 
     background-repeat: repeat;
     background-size: 128px 128px;

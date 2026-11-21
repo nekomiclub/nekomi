@@ -2,70 +2,171 @@
 
 // Widgets must be prefixed with nkw
 
-.nkw-nav {
-  &-header {
-    $border-color: #{$colors-dark-800};
+// NavigationWidget/Header
+.nkw-navh {
+  $border-color: #{$colors-dark-800};
 
-    display: block;
-    position: sticky;
-    inset: 0;
-    z-index: 20;
-    transition: 0.2s ease-in-out;
-    width: 100%;
+  display: block;
+  position: sticky;
+  inset: 0;
+  z-index: 20;
+  transition: 0.2s ease-in-out;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+
+  &--scrolled {
+    top: $spacings-spacing-050;
+  }
+
+  &-content {
+    padding: 0 $spacings-spacing-300;
     display: flex;
-    justify-content: center;
-    padding: 0 $spacings-spacing-100;
-    border-bottom: 1px solid $border-color;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacings-spacing-100;
+    width: 100%;
+    height: $header-height;
+    background: rgba($color: $colors-dark-950, $alpha: 0.7);
+    backdrop-filter: blur(12px);
+    transition: 0.2s ease-in-out;
+    border: 1px solid transparent;
+    border-radius: $radius-radius-025;
+    border-bottom-color: $border-color;
 
     &--scrolled {
-      top: $spacings-spacing-100;
-      border-bottom-color: transparent;
+      padding: 0 $spacings-spacing-100;
+      border-color: $border-color;
+      width: calc(100% - 64px);
+    }
+  }
+
+  &_logo {
+    &:hover {
+      animation: logo 0.4s ease-in-out;
+    }
+  }
+
+  &-user {
+    display: flex;
+    align-items: center;
+    gap: $spacings-spacing-200;
+  }
+
+  &-search {
+    padding: $spacings-spacing-050 $spacings-spacing-100;
+    border-radius: $spacings-spacing-012;
+    background: $colors-dark-950;
+    display: flex;
+    align-items: center;
+    gap: $spacings-spacing-050;
+    border: 1px solid $colors-dark-800;
+    max-width: 400px;
+    width: 100%;
+    transition: 0.1s ease-in-out;
+
+    &:hover {
+      background: $colors-dark-900;
     }
 
-    &-content {
-      padding: 0 $spacings-spacing-100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: $spacings-spacing-100;
-      width: 100%;
-      height: $header-height;
-      background: transparent;
-      transition: 0.1s ease-in-out;
-      border: 1px solid transparent;
-      border-radius: $radius-radius-025;
+    &_title {
+      color: $colors-text-muted;
+    }
+  }
 
-      &--scrolled {
-        background: $colors-dark-950;
-        border-color: $border-color;
+  &-menu {
+    background: $colors-dark-950;
+    border: 1px solid $colors-dark-800;
+    border-radius: $radius-radius-025;
+    width: 200px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    transform-origin: var(--transform-origin);
+    transition: 0.2s ease-in-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    &_positioner {
+      z-index: 20;
+    }
+
+    &_item {
+      width: 100%;
+      justify-content: start;
+      border-radius: 0;
+      border: none;
+
+      &:active {
+        transform: scale(1);
       }
     }
 
-    &-user {
-      display: flex;
-      align-items: center;
-      gap: $spacings-spacing-200;
-    }
-
-    &-search {
-      padding: $spacings-spacing-050 $spacings-spacing-100;
-      border-radius: $spacings-spacing-012;
-      background: $colors-dark-950;
-      display: flex;
-      align-items: center;
-      gap: $spacings-spacing-050;
-      border: 1px solid $colors-dark-800;
-      max-width: 400px;
-      width: 100%;
-      transition: 0.1s ease-in-out;
+    &-profile {
+      overflow: hidden;
 
       &:hover {
-        background: $colors-dark-900;
+        .nkw-navh-menu-profile_avatar {
+          scale: 1.1;
+        }
       }
 
-      &_title {
-        color: $colors-text-muted;
+      * {
+        z-index: 2;
+      }
+
+      &_avatar {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transition: 0.2s ease-in-out;
+      }
+
+      &_backdrop {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba($color: $colors-dark-950, $alpha: 0.5);
+        backdrop-filter: blur(4px);
       }
     }
+
+    &_logout {
+      border-top: 1px solid $colors-dark-800;
+
+      .nkb-text {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nkb-button-icon_leading {
+        svg {
+          fill: $colors-brand-500;
+        }
+      }
+    }
+  }
+}
+
+@keyframes logo {
+  from {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+
+  to {
+    transform: translateY(0);
   }
 }

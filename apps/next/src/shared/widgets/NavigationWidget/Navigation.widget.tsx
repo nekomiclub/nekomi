@@ -1,19 +1,28 @@
 'use client';
 
-import { FC, useLayoutEffect, useState } from 'react';
+import { FC, useEffect, useLayoutEffect, useState } from 'react';
+import { Menu } from '@base-ui/react';
 import { useRouter } from '@bprogress/next';
+import MaterialAccountCircle from '@nekomi/icons/MaterialAccountCircle.js';
+import MaterialCollectionsBookmark from '@nekomi/icons/MaterialCollectionsBookmark.js';
+import MaterialLogin from '@nekomi/icons/MaterialLogin.js';
+import MaterialLogout from '@nekomi/icons/MaterialLogout.js';
 import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
+import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import { firebaseApp } from '~/conf';
+import Routes from '~/routes';
 import { HandleClientError } from '~/shared/components/Errors';
 import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
 import StyledAvatar from '~/shared/components/styled/StyledAvatar';
-import StyledButton from '~/shared/components/styled/StyledButton';
-import { useAppSelector } from '~/shared/hooks/redux';
-import { InvokeGoogleSignin } from '~/shared/lib/auth-lib';
+import { useAppDispatch, useAppSelector } from '~/shared/hooks/redux';
+import { InvokeClientLogout, InvokeGoogleSignin } from '~/shared/lib/auth-lib';
+import userSlice, { userStateDefault } from '~/shared/store/reducers/userSlice';
 import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { setter, state } from '~/shared/utilities/utilities';
@@ -45,20 +54,20 @@ const NavigationWidget: FC<IProps> = (props) => {
 
 
   return <>
-    <header className={cn(`nkw-nav-header`, state(isScrolled) && 'nkw-nav-header--scrolled')}>
-      <div className={cn(`nkw-nav-header-content`, state(isScrolled) && 'nkw-nav-header-content--scrolled')}>
-        <Link href={'/'}>
+    <header className={cn(`nkw-navh`, state(isScrolled) && 'nkw-navh--scrolled')}>
+      <div className={cn(`nkw-navh-content`, state(isScrolled) && 'nkw-navh-content--scrolled')}>
+        <Link href={'/'} className="nkw-navh_logo">
           <IcoNekomiLogoWhite width={32} height={32} />
         </Link>
 
         {/* Searchbar */}
-        <button className="nkw-nav-header-search nku-squish">
+        <button className="nkw-navh-search nku-squish">
           <MaterialSearch size={20} color="var(--colors-text-muted)" />
 
-          <TextSM text={`Пошук ...`} className="nkw-nav-header-search_title" />
+          <TextSM text={`Пошук ...`} className="nkw-navh-search_title" />
         </button>
 
-        <div className="nkw-nav-header-user">
+        <div className="nkw-navh-user">
           {/* Easter egg */}
           <NavigationEasterEggFeature />
 
@@ -76,11 +85,65 @@ export default NavigationWidget;
 
 
 const HeaderUserAuthorized: FC = () => {
-  const user = useAppSelector(state => state.user);
+  const router = useRouter();
+  const pathname = usePathname();
 
-  return user.id && <>
-    <StyledAvatar avatar={user.avatar} initials={user.username} width="32px" height="32px" borderRadius={2} />
-  </>;
+  const user = useAppSelector(state => state.user);
+  const dispatch = useAppDispatch();
+
+  const isOpen = useState(false);
+
+
+
+  async function logout() {
+    try {
+      dispatch(userSlice.actions.reducer(userStateDefault));
+      setter(isOpen, false);
+
+      await InvokeClientLogout();
+
+      router.refresh();
+    } catch (e) {
+      HandleClientError(e);
+    }
+  }
+
+
+
+  useEffect(() => {
+    setter(isOpen, false);
+  }, [pathname]);
+
+
+
+  return user.id && <Menu.Root open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
+    <Menu.Trigger>
+      <StyledAvatar avatar={user.avatar} initials={user.username} width="32px" height="32px" borderRadius={2} />
+    </Menu.Trigger>
+
+    <Menu.Portal>
+      <Menu.Positioner sideOffset={16} align="start" className={`nkw-navh-menu_positioner`}>
+        <Menu.Popup className={`nkw-navh-menu`}>
+          <StyledButton size="sm" color="default" className="nkw-navh-menu_item nkw-navh-menu-profile">
+            <img src={user.avatar} alt="..." className="nkw-navh-menu-profile_avatar" />
+            <div className="nkw-navh-menu-profile_backdrop"></div>
+
+            <MaterialAccountCircle size={14} color="var(--colors-text)" />
+            <TextSM text={`Профіль`} bold />
+          </StyledButton>
+
+          <Link href={Routes.user.path({ username: user.username })}>
+            <StyledButton as="div" size="sm" color="default" label={'Списки'} iconLeading={<MaterialCollectionsBookmark />} className="nkw-navh-menu_item" />
+          </Link>
+          <Link href={Routes.user_settings.path({ username: user.username })}>
+            <StyledButton as="div" size="sm" color="default" label={'Налаштування'} iconLeading={<MaterialSettings />} className="nkw-navh-menu_item" />
+          </Link>
+
+          <StyledButton size="sm" color="default" label={'Вийти'} iconLeading={<MaterialLogout />} className="nkw-navh-menu_item nkw-navh-menu_logout" onClick={logout} />
+        </Menu.Popup>
+      </Menu.Positioner>
+    </Menu.Portal>
+  </Menu.Root>;
 };
 
 
@@ -119,5 +182,5 @@ const HeaderUserUnauthorized: FC = () => {
 
 
 
-  return !user.id && <StyledButton color="primary" text="Увійти" iconTrailing="Login" onClick={signin} />;
+  return !user.id && <StyledButton size="sm" color="primary" label="Увійти" iconTrailing={<MaterialLogin />} onClick={signin} />;
 };

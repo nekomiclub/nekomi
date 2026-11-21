@@ -81,6 +81,8 @@ const remainMask = [
   'Slideshow',
   'Person',
   'Mic',
+  'CollectionsBookmark',
+  'AccountCircle',
 ]
 
 

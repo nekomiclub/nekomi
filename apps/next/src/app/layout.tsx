@@ -1,4 +1,4 @@
-import '~/shared/styles/grain.scss';
+import '~/shared/styles/body.scss';
 import '@nekomi/ui/styles';
 
 import { Cormorant_Garamond, Manrope } from 'next/font/google';

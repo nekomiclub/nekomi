@@ -98,7 +98,7 @@ const StyledButton: FC<IStyledButtonProps> = ({
 
     {/* Content */}
     {!icon && <>
-      {label && <StyledText tag="span" className="nkb-button_label" bold {...{ text: label, size }} />}
+      {label && <StyledText tag="p" className="nkb-button_label" bold {...{ text: label, size }} />}
       {children}
     </>}
 
