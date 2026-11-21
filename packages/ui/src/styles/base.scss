@@ -415,6 +415,7 @@ $nkb-text-sizes: (
 
   display: flex;
   flex-direction: column;
+  position: relative;
 
   &-backdrop {
     background: rgba($color: $colors-dark-950, $alpha: 0.4);

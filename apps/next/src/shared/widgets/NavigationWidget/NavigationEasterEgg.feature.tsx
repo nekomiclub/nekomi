@@ -1,24 +1,34 @@
 'use client';
 
 import { FC, useEffect, useRef, useState } from 'react';
+import MaterialCloseSmall from '@nekomi/icons/MaterialCloseSmall.js';
+import { Modal } from '@nekomi/ui/shared/ui/Modal';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { TextLG, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 
-import { isProduction } from '~/conf';
+import { isDevelopment } from '~/conf';
 import { NotifySuccess } from '~/shared/components/nofity/NotifyStatus';
-import { setter, state } from '~/shared/utilities/utilities';
+import { setter, setterFn, state } from '~/shared/utilities/utilities';
 
 
 
 const NavigationEasterEggFeature: FC = (props) => {
   const { cps, registerClick } = useCps();
 
+  const modalId = 'nkw-navh-eemodal';
+
+  const isAvailable = useState(false);
+  const isModalOpen = useState(false);
   const totalClicks = useState(0);
   const isClickedEnough = useState(false);
   const isFirstClick = useState(true);
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+
 
 
   function click() {
-    if (isProduction && localStorage.getItem('nk:spam_the_kitten')) return;
+    if (!state(isAvailable)) return;
     if (state(isClickedEnough)) return;
 
     playSound('/assets/kitty.MP3');
@@ -26,35 +36,82 @@ const NavigationEasterEggFeature: FC = (props) => {
     setter(totalClicks, prev => prev + 1);
 
     if (state(isFirstClick)) {
-      NotifySuccess({ title: '@nekomi', message: 'SPAM THE KITTEN' });
+      NotifySuccess({ title: `SPAMM THE KITTYYY`, message: `That's the cutest thing I've ever seen in my life` });
 
       setter(isFirstClick, false);
     }
   }
 
+  const closeModal = () => {
+    const video = videoRef.current;
+    video?.pause();
 
+    setter(isModalOpen, false);
+  };
+
+
+
+  useEffect(() => {
+    setter(isAvailable, !localStorage.getItem('nk:spam_the_kitten') || isDevelopment);
+  });
 
   // Bop the kitten
   useEffect(() => {
     if (state(totalClicks) > 20 && cps > 5 && !state(isClickedEnough)) {
       setter(isClickedEnough, true);
       playSound('/assets/kitty-bop.MP3');
-      // TODO: Emit modal
+
+      const el = document.createElement('div');
+      el.className = 'nkw-navh_blackout';
+      document.body.appendChild(el);
 
       document.documentElement.requestFullscreen();
-      document.documentElement.classList.add('nkw-navh_blackout');
+
+      const video = videoRef.current;
+
+      if (video) {
+        video.volume = .5;
+        video.play();
+        setter(isModalOpen, true);
+      }
 
       setTimeout(() => {
-        document.documentElement.classList.remove('nkw-navh_blackout');
+        el.remove();
       }, 4900);
 
       localStorage.setItem('nk:spam_the_kitten', '1');
     }
   }, [cps, state(totalClicks), state(isClickedEnough)]);
 
+  useEffect(() => {
+    if (!state(isModalOpen)) closeModal();
+  }, [state(isModalOpen)]);
+
 
 
   return <>
+    {state(isAvailable) && <Modal
+      id={modalId}
+      className="nkw-navh-ee-modal"
+      isOpen={state(isModalOpen)}
+      setIsOpen={setterFn(isModalOpen)}
+      keep
+    >
+      <div className="nkw-navh-ee-modal-header">
+        <video src="https://cdn.nekomi.club/~default/header-easter-egg.mp4" className="nkw-navh-ee-modal_video" controls={false} ref={videoRef} preload="auto" />
+      </div>
+
+      <TextLG text={`BAN WHOEVE- © caseoh`} bold />
+
+      <div className="nkw-navh-ee-modal-content">
+        <StyledButton size="md" color="primary" disabled label={`OIIA OIIA`} className="nkw-navh-ee-modal_button" />
+        <TextXS text={`Система нагород поки відсутня. Кнопка нічого не робить ахахахахха`} color="var(--colors-dark-700)" />
+      </div>
+
+      {/* Close */}
+      <StyledButton size="md" color="transparent" icon iconLeading={<MaterialCloseSmall />} className="nkw-navh-ee-modal_close" onClick={closeModal} />
+    </Modal>}
+
     <img src="/assets/header-sonic.gif" alt="Sonic" width={24} height={26} onClick={state(isClickedEnough) ? undefined : click} />
   </>;
 };

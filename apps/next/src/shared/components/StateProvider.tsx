@@ -3,6 +3,7 @@
 import { FC, ReactNode, useEffect } from 'react';
 import { ProgressProvider as BProgress } from '@bprogress/next/app';
 import { PopupLayer } from '@fullkekw/popup';
+import { ModalLayer } from '@nekomi/ui/shared/ui/Modal';
 import { Provider } from 'react-redux';
 
 import { NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
@@ -46,11 +47,13 @@ const StateProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
       options={{ showSpinner: false }}
       shallowRouting
     >
-      <PopupLayer>
-        <ReportModal />
+      <ModalLayer>
+        <PopupLayer>
+          <ReportModal />
 
-        {children}
-      </PopupLayer>
+          {children}
+        </PopupLayer>
+      </ModalLayer>
     </BProgress>
   </Provider>;
 };
