@@ -8,6 +8,7 @@ import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledCheckbox } from '@nekomi/ui/shared/ui/StyledCheckbox';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import Link from 'next/link';
 
 import Routes from '~/routes';
@@ -19,7 +20,6 @@ import { cn } from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 
 import { NotifyWarn } from './nofity/NotifyStatus';
-import StyledImage from './styled/StyledImage';
 
 import { parseUserLibUI } from '../utilities/data-mappers';
 

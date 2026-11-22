@@ -5,10 +5,10 @@ import { MenuWrapper } from '@fullkekw/fkw-menu';
 import MaterialFolderCopy from '@nekomi/icons/MaterialFolderCopy.js';
 import MaterialLogout from '@nekomi/icons/MaterialLogout.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
+import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import Link from 'next/link';
 
 import Routes from '~/routes';
-import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';
 
@@ -27,7 +27,7 @@ interface IProps {
 const NavMenuDropdown: FC<IProps> = ({ user, logout, className }) => {
   return <MenuWrapper className={cn(`bg-dark-primary border border-dark-light rounded-[4px] w-[200px] flex flex-col`, className)}>
     <Link href={Routes.user.path({ username: user.username })} className="flex items-center gap-[16px] px-[16px] py-[8px] duration-200 hover:bg-dark-light focus-visible:bg-dark-light">
-      <StyledAvatar avatar={user.avatar} initials={user.username} borderRadius={4} width={`24px`} height={`24px`} className="rounded-[2px] overflow-hidden" alt="avatar" />
+      <StyledAvatar src={user.avatar} name={user.username} borderRadius={4} width={`24px`} height={`24px`} className="rounded-[2px] overflow-hidden" alt="avatar" />
       <p className="text-white w-full ">Профіль</p>
     </Link>
 

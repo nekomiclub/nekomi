@@ -9,6 +9,7 @@ import MaterialLogin from '@nekomi/icons/MaterialLogin.js';
 import MaterialLogout from '@nekomi/icons/MaterialLogout.js';
 import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
+import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
@@ -19,7 +20,6 @@ import { firebaseApp } from '~/conf';
 import Routes from '~/routes';
 import { HandleClientError } from '~/shared/components/Errors';
 import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
-import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import { useAppDispatch, useAppSelector } from '~/shared/hooks/redux';
 import { InvokeClientLogout, InvokeGoogleSignin } from '~/shared/lib/auth-lib';
 import userSlice, { userStateDefault } from '~/shared/store/reducers/userSlice';
@@ -118,7 +118,7 @@ const HeaderUserAuthorized: FC = () => {
 
   return user.id && <Menu.Root open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
     <Menu.Trigger>
-      <StyledAvatar avatar={user.avatar} initials={user.username} width="32px" height="32px" borderRadius={2} />
+      <StyledAvatar src={user.avatar} name={user.username} width="32px" height="32px" borderRadius={2} />
     </Menu.Trigger>
 
     <Menu.Portal>

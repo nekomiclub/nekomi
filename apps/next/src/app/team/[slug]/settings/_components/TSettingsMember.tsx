@@ -7,10 +7,10 @@ import MaterialCalendarAddOn from '@nekomi/icons/MaterialCalendarAddOn.js';
 import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
 import MaterialGroup from '@nekomi/icons/MaterialGroup.js';
 import MaterialStar from '@nekomi/icons/MaterialStar.js';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import Link from 'next/link';
 
 import Routes from '~/routes';
-import StyledImage from '~/shared/components/styled/StyledImage';
 import { ROLE_PERMISSION_ENUM, TEAM_ROLE_ENUM, TTeam, TTeamMemberExtended } from '~/shared/lib/api/api-types';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';

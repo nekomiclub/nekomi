@@ -4,12 +4,12 @@ import { createContext, FC, useContext, useEffect, useMemo, useRef, useState } f
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import MaterialStat0 from '@nekomi/icons/MaterialStat0.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import MediaQuery from 'react-responsive';
 
 import conf from '~/conf';
 import { NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
-import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import StyledButton from '~/shared/components/styled/StyledButton';
 import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
 import { StyledM, StyledS } from '~/shared/components/styled/StyledText';
@@ -396,8 +396,8 @@ const AnimePlayerTeamsList: FC<IAnimePlayerTeamsListProps> = (props) => {
 
 const AnimePlayerTeamAvatars: FC<IAnimePlayerTeamAvatarsProps> = (props) => {
   return <div className="ap-player-team_avatars" style={{ width: props.team.members.length === 1 ? 28 : 44 }}>
-    {props.team.members[0] && <StyledAvatar avatar={props.team.avatars[0]} width="28px" height="28px" initials={props.team.members[0]} />}
-    {props.team.members[1] && <StyledAvatar avatar={props.team.avatars[1]} width="28px" height="28px" initials={props.team.members[1]} />}
+    {props.team.members[0] && <StyledAvatar src={props.team.avatars[0]} width="28px" height="28px" name={props.team.members[0]} />}
+    {props.team.members[1] && <StyledAvatar src={props.team.avatars[1]} width="28px" height="28px" name={props.team.members[1]} />}
   </div>;
 };
 

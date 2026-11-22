@@ -2,13 +2,12 @@ import { FC } from 'react';
 import MaterialCodeBlocks from '@nekomi/icons/MaterialCodeBlocks.js';
 import MaterialContract from '@nekomi/icons/MaterialContract.js';
 import MaterialEncrypted from '@nekomi/icons/MaterialEncrypted.js';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
 import { IcoSocialTelegram } from '~/shared/components/Icons';
-
-import StyledImage from './styled/StyledImage';
 
 
 

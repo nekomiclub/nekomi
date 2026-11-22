@@ -5,12 +5,12 @@ import { Menu, MenuTrigger } from '@fullkekw/fkw-menu';
 import { PopupButton } from '@fullkekw/popup';
 import MaterialArrowDropDown from '@nekomi/icons/MaterialArrowDropDown.js';
 import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
+import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import Routes from '~/routes';
 import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
-import StyledAvatar from '~/shared/components/styled/StyledAvatar';
 import StyledButton from '~/shared/components/styled/StyledButton';
 import Tooltip from '~/shared/components/Tooltip';
 import { IUserState } from '~/shared/store/reducers/userSlice';
@@ -60,7 +60,7 @@ const HeaderNav: FC<IProps> = ({ user, logout, signin, searchPopupId, forceFocus
       {user.id && <>
         <Menu gap={16} settings={{ align: 'end' }} className="ui-dropdownMenu--scaleAnimation" state={isDropdownMenuOpen} stateSetter={setIsDropdownMenuOpen} id={dropdownMenuId}>
           <MenuTrigger className="flex items-center gap-[8px] duration-200 relative" anchor>
-            <StyledAvatar avatar={user.avatar} initials={user.username} borderRadius={4} width={`40px`} height={`40px`} priority className="rounded-[4px] overflow-hidden" alt="avatar" />
+            <StyledAvatar src={user.avatar} name={user.username} borderRadius={4} width={`40px`} height={`40px`} priority className="rounded-[4px] overflow-hidden" alt="avatar" />
 
             <MaterialArrowDropDown size={24} color="#fff" className={cn(`duration-200`, isDropdownMenuOpen && 'rotate-180')} />
           </MenuTrigger>

@@ -1,12 +1,12 @@
 import './styles.scss';
 
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text3XL, TextLG, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import Link from 'next/link';
 
 import conf from '~/conf';
 import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
-import StyledImage from '~/shared/components/styled/StyledImage';
 import API from '~/shared/lib/api';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';

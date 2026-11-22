@@ -12,13 +12,13 @@ import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import MaterialStar from '@nekomi/icons/MaterialStar.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Skeleton from 'react-loading-skeleton';
 import { useDebounce } from 'use-debounce';
 
 import Routes from '~/routes';
-import StyledImage from '~/shared/components/styled/StyledImage';
 import API from '~/shared/lib/api';
 import { TAnimeSearchResult, TTeamSearchResult, TUserSearchResult } from '~/shared/lib/api/api-types';
 import { cn } from '~/shared/utilities/classnames';

@@ -6,6 +6,8 @@ import MaterialBackup from '@nekomi/icons/MaterialBackup.js';
 import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
 import MaterialLink from '@nekomi/icons/MaterialLink.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
+import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text2XL } from '@nekomi/ui/shared/ui/StyledText';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -19,9 +21,7 @@ import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalize
 import { HandleClientError } from './Errors';
 import { NotifySuccess, NotifyWarn } from './nofity/NotifyStatus';
 import { ReportButton } from './Report';
-import StyledAvatar from './styled/StyledAvatar';
 import StyledButton from './styled/StyledButton';
-import StyledImage from './styled/StyledImage';
 import { StyledH2, StyledM } from './styled/StyledText';
 import Tooltip from './Tooltip';
 
@@ -247,7 +247,7 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
 
 
   return <div className={cn(`relative w-[256px] h-[256px] rounded-[4px] overflow-hidden shrink-0 max-lg:w-[128px] max-lg:h-[128px]`, className)}>
-    <StyledAvatar avatar={avatarUrl} width="100%" height="100%" alt="Avatar" initials={initials} borderRadius={4} />
+    <StyledAvatar src={avatarUrl} width="100%" height="100%" alt="Avatar" name={initials} borderRadius={4} />
 
     {/* Edit layout */}
     {isEdit && <>

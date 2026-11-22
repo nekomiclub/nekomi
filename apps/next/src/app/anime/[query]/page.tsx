@@ -2,6 +2,7 @@ import './styles.scss';
 
 import { Metadata } from 'next';
 import { Suspense } from 'react';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { headers } from 'next/headers';
 import Link from 'next/link';
 import Skeleton from 'react-loading-skeleton';
@@ -10,7 +11,6 @@ import conf from '~/conf';
 import Routes from '~/routes';
 import AnimeItem from '~/shared/components/AnimeItem';
 import Carousel from '~/shared/components/Carousel';
-import StyledImage from '~/shared/components/styled/StyledImage';
 import { getCachedAnime } from '~/shared/lib/cached-api';
 import { IAnimePageParams, IAnimePageSearchParams, IRSCProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';

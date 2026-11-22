@@ -3,11 +3,11 @@ import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
 import MaterialStar from '@nekomi/icons/MaterialStar.js';
 import MaterialSupervisorAccount from '@nekomi/icons/MaterialSupervisorAccount.js';
 import MaterialUngroup from '@nekomi/icons/MaterialUngroup.js';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import Link from 'next/link';
 
 import Routes from '~/routes';
 import { IcoSocialTelegram } from '~/shared/components/Icons';
-import StyledImage from '~/shared/components/styled/StyledImage';
 import { TTeamMemberExtended } from '~/shared/lib/api/api-types';
 import cn from '~/shared/utilities/classnames';
 

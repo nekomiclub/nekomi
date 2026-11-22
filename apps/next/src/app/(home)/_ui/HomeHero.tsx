@@ -2,9 +2,9 @@
 
 import { FC, useEffect, useState } from 'react';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text2XL, TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 
-import StyledImage from '~/shared/components/styled/StyledImage';
 import { FeedHydrated } from '~/shared/lib/api/routes/@generated.schema';
 import cn from '~/shared/utilities/classnames';
 import { filterStrings, setter, state } from '~/shared/utilities/utilities';
@@ -63,7 +63,7 @@ const HomeHero: FC<IProps> = (props) => {
           {/* Main */}
           <div className="nk-hr-content-main">
             {/* Logo */}
-            {/* <StyledImage src="asassa" width="256px" height="210px" /> */}
+            <StyledImage src="asassa" width="256px" height="210px" />
 
             {/* Article */}
             <article className="nk-hr-article">
