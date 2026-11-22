@@ -77,7 +77,8 @@
 }
 
 $nkb-text-sizes: (
-  3xl: 2.5rem,
+  4xl: 2.5rem,
+  3xl: 2rem,
   2xl: 1.5rem,
   xl: 1.25rem,
   lg: 1.125rem,
@@ -135,8 +136,8 @@ $nkb-text-sizes: (
 
 // StyledCheckbox
 .nkb-checkbox {
-  --nkb-bg-color: #{$colors-dark-900};
-  --nkb-border-color: #{$colors-dark-700};
+  --nkb-bg-color: #{$colors-dark-950};
+  --nkb-border-color: #{$colors-dark-800};
   --nkb-label-color: #{$colors-text-secondary};
   --nkb-check-fill: #{$colors-text};
 
@@ -226,8 +227,8 @@ $nkb-text-sizes: (
 
 // StyledButton
 .nkb-button {
-  --nkb-bg-color: #{$colors-dark-900};
-  --nkb-loading-bg-color: #{$colors-dark-900};
+  --nkb-bg-color: #{$colors-dark-950};
+  --nkb-loading-bg-color: #{$colors-dark-950};
   --nkb-border-color: #{$colors-dark-800};
   --nkb-paddings: #{$spacings-spacing-075} #{$spacings-spacing-125};
   --nkb-gap: #{$spacings-spacing-075};

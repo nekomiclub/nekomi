@@ -11,7 +11,6 @@ import { usePathname } from 'next/navigation';
 
 import Routes from '~/routes';
 import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
-import StyledButton from '~/shared/components/styled/StyledButton';
 import Tooltip from '~/shared/components/Tooltip';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';
@@ -68,19 +67,6 @@ const HeaderNav: FC<IProps> = ({ user, logout, signin, searchPopupId, forceFocus
           <NavMenuDropdown user={user} logout={logout} />
         </Menu>
       </>}
-
-      {/* Unauthorized */}
-      {!user.id && <div className="relative h-full">
-        <div className="flex gap-[4px] absolute top-[50%] right-0 translate-y-[-50%] max-lg:relative">
-          <StyledButton className="px-[12px] py-[8px] border-none bg-transparent" onClick={signin} disabled={isSigningIn}>
-            <p className="text-white  font-bold">Увійти</p>
-          </StyledButton>
-
-          <StyledButton className="px-[12px] py-[8px] bg-primary border-none" onClick={signin} disabled={isSigningIn}>
-            <p className="text-white  font-bold">Реєстрація</p>
-          </StyledButton>
-        </div>
-      </div>}
     </div>
   </header>;
 };

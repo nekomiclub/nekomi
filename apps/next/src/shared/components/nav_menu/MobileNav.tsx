@@ -6,14 +6,12 @@ import { PopupButton } from '@fullkekw/popup';
 import MaterialClose from '@nekomi/icons/MaterialClose.js';
 import MaterialFolderCopy from '@nekomi/icons/MaterialFolderCopy.js';
 import MaterialHome from '@nekomi/icons/MaterialHome.js';
-import MaterialLogin from '@nekomi/icons/MaterialLogin.js';
 import MaterialMenu from '@nekomi/icons/MaterialMenu.js';
 import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import Routes from '~/routes';
-import StyledButton from '~/shared/components/styled/StyledButton';
 import { P } from '~/shared/components/UI/Typography';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';
@@ -77,15 +75,6 @@ const MobileNav: FC<IProps> = ({ user, logout, signin, searchPopupId, isDropdown
 
         <NavMenuDropdown user={user} logout={logout} className="!right-[8px]" />
       </Menu>
-    </>}
-
-    {/* Unauthorized */}
-    {!user.id && <>
-      <StyledButton className="w-full flex flex-col flex-1 gap-[2px] items-center duration-200 px-[12px] py-[4px] bg-transparent border-none hover:bg-transparent" onClick={signin} disabled={isSigningIn}>
-        <MaterialLogin size={24} color="#fff" />
-
-        <P text="Увійти" className="font-bold" size={14} />
-      </StyledButton>
     </>}
   </nav>;
 };

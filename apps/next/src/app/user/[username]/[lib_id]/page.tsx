@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
 import MaterialExtensionOff from '@nekomi/icons/MaterialExtensionOff.js';
 import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
+import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
 import { notFound } from 'next/navigation';
 
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
 import AnimeItem from '~/shared/components/AnimeItem';
-import { StyledH2, StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
@@ -73,8 +73,8 @@ export default async function ULibPageRSC(props: PagePropsType) {
         </Tooltip>}
 
         <div className="flex items-center gap-[8px]">
-          <StyledH2 text={parseLibTitle(lib.type)} bold className="text-[24px] flex-shrink-0 whitespace-nowrap" />
-          {lib.anime_ids.length !== 0 && <StyledM text={`(${lib.anime_ids.length})`} className="text-[24px] flex-shrink-0" color="text-muted" />}
+          <Text2XL tag="h2" text={parseLibTitle(lib.type)} bold className="flex-shrink-0 whitespace-nowrap" />
+          {lib.anime_ids.length !== 0 && <TextMD text={`(${lib.anime_ids.length})`} className="text-[24px] flex-shrink-0" color="var(--colors-text-muted)" />}
         </div>
 
         <div className="w-full h-[2px] bg-dark-light"></div>
@@ -84,8 +84,8 @@ export default async function ULibPageRSC(props: PagePropsType) {
         <MaterialExtensionOff size={64} color="#fff" />
 
         <div className="flex flex-col gap-[8px]">
-          <StyledH3 text={`Ця тека порожня`} className="text-[24px]" bold />
-          <StyledM text={`Вона оновиться після того як сюди буде додане аніме`} color="text-muted" />
+          <Text2XL tag="h3" text={`Ця тека порожня`} bold />
+          <TextMD text={`Вона оновиться після того як сюди буде додане аніме`} color="var(--colors-text-muted)" />
         </div>
       </div>}
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { FC } from 'react';
-import { StyledText, Text3XL } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledText } from '@nekomi/ui/shared/ui/StyledText';
+import { Text3XL } from '@nekomi/ui/shared/ui/StyledText/StyledText.jsx';
 
 
 

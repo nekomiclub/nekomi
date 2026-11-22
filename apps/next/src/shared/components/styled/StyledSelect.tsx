@@ -3,13 +3,12 @@
 import { FC, Fragment, useId, useMemo, useState } from 'react';
 import { Menu, MenuTrigger, MenuWrapper } from '@fullkekw/fkw-menu';
 import MaterialExpandAll from '@nekomi/icons/MaterialExpandAll.js';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { TextMD } from '@nekomi/ui/shared/ui/StyledText';
 
 import { StateSetter } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
 import { isEmpty } from '~/shared/utilities/utilities';
-
-import StyledButton from './StyledButton';
-import { StyledM } from './StyledText';
 
 
 
@@ -57,9 +56,9 @@ const StyledSelect: FC<IStyledSelectProps> = (props) => {
   return <Menu id={id} className={cn(`sui-select_menu`, props.className)} settings={{ animation: 'slide', align: 'stretch' }
   } state={isExpanded} stateSetter={setIsExpanded} disabled={disabled} >
     <MenuTrigger className="sui-select-trigger" anchor>
-      <StyledButton as="div" className="sui-select_button" disabled={disabled}>
+      <StyledButton as="div" size="md" color="default" className="sui-select_button" disabled={disabled}>
         {props.triggerContent && <props.triggerContent />}
-        {!props.triggerContent && <StyledM text={props.options.find(el => el.slug === props.slug)?.title ?? 'N/A'} color={disabled ? 'text-muted' : 'text'} lineClamp={1} />}
+        {!props.triggerContent && <TextMD text={props.options.find(el => el.slug === props.slug)?.title ?? 'N/A'} color={disabled ? 'var(--colors-text-muted)' : 'var(--colors-text)'} lineClamp={1} />}
 
         <MaterialExpandAll size={16} color="var(--color-text-muted)" className={cn(`sui-select-trigger_arrow`)} />
       </StyledButton>
@@ -71,8 +70,8 @@ const StyledSelect: FC<IStyledSelectProps> = (props) => {
 
         return <Fragment key={`sui-select--${id}-opt--${i}`}>
           {props.optionContent && <props.optionContent option={option} />}
-          {!props.optionContent && <StyledButton className={cn(`sui-select-menu_option`, isSelected && 'sui-select-menu_option--selected')} onClick={() => props.setSlug(option.slug)}>
-            <StyledM text={option.title} lineClamp={1} color="text" />
+          {!props.optionContent && <StyledButton size="sm" color="default" className={cn(`sui-select-menu_option`, isSelected && 'sui-select-menu_option--selected')} onClick={() => props.setSlug(option.slug)}>
+            <TextMD text={option.title} lineClamp={1} />
           </StyledButton>}
         </Fragment>;
       })}

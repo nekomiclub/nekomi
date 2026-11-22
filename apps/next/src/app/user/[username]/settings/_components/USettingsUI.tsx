@@ -3,9 +3,9 @@
 import { FC } from 'react';
 import MaterialClockLoader40 from '@nekomi/icons/MaterialClockLoader40.js';
 import MaterialUpdate from '@nekomi/icons/MaterialUpdate.js';
+import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
 
 import { USettingsLinkSocialStatusType } from '~/app/user/[username]/settings/USettingsPageData';
-import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import cn from '~/shared/utilities/classnames';
 
@@ -37,8 +37,8 @@ interface IControlsProps {
 export const USettingsGroup: FC<ISettingsGroupProps> = (props) => {
   return <div className="w-full flex justify-between pt-[16px] border-t border-dark-light gap-[16px] max-lg:flex-col">
     <div className="w-[300px] flex flex-col gap-[4px] shrink-0 max-lg:w-auto">
-      <StyledH3 text={props.title} className="text-[24px]" bold />
-      {props.description && <StyledM text={props.description} color="text-muted" />}
+      <Text2XL tag="h3" text={props.title} bold />
+      {props.description && <TextMD text={props.description} color="var(--colors-text-muted)" />}
     </div>
 
     {props.children}

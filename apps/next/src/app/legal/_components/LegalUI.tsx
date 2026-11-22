@@ -2,9 +2,9 @@
 
 import React, { FC, ReactNode } from 'react';
 import MaterialTranslate from '@nekomi/icons/MaterialTranslate.js';
+import { TextMD } from '@nekomi/ui/shared/ui/StyledText';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import { StyledM } from '~/shared/components/styled/StyledText';
 
 
 
@@ -48,7 +48,7 @@ export const LegalHeader: FC = (props) => {
     <button className="ui-button flex items-center gap-[16px] py-[8px] px-[16px]" onClick={toggleLocale}>
       <MaterialTranslate size={20} color="#fff" />
 
-      <StyledM text={locale === 'en' ? 'Українською' : 'English'} className="whitespace-nowrap" />
+      <TextMD text={locale === 'en' ? 'Українською' : 'English'} className="whitespace-nowrap" />
     </button>
   </div>;
 };

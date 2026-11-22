@@ -2,7 +2,8 @@ import './styles.scss';
 
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
-import { Text3XL, TextLG, TextSM } from '@nekomi/ui/shared/ui/StyledText';
+import { TextLG, TextSM } from '@nekomi/ui/shared/ui/StyledText';
+import { Text4XL } from '@nekomi/ui/shared/ui/StyledText/StyledText.jsx';
 import Link from 'next/link';
 
 import conf from '~/conf';
@@ -88,7 +89,7 @@ export default async function HomePageRSC() {
         <StyledImage src="/assets/home-nekomi-section.gif" width="32px" height="32px" className="nk-h-content_backdrop" />
 
         {/* Content */}
-        <Text3XL tag="h1" text={`nekomi.club`} fontFamily="cormorant" />
+        <Text4XL tag="h1" text={`nekomi.club`} fontFamily="cormorant" />
 
         {/* Provide */}
         <div className="nk-h-about-bullet">

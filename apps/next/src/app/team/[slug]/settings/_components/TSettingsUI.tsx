@@ -3,9 +3,9 @@
 import { FC } from 'react';
 import MaterialClockLoader40 from '@nekomi/icons/MaterialClockLoader40.js';
 import MaterialUpdate from '@nekomi/icons/MaterialUpdate.js';
+import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
 
 import { IcoSocialInstagram, IcoSocialTelegram, IcoSocialTiktok, IcoSocialYoutube, IcoSupportByMeACoffee, IcoSupportDiaka, IcoSupportMonobank, IcoSupportPatreon } from '~/shared/components/Icons';
-import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import { UIField, UIFieldState } from '~/shared/components/UI/Input';
 import { TTeam } from '~/shared/lib/api/api-types';
@@ -100,8 +100,8 @@ export const TSettingsControls: FC<ITSettingsControlsProps> = (props) => {
 export const TSettingsGroup: FC<ITSettingsGroupProps> = (props) => {
   return <div className="w-full flex justify-between pt-[24px] border-t border-dark-light gap-[16px] max-lg:flex-col">
     <div className="w-[300px] flex flex-col gap-[4px] shrink-0 max-lg:w-auto">
-      <StyledH3 text={props.title} className="text-[24px]" bold />
-      <StyledM text={props.description} color="text-muted" />
+      <Text2XL tag="h3" text={props.title} bold />
+      <TextMD text={props.description} color="var(--colors-text-muted)" />
     </div>
 
     {props.children}

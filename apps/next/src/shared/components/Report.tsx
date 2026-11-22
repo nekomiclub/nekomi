@@ -3,13 +3,13 @@
 import { FC } from 'react';
 import { PopupButton, PopupWindow } from '@fullkekw/popup';
 import MaterialFlag from '@nekomi/icons/MaterialFlag.js';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
 import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
 import { cn } from '~/shared/utilities/classnames';
 
-import StyledButton from './styled/StyledButton';
 import Tooltip from './Tooltip';
 
 
@@ -65,7 +65,7 @@ export const ReportButton: FC<IReportButtonProps> = (props) => {
   return <>
     {props.type === 'icon' && <Tooltip content={text} className={cn(`z-[5] w-fit h-fit`, props.className)}>
       <PopupButton popupId={REPORT_MODAL_ID}>
-        <StyledButton as="div" iconLeading="Flag" iconProps={{ size: 24 }} className={cn('w-[40px] h-[40px] flex justify-center items-center rounded-[4px]')} />
+        <StyledButton size="md" color="default" icon as="div" iconLeading={<MaterialFlag />} className={cn('w-[40px] h-[40px] flex justify-center items-center rounded-[4px]')} />
       </PopupButton>
     </Tooltip>}
 
@@ -76,7 +76,7 @@ export const ReportButton: FC<IReportButtonProps> = (props) => {
     </PopupButton>}
 
     {props.type === 'button' && <PopupButton popupId={REPORT_MODAL_ID}>
-      <StyledButton as="div" className={cn('flex justify-center items-center gap-[8px] px-[16px] py-[8px]')}>
+      <StyledButton size="md" color="default" as="div" className={cn('flex justify-center items-center gap-[8px] px-[16px] py-[8px]')}>
         <MaterialFlag size={24} color="#fff" />
 
         <p className="text-white ">{text}</p>

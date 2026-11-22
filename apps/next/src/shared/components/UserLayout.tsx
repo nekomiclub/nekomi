@@ -7,8 +7,9 @@ import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
 import MaterialLink from '@nekomi/icons/MaterialLink.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
-import { Text2XL } from '@nekomi/ui/shared/ui/StyledText';
+import { Text2XL, TextMD, TextXL } from '@nekomi/ui/shared/ui/StyledText';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -21,8 +22,6 @@ import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalize
 import { HandleClientError } from './Errors';
 import { NotifySuccess, NotifyWarn } from './nofity/NotifyStatus';
 import { ReportButton } from './Report';
-import StyledButton from './styled/StyledButton';
-import { StyledH2, StyledM } from './styled/StyledText';
 import Tooltip from './Tooltip';
 
 import { ROLE_PERMISSION_ENUM, TTeam, TUserMinified } from '../lib/api/api-types';
@@ -112,14 +111,14 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
       <div className="w-full flex items-center justify-between gap-[24px] pb-[24px] max-lg:pb-[4px] max-lg:pt-[12px] max-md:p-0">
         <div className="flex flex-col gap-[8px] max-lg:gap-[4px]">
           <Text2XL tag="h1" text={user?.username ?? dubber?.name ?? ''} className={cn(`text-[32px]`)} lineClamp={1} bold color="text" />
-          {isDubber && <StyledH2 text={`@${dubber?.slug}`} color="text-muted" className="text-[20px]" lineClamp={1} />}
+          {isDubber && <TextXL tag="h2" text={`@${dubber?.slug}`} color="var(--colors-text-muted)" lineClamp={1} />}
         </div>
 
         <div className="flex items-center gap-[4px]">
           {/* Settings */}
           {(type === 'dubber_profile' || type === 'user_profile') && showSettings && <Tooltip content="Налаштування">
             <Link href={settingsUrl}>
-              <StyledButton className="cui-ul-action">
+              <StyledButton size="md" color="default" className="cui-ul-action">
                 <MaterialSettings size={24} className="cui-ul-action_icon" />
               </StyledButton>
             </Link>
@@ -127,7 +126,7 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
 
           {/* Copy link */}
           {(type === 'dubber_profile' || type === 'user_profile' || type === 'user_lib') && <Tooltip content={isLinkCopied ? 'Посилання скопійовано!' : 'Скопіювати посилання'}>
-            <StyledButton className={cn(`cui-ul-action`, isLinkCopied && 'cui-ul-action--succeed')} disabled={isLinkCopied} onClick={copyLink}>
+            <StyledButton size="md" color="default" className={cn(`cui-ul-action`, isLinkCopied && 'cui-ul-action--succeed')} disabled={isLinkCopied} onClick={copyLink}>
               <MaterialLink size={24} className="cui-ul-action_icon" />
             </StyledButton>
           </Tooltip>}
@@ -135,7 +134,7 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
           {/* Back to profile */}
           {(type === 'dubber_settings' || type === 'user_settings' || type === 'user_lib') && <Tooltip content="В профіль">
             <Link href={profileUrl}>
-              <StyledButton className="cui-ul-action">
+              <StyledButton size="md" color="default" className="cui-ul-action">
                 <MaterialAccountBox size={24} className="cui-ul-action_icon" />
               </StyledButton>
             </Link>
@@ -261,9 +260,9 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
         <MaterialBackup size={64} color="#fff" />
 
         <div className="flex flex-col items-center gap-[8px]">
-          <StyledM text="завантажити" className="text-[24px] uppercase" bold />
-          <StyledM text=".png .jpg .webp, до 1го мегабайта" className="text-[14px]" />
-          <StyledM text="Рекомендований розмір: 256х256" className="text-[12px]" />
+          <TextMD text="завантажити" className="text-[24px] uppercase" bold />
+          <TextMD text=".png .jpg .webp, до 1го мегабайта" className="text-[14px]" />
+          <TextMD text="Рекомендований розмір: 256х256" className="text-[12px]" />
         </div>
       </button>
     </>}
@@ -374,9 +373,9 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
         <MaterialBackup size={128} color="#fff" className="max-xl:w-[64px] max-xl:h-[64px]" />
 
         <div className="flex flex-col items-center gap-[8px]">
-          <StyledM text="завантажити" className="text-[32px] uppercase" bold />
-          <StyledM text=".png .jpg .webp, до 2х мегабайтів" />
-          <StyledM text="Рекомендований розмір: 1920x500" />
+          <TextMD text="завантажити" className="text-[32px] uppercase" bold />
+          <TextMD text=".png .jpg .webp, до 2х мегабайтів" />
+          <TextMD text="Рекомендований розмір: 1920x500" />
         </div>
       </button>
     </>}

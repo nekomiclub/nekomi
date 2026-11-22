@@ -124,13 +124,15 @@ const HeaderUserAuthorized: FC = () => {
     <Menu.Portal>
       <Menu.Positioner sideOffset={16} align="start" className={`nkw-navh-menu_positioner`}>
         <Menu.Popup className={`nkw-navh-menu`}>
-          <StyledButton size="sm" color="default" className="nkw-navh-menu_item nkw-navh-menu-profile">
-            <img src={user.avatar} alt="..." className="nkw-navh-menu-profile_avatar" />
-            <div className="nkw-navh-menu-profile_backdrop"></div>
+          <Link href={Routes.user.path({ username: user.username })}>
+            <StyledButton as="div" size="sm" color="default" className="nkw-navh-menu_item nkw-navh-menu-profile">
+              <img src={user.avatar} alt="..." className="nkw-navh-menu-profile_avatar" />
+              <div className="nkw-navh-menu-profile_backdrop"></div>
 
-            <MaterialAccountCircle size={14} color="var(--colors-text)" />
-            <TextSM text={`Профіль`} bold />
-          </StyledButton>
+              <MaterialAccountCircle size={14} color="var(--colors-text)" />
+              <TextSM text={`Профіль`} bold />
+            </StyledButton>
+          </Link>
 
           <Link href={Routes.user.path({ username: user.username })}>
             <StyledButton as="div" size="sm" color="default" label={'Списки'} iconLeading={<MaterialCollectionsBookmark />} className="nkw-navh-menu_item" />

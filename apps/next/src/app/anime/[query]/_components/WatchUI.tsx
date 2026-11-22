@@ -6,8 +6,8 @@ import MaterialHourglassBottom from '@nekomi/icons/MaterialHourglassBottom.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { Text2XL, TextLG } from '@nekomi/ui/shared/ui/StyledText';
 
-import { StyledH2, StyledH3 } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import { TAnime } from '~/shared/lib/api/api-types';
 import { cn } from '~/shared/utilities/classnames';
@@ -90,7 +90,7 @@ export const AnimePlayerGroupTitle: FC<IAnimeGroupTitleProps> = (props) => {
   return <div className="ap-gt">
     <StyledIcon icon={props.icon} size={size === 'h2' ? 24 : 18} color="#fff" />
 
-    {size === 'h2' && <StyledH2 text={props.title} color="text" />}
-    {size === 'h3' && <StyledH3 text={props.title} color="text" />}
+    {size === 'h2' && <Text2XL tag="h2" text={props.title} color="text" />}
+    {size === 'h3' && <TextLG tag="h3" text={props.title} />}
   </div>;
 };

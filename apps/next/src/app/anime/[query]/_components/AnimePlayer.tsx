@@ -1,18 +1,19 @@
 'use client';
 
 import { createContext, FC, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import MaterialArrowRightAlt from '@nekomi/icons/MaterialArrowRightAlt.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import MaterialStat0 from '@nekomi/icons/MaterialStat0.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import MediaQuery from 'react-responsive';
 
 import conf from '~/conf';
 import { NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
-import StyledButton from '~/shared/components/styled/StyledButton';
 import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
-import { StyledM, StyledS } from '~/shared/components/styled/StyledText';
 import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TAnimePlayerVOD, TAnimeVODProvider, TTeamMinified } from '~/shared/lib/api/api-types';
 import { AnimePlayerDataSchema } from '~/shared/schemas/LocalStorageSchemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
@@ -369,9 +370,9 @@ const AnimePlayerDivider: FC<IAnimePlayerDividerProps> = (props) => {
     <div className="ap-player-divider_line ap-player-divider_line--start"></div>
 
     <div className="ap-player-divider-title">
-      <StyledIcon icon={props.icon} size={18} color="var(--color-text-muted)" />
+      <StyledIcon icon={props.icon} size={18} color="var(--colors-text-muted)" />
 
-      <StyledS text={props.title} color="text-muted" />
+      <TextSM text={props.title} color="var(--colors-text-muted)" />
     </div>
 
     <div className="ap-player-divider_line"></div>
@@ -408,18 +409,18 @@ const AnimePlayerTeamItem: FC<IAnimePlayerTeamItemProps> = (props) => {
 
 
 
-  return <StyledButton className={cn(`ap-player-team`, props.isSelected && 'ap-player-team--selected')} onClick={() => ctx.setEpisode({ teamId: props.team.id }, false)}>
+  return <StyledButton size="md" color="default" className={cn(`ap-player-team`, props.isSelected && 'ap-player-team--selected')} onClick={() => ctx.setEpisode({ teamId: props.team.id }, false)}>
     <div className="ap-player-team_about">
       <AnimePlayerTeamAvatars team={props.team} />
 
-      <StyledM text={props.team.name} color="text" lineClamp={1} title={props.team.name} className="ap-player-team_name" />
+      <TextMD text={props.team.name} lineClamp={1} title={props.team.name} className="ap-player-team_name" />
     </div>
 
     {/* Info */}
     <div className="ap-player-team-info">
-      {props.asSelectItem && props.team.subbed && <StyledS text={`SUB`} fontWeight={600} color="accent" className="ap-player-team-info_item ap-player-team_subbed" />}
+      {props.asSelectItem && props.team.subbed && <TextSM text={`SUB`} fontWeight={600} color="var(--colors-brand-500)" className="ap-player-team-info_item ap-player-team_subbed" />}
 
-      {!isEmpty(props.team.vods) && <StyledS text={`${props.team.vods.length} еп.`} fontWeight={600} color="accent" className="ap-player-team-info_item ap-player-team_episodesReleased" />}
+      {!isEmpty(props.team.vods) && <TextSM text={`${props.team.vods.length} еп.`} fontWeight={600} color="var(--colors-brand-500)" className="ap-player-team-info_item ap-player-team_episodesReleased" />}
 
       {props.isSelected && <MaterialStat0 size={16} color="var(--color-accent)" />}
     </div>
@@ -446,7 +447,7 @@ const AnimePLayerEpisodesList: FC<IAnimePLayerEpisodesListProps> = (props) => {
   return episodes.length > 1 && <ul className={cn(`wrapper ap-player_episodes`, props.className)}>
     {episodes.map(episode => {
       return <li className="ap-player-episode" key={`ap-player-episode--${episode}`}>
-        <StyledButton text={`${episode}`} className="ap-player-episode_button" color={episode === ctx.selectedEpisode ? 'primary' : 'default'} onClick={() => ctx.setEpisode({ episode }, false)} />
+        <StyledButton size="md" color={episode === ctx.selectedEpisode ? 'primary' : 'default'} label={episode} className="ap-player-episode_button" onClick={() => ctx.setEpisode({ episode }, false)} />
       </li>;
     })}
   </ul>;
@@ -486,21 +487,21 @@ const AnimePlayerNextEpisode: FC<IAnimePlayerNextEpisodeProps> = (props) => {
         <div className="ap-player-next_rate ap-player-next_rate--large">
           <MaterialStarHalf size={20} color="var(--color-text)" />
 
-          <StyledM text={Number(episodeMeta?.score).toFixed(2)} color="text" bold />
+          <TextMD text={Number(episodeMeta?.score).toFixed(2)} bold />
         </div>
       </button>
 
       <div className="ap-player-next_content">
         <div className="ap-player-next_titles">
-          <StyledS text={episodeMeta?.title} color="text" lineClamp={3} />
+          <TextSM text={episodeMeta?.title} lineClamp={3} />
         </div>
 
-        <StyledButton iconLeading="ArrowRightAlt" text={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="ap-player-next_button" color="secondary" iconProps={{ type: 'rounded' }} onClick={ctx.nextEpisode} />
+        <StyledButton size="md" iconLeading={<MaterialArrowRightAlt />} label={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="ap-player-next_button" color="secondary" onClick={ctx.nextEpisode} />
       </div>
     </article>}
 
     {/* Episode meta is missing, but next episode exist */}
-    {!episodeMeta && <StyledButton iconLeading="ArrowRightAlt" text={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="ap-player-next_button" color="secondary" iconProps={{ type: 'rounded' }} onClick={ctx.nextEpisode} />}
+    {!episodeMeta && <StyledButton size="md" iconLeading={<MaterialArrowRightAlt />} label={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="ap-player-next_button" color="secondary" onClick={ctx.nextEpisode} />}
   </div>;
 };
 
@@ -517,10 +518,10 @@ const AnimePlayerTeamSelectTrigger: FC = () => {
     <div className="ap-player-tst_info">
       <AnimePlayerTeamAvatars team={team} />
 
-      <StyledM text={team.name} />
+      <TextMD text={team.name} />
     </div>
 
-    <StyledS text={team.subbed ? 'SUB' : 'DUB'} fontWeight={600} color="accent" className="ap-player-team-info_item ap-player-team_subbed" />
+    <TextSM text={team.subbed ? 'SUB' : 'DUB'} fontWeight={600} color="var(--colors-brand-500)" className="ap-player-team-info_item ap-player-team_subbed" />
   </div>;
 };
 

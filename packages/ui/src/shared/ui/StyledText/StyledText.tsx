@@ -9,7 +9,7 @@ import cn from '#ui/shared/utilities/clsx.js';
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
 
 export type StyledTextTagType = 'h1' | 'h2' | 'h3' | 'p' | 'b' | 'i' | 'span'
-export type StyledTextSizeType = '3xl' | '2xl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs'
+export type StyledTextSizeType = '4xl' | '3xl' | '2xl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs'
 export type StyledTextWeightType = 'inherit' | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
 
 
@@ -104,6 +104,7 @@ function createStyledText(size: StyledTextSizeType, displayName: string) {
 
 
 
+export const Text4XL = createStyledText('4xl', 'Text4XL');
 export const Text3XL = createStyledText('3xl', 'Text3XL');
 export const Text2XL = createStyledText('2xl', 'Text2XL');
 export const TextXL = createStyledText('xl', 'TextXL');

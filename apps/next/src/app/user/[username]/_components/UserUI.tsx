@@ -4,12 +4,12 @@ import { FC, useMemo, useState } from 'react';
 import MaterialFavoriteFill from '@nekomi/icons/MaterialFavoriteFill.js';
 import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
+import { Text3XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
 import Link from 'next/link';
 
 import Routes from '~/routes';
-import StyledButton from '~/shared/components/styled/StyledButton';
-import { StyledH3, StyledM } from '~/shared/components/styled/StyledText';
 import Tooltip from '~/shared/components/Tooltip';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { TTeam, TTeamMemberExtended, TUserLib, TUserMinified } from '~/shared/lib/api/api-types';
@@ -44,8 +44,8 @@ export const UserStatisticsItem: FC<IUserStatisticsItemProps> = (props) => {
       <StyledIcon icon={props.animeSeen !== undefined ? 'BookmarkAdded' : props.viewtime !== undefined ? 'Acute' : 'QuestionMark'} size={80} color="#fff" className="shrink-0 max-lg:w-[64px] max-lg:h-[64px]" />
 
       <div className="pgu-stat-item-content">
-        <StyledM text={props.animeSeen ?? props.viewtime ?? ''} bold className="text-[32px]" />
-        <StyledM text={props.animeSeen !== undefined ? 'Аніме переглянуто' : props.viewtime !== undefined ? 'Час перегляду (год)' : ''} center color="text-muted" />
+        <TextMD text={props.animeSeen ?? props.viewtime ?? ''} bold className="text-[32px]" />
+        <TextMD text={props.animeSeen !== undefined ? 'Аніме переглянуто' : props.viewtime !== undefined ? 'Час перегляду (год)' : ''} center color="var(--colors-text-muted)" />
       </div>
     </div>}
   </>;
@@ -55,7 +55,7 @@ export const UserStatisticsItem: FC<IUserStatisticsItemProps> = (props) => {
 
 export const UserTitle: FC<IUserTitleProps> = (props) => {
   return <div className="flex items-center gap-[16px]">
-    <StyledH3 text={props.title} className="text-[32px] flex-shrink-0" bold />
+    <Text3XL tag="h3" text={props.title} className="flex-shrink-0" bold />
     <div className="w-full h-[2px] bg-dark-light"></div>
   </div>;
 };
@@ -80,7 +80,7 @@ export const UserLibItem: FC<IUserLibItemProps> = (props) => {
 
 
   return <Link href={Routes.user_lib.path({ username: props.user.username, lib_id: props.lib.id })} className="grow basis-[290px] w-full max-lg:basis-[250px] max-md:basis-[220px] max-sm:basis-[160px]">
-    <StyledButton as="div" className="w-full flex flex-col items-center gap-[8px] p-[16px]">
+    <StyledButton size="md" color="default" as="div" className="w-full flex flex-col items-center gap-[8px] p-[16px]">
       {icon === 'Favorite' && <MaterialFavoriteFill size={80} color="#fff" />}
       {icon !== 'Favorite' && <StyledIcon icon={icon} size={80} color="#fff" />}
 
@@ -90,8 +90,8 @@ export const UserLibItem: FC<IUserLibItemProps> = (props) => {
         </Tooltip>}
 
         <div className="flex items-center gap-[8px]">
-          <StyledM text={title} bold />
-          {props.lib.anime_ids.length !== 0 && <StyledM text={`(${props.lib.anime_ids.length})`} color="text-muted" />}
+          <TextMD text={title} bold />
+          {props.lib.anime_ids.length !== 0 && <TextMD text={`(${props.lib.anime_ids.length})`} color="var(--colors-text-muted)" />}
         </div>
       </div>
     </StyledButton>

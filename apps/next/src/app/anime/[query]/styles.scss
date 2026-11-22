@@ -416,8 +416,8 @@
     &_button {
       width: 100%;
 
-      &:not(.sui-button--primary) {
-        .sui-text {
+      &:not(.nkb-button--primary) {
+        .nkb-text {
           color: var(--color-text-secondary) !important;
         }
       }
