@@ -5,6 +5,7 @@ $break-md: 768px;
 $break-lg: 1024px;
 $break-xl: 1280px;
 $break-2xl: 1536px;
+$break-3xl: 1792px;
 
 // Colors
 $color-accent: hsla(357, 100%, 64%, 100%);
@@ -29,7 +30,7 @@ $color-info-success: hsla(145, 63%, 49%, 100%);
 
 // Variables
 :root {
-  --header-height: 60px;
+  --header-height: 50px;
 
   // * === 3.0 styles
   --wrapper-maxWidth: none;

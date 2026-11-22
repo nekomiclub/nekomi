@@ -3,28 +3,6 @@
 
 // Base styles must be prefixed with nkb
 
-* {
-  &::-webkit-scrollbar {
-    width: 2px;
-  }
-
-  &::-webkit-scrollbar:horizontal {
-    display: none;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: $color-dark-medium;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: $color-accent;
-  }
-}
-
-svg {
-  user-select: none;
-}
-
 .wrapper {
   --wrapper-side-padding: var(--wrapper-side-paddingLG);
 
@@ -117,6 +95,7 @@ $nkb-text-sizes: (
   font-weight: inherit;
   line-height: 1.4;
   color: $colors-text;
+  white-space: pre-line;
   overflow-wrap: anywhere;
 
   display: flex;

@@ -1,3 +1,5 @@
+'use client'
+
 import 'ldrs/react/Ring.css';
 
 import { ElementType, FC, HTMLAttributes, KeyboardEvent, MouseEvent, ReactNode } from 'react';

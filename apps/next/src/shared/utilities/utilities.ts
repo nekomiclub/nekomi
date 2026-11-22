@@ -129,8 +129,13 @@ export const isEmpty = (arr?: any[]) => Boolean(arr?.length === 0);
 
 
 
-/** Join strings with space & filter foolish */
-export const joinStrings = (...values: (string | boolean | undefined | null)[]) => values.filter(Boolean).join(' ');
+/** Filter nullish strings */
+export const filterStrings = (...values: (string | boolean | undefined | null)[]) => values.filter(Boolean);
+
+
+
+/** Join strings with space & filter nullish */
+export const joinStrings = (...values: (string | boolean | undefined | null)[]) => filterStrings(...values).join(' ');
 
 
 

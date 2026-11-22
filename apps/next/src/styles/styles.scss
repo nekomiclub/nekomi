@@ -1,0 +1,61 @@
+@use "@nekomi/ui/variables-old" as *;
+@use "@nekomi/ui/tokens" as *;
+@use "./app-backdrop.scss";
+
+* {
+  &::-webkit-scrollbar {
+    width: 2px;
+  }
+
+  &::-webkit-scrollbar:horizontal {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $colors-dark-900;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $colors-brand-500;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+svg {
+  user-select: none;
+}
+
+.nk-page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height));
+  height: 100%;
+  flex: 1;
+}
+
+.nk-wrapper {
+  --wrapper-padding-inline: #{$spacings-spacing-200};
+
+  padding-inline: var(--wrapper-padding-inline);
+  margin-inline: auto;
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+
+  @media only screen and (max-width: $break-md) {
+    --wrapper-padding-inline: #{$spacings-spacing-100};
+  }
+
+  @media only screen and (max-width: $break-sm) {
+    --wrapper-padding-inline: #{$spacings-spacing-050};
+  }
+}
