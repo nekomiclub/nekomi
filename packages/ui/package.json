@@ -2,6 +2,7 @@
   "name": "@nekomi/ui",
   "type": "module",
   "imports": {
+    "#ui/*": "./src/*/index.ts",
     "#ui/*.js": "./src/*.ts",
     "#ui/*.tsx": "./src/*.tsx"
   },
