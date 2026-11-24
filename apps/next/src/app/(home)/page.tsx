@@ -11,9 +11,11 @@ import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
 import API from '~/shared/lib/api';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';
+import { getUTC } from '~/shared/utilities/utilities';
 
 import HomeHero from './_ui/HomeHero';
-import { HomeContinueWatch, HomeHeading, HomeItemsCategory } from './HomePage';
+import HomeScheduleSection from './_ui/HomeSchedule';
+import { HomeContinueWatch, HomeItemsCategory } from './HomePage';
 
 
 
@@ -46,33 +48,7 @@ export default async function HomePageRSC() {
 
 
     {/* Schedule */}
-    <section className="nk-h-schedule">
-      {/* Gif */}
-      <StyledImage src="/assets/home-schedule-section.gif" width="560px" height="420px" className="nk-h-about_gif" />
-
-      <div className="nk-h-schedule-content">
-        {/* Backdrop */}
-        <StyledImage src="/assets/home-schedule-section.gif" width="32px" height="32px" className="nk-h-content_backdrop" />
-
-        {/* Tabs */}
-        <div className="nk-h-schedule-days">
-          <div className="nk-h-schedule-days-heading">
-            <HomeHeading glyph="予" title="РОЗКЛАД ВИХОДУ СЕРІЙ" />
-
-            <TextSM text={`Наступні серії будуть показані на телекранах Японії в цей день. Локалізовані версії будуть опубліковані згодом`} color="var(--colors-text-secondary)" />
-          </div>
-
-          {/* // TODO: Add tabs */}
-          <div className="nk-h-schedule-days-tabs">
-            <StyledButton size="md" color="transparent" label={`Понеділок`} className="nk-h-schedule-days_tab" />
-            <StyledButton size="md" color="transparent" label={`Вівторок`} className="nk-h-schedule-days_tab" />
-            <StyledButton size="md" color="transparent" label={`Середа`} className="nk-h-schedule-days_tab" />
-            <StyledButton size="md" color="transparent" label={`Четвер`} className="nk-h-schedule-days_tab" />
-            <StyledButton size="md" color="transparent" label={`П’ятниця`} className="nk-h-schedule-days_tab" />
-          </div>
-        </div>
-      </div>
-    </section>
+    <HomeScheduleSection currentDayIndex={getUTC().weekDay} />
 
 
 

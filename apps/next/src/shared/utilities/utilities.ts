@@ -156,3 +156,9 @@ export const setterFn = <T>(tuple: StateTuple<T>): StateSetter<T> => tuple[1];
 
 /** State setter alias for tuples */
 export const setter = <T>(tuple: StateTuple<T>, value: React.SetStateAction<T>) => setterFn<T>(tuple)(value);
+
+
+
+export const sleep = (ms: number) => new Promise(res => setTimeout(() => {
+  res(1);
+}, ms));

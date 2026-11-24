@@ -20,6 +20,20 @@ export const getSearch = APIMethodFactory(`/anime/search`, APIOptionsSchemaFacto
 
 
 
+/** @deprecated rework into CSR */
+export const getSchedule = APIMethodFactory(`/anime/schedule`, APIOptionsSchemaFactory({
+  method: 'get',
+  searchParams: OpenAPI.GetAnimeScheduleQueryParams,
+  response: OpenAPI.GetAnimeScheduleResponse,
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60 * 24
+  }
+});
+
+
+
 export const getAnime = APIMethodFactory(`/anime/:qr`, APIOptionsSchemaFactory({
   method: 'get',
   params: OpenAPI.GetAnimeQrEpisodesParams,
@@ -34,6 +48,7 @@ export const getAnime = APIMethodFactory(`/anime/:qr`, APIOptionsSchemaFactory({
 
 
 
+/** @deprecated rework into CSR */
 export const getEpisodes = APIMethodFactory(`/anime/:qr/episodes`, APIOptionsSchemaFactory({
   method: 'get',
   params: OpenAPI.GetAnimeQrEpisodesParams,

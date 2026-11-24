@@ -37,7 +37,7 @@
     &--scrolled {
       padding: 0 $spacings-spacing-100;
       border-color: $border-color;
-      width: calc(100% - 64px);
+      width: calc(100% - 32px);
     }
   }
 
@@ -66,11 +66,9 @@
   &-search {
     padding: $spacings-spacing-050 $spacings-spacing-100;
     border-radius: $spacings-spacing-012;
-    background: $colors-dark-950;
     display: flex;
     align-items: center;
     gap: $spacings-spacing-050;
-    border: 1px solid $colors-dark-800;
     max-width: 400px;
     width: 100%;
     transition: 0.1s ease-in-out;

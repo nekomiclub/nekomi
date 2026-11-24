@@ -71,6 +71,7 @@ export type TFeedHydrated = z.infer<typeof OpenAPI.FeedHydrated>
 // === Anime entity ===
 export type TAnime = z.infer<typeof OpenAPI.Anime>
 export type TAnimeMinified = z.infer<typeof OpenAPI.AnimeMinified>
+export type TAnimeMinifiedSchedule = z.infer<typeof OpenAPI.AnimeMinifiedSchedule>
 // export type TAnimeExtended = z.infer<typeof OpenAPI.AnimeExtended>
 export type TAnimeSearchResult = z.infer<typeof OpenAPI.AnimeSearchResult>
 

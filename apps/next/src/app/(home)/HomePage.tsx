@@ -13,6 +13,7 @@ import { Text3XL } from '@nekomi/ui/shared/ui/StyledText/StyledText.jsx';
 import useEmblaCarousel from 'embla-carousel-react';
 
 import { TAnimeMinified } from '~/shared/lib/api/api-types';
+import cn from '~/shared/utilities/classnames';
 import DTS from '~/shared/utilities/DTS';
 
 
@@ -27,6 +28,8 @@ type IHomeHeadingProps = {
 
   slidePrev?(): void
   slideNext?(): void
+
+  className?: string
 }
 
 /** 
@@ -35,7 +38,7 @@ type IHomeHeadingProps = {
  * @scss .nk-hh
  */
 export const HomeHeading: FC<IHomeHeadingProps> = (props) => {
-  return <div className="nk-hh">
+  return <div className={cn(`nk-hh`, props.className)}>
     <div className="nk-hh-content">
       {/* Glyph */}
       <div className="nk-hh-glyph">
@@ -47,8 +50,8 @@ export const HomeHeading: FC<IHomeHeadingProps> = (props) => {
     </div>
 
     {(props.slideNext || props.slidePrev) && <div className="nk-hh-actions">
-      {props.slidePrev && <StyledButton size="sm" color="transparent" icon iconLeading={<MaterialArrowBackIosNew />} onClick={props.slidePrev} disabled={props.slidePrevDisabled} />}
-      {props.slideNext && <StyledButton size="sm" color="transparent" icon iconLeading={<MaterialArrowForwardIos />} onClick={props.slideNext} disabled={props.slideNextDisabled} />}
+      {props.slidePrev && <StyledButton size="sm" color="inline" icon iconLeading={<MaterialArrowBackIosNew />} onClick={props.slidePrev} disabled={props.slidePrevDisabled} className="nk-hh_action" />}
+      {props.slideNext && <StyledButton size="sm" color="inline" icon iconLeading={<MaterialArrowForwardIos />} onClick={props.slideNext} disabled={props.slideNextDisabled} className="nk-hh_action" />}
     </div>}
   </div>;
 };

@@ -3,9 +3,9 @@ import { AnimeItemMinifiedDataType } from '@nekomi/ui/features/AnimeItemMinified
 
 import Routes from '~/routes';
 
-import { filterStrings, joinStrings } from './utilities';
+import { filterStrings, getUTC, joinStrings } from './utilities';
 
-import { TAnime, TAnimeMinified } from '../lib/api/api-types';
+import { TAnime, TAnimeMinified, TAnimeMinifiedSchedule } from '../lib/api/api-types';
 
 
 
@@ -42,8 +42,8 @@ class DTSClass {
       episodes_title,
       status_title: input.status?.name,
       translation_title: input.translation_status,
-      season_title: filterStrings(input.season?.name, input.year).join(', '),
-      type_title: filterStrings(input.type?.name, input.rating?.name).join(', ')
+      season_title: input.season || input.year ? filterStrings(input.season?.name, input.year).join(', ') : undefined,
+      type_title: input.type || input.rating ? filterStrings(input.type?.name, input.rating?.name).join(', ') : undefined,
     };
   }
 
@@ -52,6 +52,17 @@ class DTSClass {
       title: getAnimeTitle(input),
       poster_url: input.poster,
       summary: `2 серія, Amanogawa`,
+      href: Routes.anime.path({ query: input.slug })
+    };
+  }
+
+  toAnimeMinifiedSchedule(input: TAnimeMinifiedSchedule): AnimeItemMinifiedDataType {
+    const time = getUTC(input.time);
+
+    return {
+      title: getAnimeTitle(input),
+      poster_url: input.poster,
+      summary: `${input.episode} серія, в ${time.str.hrs}:${time.str.mins}`,
       href: Routes.anime.path({ query: input.slug })
     };
   }
