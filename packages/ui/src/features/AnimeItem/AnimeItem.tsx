@@ -8,6 +8,7 @@ import MaterialTranslate from '@nekomi/icons/MaterialTranslate.js';
 
 import { StyledImage } from '#ui/shared/ui/StyledImage';
 import { TextMD, TextSM, TextXS } from '#ui/shared/ui/StyledText';
+import cn from '#ui/shared/utilities/clsx.js';
 
 
 
@@ -29,7 +30,7 @@ export type AnimeItemDataType = {
 }
 
 export type IAnimeItemProps = {
-
+  className?: string
 } & AnimeItemDataType
 
 
@@ -42,7 +43,7 @@ export type IAnimeItemProps = {
  */
 const AnimeItem: FC<IAnimeItemProps> = (props) => {
   return <PreviewCard.Root>
-    <article className="nkf-ai">
+    <article className={cn(`nkf-ai`, props.className)}>
       <PreviewCard.Trigger href={props.href} className="nkf-ai-poster" delay={300} closeDelay={150}>
         <StyledImage src={props.poster_url} width={'100%'} height={'auto'} borderRadius={`var(--radius-radius-025)`} />
       </PreviewCard.Trigger>

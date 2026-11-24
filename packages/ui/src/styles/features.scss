@@ -183,3 +183,61 @@
     }
   }
 }
+
+// AnimeItemMinified
+.nkf-am {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid $colors-dark-800;
+  border-radius: $spacings-spacing-025;
+  width: 100%;
+  min-width: 250px;
+  max-width: 500px;
+
+  &:hover {
+    .nkf-am-article-backdrop img {
+      scale: 1.2;
+    }
+  }
+
+  &_poster {
+    aspect-ratio: 3/4;
+  }
+
+  &-article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: $spacings-spacing-100;
+    border-left: 1px solid $colors-dark-800;
+    background: $colors-dark-900;
+    width: 100%;
+
+    &-backdrop {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+
+      // Force a consistent clip on the backdrop itself
+      isolation: isolate;
+      transform: translateZ(0);
+
+      img {
+        filter: blur(4px);
+        transform: scale(1.1);
+        transition: 0.2s ease-in-out;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba($color: $colors-dark-950, $alpha: 0.8);
+      }
+    }
+  }
+}
