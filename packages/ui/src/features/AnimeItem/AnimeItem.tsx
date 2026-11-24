@@ -6,6 +6,7 @@ import MaterialNearby from '@nekomi/icons/MaterialNearby.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import MaterialTranslate from '@nekomi/icons/MaterialTranslate.js';
 
+import { StyledButton } from '#ui/shared/ui/StyledButton';
 import { StyledImage } from '#ui/shared/ui/StyledImage';
 import { TextMD, TextSM, TextXS } from '#ui/shared/ui/StyledText';
 import cn from '#ui/shared/utilities/clsx.js';
@@ -83,17 +84,18 @@ const AnimeItem: FC<IAnimeItemProps> = (props) => {
               <OverviewItem title="Перклад" value={props.translation_title} icon={<MaterialTranslate />} />
               <OverviewItem title="Тип" value={props.type_title} icon={<MaterialMovie />} />
             </div>
+            <hr className="nkf-ai-preview_divider" />
 
             {/* Genres */}
             {props.genres && props.genres?.length > 0 && <>
-              <hr className="nkf-ai-preview_divider" />
-
               <div className="nkf-ai-preview-genres">
                 {props.genres?.slice(0, 4).map((el, i) => {
                   return <TextXS text={el} className="nkf-ai-preview_genre" color="var(--colors-text-secondary)" bold key={`nkf-ai-preview-genres--${i}`} />;
                 })}
               </div>
             </>}
+
+            <StyledButton size="sm" color="secondary" label={`{{В СПИСКАХ}}`} className="nkf-ai-preview_lists" />
           </PreviewCard.Viewport>
         </PreviewCard.Popup>
       </PreviewCard.Positioner>

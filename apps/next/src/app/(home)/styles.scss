@@ -14,6 +14,12 @@
     gap: $spacings-spacing-250;
   }
 
+  &-headliner {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-250;
+  }
+
   &-content_backdrop {
     position: absolute;
     inset: 0;
@@ -157,6 +163,13 @@
     position: absolute;
     inset: 0;
 
+    &_logo {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
     &::after {
       content: "";
       position: absolute;
@@ -185,6 +198,8 @@
     gap: $spacings-spacing-150;
     flex-shrink: 0;
     padding: $spacings-spacing-200;
+    width: 100%;
+    max-width: 900px;
 
     &-wrapper {
       display: flex;
@@ -207,13 +222,21 @@
       z-index: 2;
     }
 
+    &_logo img {
+      object-fit: contain;
+    }
+
     &_tab {
+      --pseudo-width: 0%;
+
       width: 100%;
-      height: 3px;
+      height: 4px;
       background: $colors-brand-500-20;
       display: block;
       border-radius: $radius-radius-025;
       transition: 0.2s ease-in-out;
+      overflow: hidden;
+      position: relative;
 
       &--active {
         background: $colors-brand-500;
@@ -227,6 +250,8 @@
     gap: $spacings-spacing-100;
     justify-content: space-between;
     padding-block: $spacings-spacing-075;
+    z-index: 2;
+    width: 100%;
 
     &-overview {
       display: flex;
@@ -244,6 +269,7 @@
       display: flex;
       align-items: center;
       gap: $spacings-spacing-025;
+      flex-shrink: 0;
     }
 
     &-actions {
@@ -254,10 +280,23 @@
       &_play {
         flex-shrink: 0;
       }
+    }
+  }
 
-      &_lists {
-        width: 100%;
-      }
+  &-screenshots {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-100;
+    padding: $spacings-spacing-200;
+
+    &-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacings-spacing-050;
+    }
+
+    &_item {
+      aspect-ratio: 16/9;
     }
   }
 }

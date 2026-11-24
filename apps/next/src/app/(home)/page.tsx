@@ -13,7 +13,7 @@ import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalize
 import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC } from '~/shared/utilities/utilities';
 
-import HomeHero from './_ui/HomeHero';
+import HomeHeadlinerSection from './_ui/HomeHeadliner';
 import HomeScheduleSection from './_ui/HomeSchedule';
 import { HomeContinueWatch, HomeItemsCategory } from './HomePage';
 
@@ -38,12 +38,19 @@ export default async function HomePageRSC() {
 
 
   return <main className="nk-page nk-h-page">
-    <HomeHero feed={feed.headliners} />
+    <div className="nk-h-headliner">
+      <HomeHeadlinerSection feed={feed.headliners} />
 
-    <section className="nk-wrapper nk-h-wrapper">
-      <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" items={feed.current_season} />
+      <div className="nk-wrapper nk-h-wrapper">
+        <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" items={feed.current_season} />
+      </div>
+    </div>
+
+
+
+    <div className="nk-wrapper nk-h-wrapper">
       <HomeItemsCategory glyph="季" title={`${feed.current_season_title.toUpperCase()} СЕЗОН`} items={feed.current_season} />
-    </section>
+    </div>
 
 
 

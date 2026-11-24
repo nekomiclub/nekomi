@@ -240,6 +240,8 @@ $nkb-text-sizes: (
   align-items: center;
   justify-content: center;
   gap: var(--nkb-gap);
+  flex-grow: 1;
+  flex-shrink: 0;
 
   width: fit-content;
   padding: var(--nkb-paddings);

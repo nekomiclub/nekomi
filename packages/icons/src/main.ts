@@ -86,6 +86,7 @@ const remainMask = [
   'Nearby',
   'ArrowBackIosNew',
   'ArrowForwardIos',
+  'PlayArrow'
 ]
 
 
