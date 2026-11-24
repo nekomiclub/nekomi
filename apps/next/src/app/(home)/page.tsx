@@ -36,11 +36,11 @@ export default async function HomePageRSC() {
 
 
   return <main className="nk-page nk-h-page">
-    <HomeHero feed={feed.hero} />
+    <HomeHero feed={feed.headliners} />
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" items={feed.highest_rate} />
-      <HomeItemsCategory glyph="季" title="ЗИМОВИЙ СЕЗОН" items={feed.highest_rate} />
+      <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" items={feed.current_season} />
+      <HomeItemsCategory glyph="季" title={`${feed.current_season_title.toUpperCase()} СЕЗОН`} items={feed.current_season} />
     </section>
 
 
@@ -77,8 +77,8 @@ export default async function HomePageRSC() {
 
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeItemsCategory glyph="告" title="НАЙОЧІКУВАНІШІ АНОНСИ" items={feed.highest_rate} />
-      <HomeItemsCategory glyph="愛" title="НАЙКРАЩІ ТАЙТЛИ РОКУ" items={feed.highest_rate} />
+      <HomeItemsCategory glyph="告" title="АНОНСОВАНІ ТАЙТЛИ" items={feed.announcements} />
+      <HomeItemsCategory glyph="愛" title="НАЙКРАЩІ ТАЙТЛИ РОКУ" items={feed.titles_of_the_year} />
     </section>
 
 
@@ -123,7 +123,7 @@ export default async function HomePageRSC() {
 
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeItemsCategory glyph="榜" title="ТОП ОСІННЬОГО СЕЗОНУ" items={feed.highest_rate} />
+      <HomeItemsCategory glyph="榜" title={`ТОП ${feed.previous_season_title.toUpperCase()} СЕЗОНУ`} items={feed.previous_season_top} />
     </section>
   </main>;
 }

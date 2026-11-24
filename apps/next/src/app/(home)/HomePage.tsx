@@ -83,7 +83,7 @@ export const HomeContinueWatch: FC<IHomeContinueWatchProps> = (props) => {
 
     <Slider {...{ emblaRef }} slidesPerView={'auto'} min={250} max={500} gap={8}>
       {props.items.slice(0, 5).map(el => {
-        return <AnimeItemMinified {...DTS.toAnimeContinueWatch(el)} />;
+        return <AnimeItemMinified {...DTS.toAnimeMinifiedContinueWatch(el)} />;
       })}
     </Slider>
   </div>;

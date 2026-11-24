@@ -21,6 +21,8 @@ class DTSClass {
 
     if (input.type?.slug === 'movie') {
       episodes_title = 'Фільм';
+    } else if (input.status?.slug === 'announced') {
+      episodes_title = undefined;
     } else if (typeof input.episodes_released === 'number' && input.episodes_released === input.episodes_total) {
       episodes_title = `${input.episodes_released} серій`;
     } else {
@@ -45,7 +47,7 @@ class DTSClass {
     };
   }
 
-  toAnimeContinueWatch(input: TAnime | TAnimeMinified): AnimeItemMinifiedDataType {
+  toAnimeMinifiedContinueWatch(input: TAnime | TAnimeMinified): AnimeItemMinifiedDataType {
     return {
       title: getAnimeTitle(input),
       poster_url: input.poster,

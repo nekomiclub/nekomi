@@ -52,10 +52,10 @@ const AnimeItem: FC<IAnimeItemProps> = (props) => {
         <TextSM text={props.title} lineClamp={2} bold />
 
         {/* Show details only when episodes title or score are specified */}
-        {(props.episodes_title || props.score) && <div className="nkf-ai-overview-details">
+        {Boolean(props.episodes_title || props.score) && <div className="nkf-ai-overview-details">
           {props.episodes_title && <TextXS text={props.episodes_title} color="var(--colors-text-secondary)" />}
 
-          {props.score && <div className="nkf-ai-overview-score">
+          {props.score !== undefined && props.score > 0 && <div className="nkf-ai-overview-score">
             <MaterialStarHalf size={14} fill="var(--colors-brand-500)" />
             <TextXS text={props.score.toFixed(2)} color={`var(--colors-brand-500)`} bold />
           </div>}
