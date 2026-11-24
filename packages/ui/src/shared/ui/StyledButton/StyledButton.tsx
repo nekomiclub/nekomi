@@ -11,8 +11,10 @@ import { StyledText } from '../StyledText';
 
 
 
+export type StyledButtonSizeType = 'md' | 'sm'
+
 type IStyledButtonBaseProps = {
-  size: 'md' | 'sm'
+  size: StyledButtonSizeType
   color: 'default' | 'primary' | 'secondary' | 'transparent' | 'inline'
 
   iconLeading?: ReactNode

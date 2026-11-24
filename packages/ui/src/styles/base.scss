@@ -387,6 +387,48 @@ $nkb-text-sizes: (
   }
 }
 
+// Tab
+.nkb-tab {
+  border-bottom: 1px solid $colors-dark-700;
+  border-radius: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 50%, rgba($colors-brand-500-10, 0.1) 100%);
+    transition: 0.2s ease-in-out;
+    opacity: 0;
+  }
+
+  &:active {
+    transform: scale(1) !important;
+  }
+
+  &:hover {
+    background: transparent;
+    border-bottom-color: $colors-brand-500;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &--active {
+    border-bottom-color: $colors-brand-500;
+
+    &::after {
+      opacity: 1;
+    }
+
+    .nkb-button_label {
+      color: $colors-brand-500;
+    }
+  }
+}
+
 // Modal
 .nkb-modal {
   background: $colors-dark-950;

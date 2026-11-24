@@ -2,8 +2,8 @@
 
 import { FC, useEffect, useState } from 'react';
 import { AnimeItemMinified } from '@nekomi/ui/features/AnimeItemMinified';
-import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
+import { Tab } from '@nekomi/ui/shared/ui/Tab';
 import Skeleton from 'react-loading-skeleton';
 
 import API from '~/shared/lib/api';
@@ -116,5 +116,5 @@ const DayTab: FC<IDayTabProps> = (props) => {
 
 
 
-  return <StyledButton size="sm" color={state(props.selectedDayIndex) === props.index ? 'primary' : 'transparent'} label={props.label} className="nk-h-schedule_tab" onClick={setSelectedDayIndex} />;
+  return <Tab size="sm" label={props.label} className="nk-h-schedule_tab" isActive={state(props.selectedDayIndex) === props.index} onClick={setSelectedDayIndex} useImperativeState />;
 };
