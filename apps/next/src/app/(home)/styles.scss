@@ -275,4 +275,24 @@
       justify-content: center;
     }
   }
+
+  &-actions {
+    display: flex;
+    gap: $spacings-spacing-050;
+  }
+}
+
+// HomeItemsCategory
+.nk-hi {
+  display: flex;
+  flex-direction: column;
+  gap: $spacings-spacing-150;
+
+  &-slider {
+    &_item {
+      @media only screen and (max-width: $break-md) {
+        min-width: 130px;
+      }
+    }
+  }
 }

@@ -13,7 +13,7 @@ import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalize
 import siteMetadata from '~/shared/utilities/site-metadata';
 
 import HomeHero from './_ui/HomeHero';
-import { HomeHeading } from './HomePage';
+import { HomeContinueWatch, HomeHeading, HomeItemsCategory } from './HomePage';
 
 
 
@@ -39,12 +39,13 @@ export default async function HomePageRSC() {
     <HomeHero feed={feed.hero} />
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeHeading glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" />
-      <HomeHeading glyph="季" title="ЗИМОВИЙ СЕЗОН" />
+      <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" items={feed.highest_rate} />
+      <HomeItemsCategory glyph="季" title="ЗИМОВИЙ СЕЗОН" items={feed.highest_rate} />
     </section>
 
 
 
+    {/* Schedule */}
     <section className="nk-h-schedule">
       {/* Gif */}
       <StyledImage src="/assets/home-schedule-section.gif" width="560px" height="420px" className="nk-h-about_gif" />
@@ -76,8 +77,8 @@ export default async function HomePageRSC() {
 
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeHeading glyph="告" title="НАЙОЧІКУВАНІШІ АНОНСИ" />
-      <HomeHeading glyph="愛" title="ТОПОВІ АНІМЕ РОКУ" />
+      <HomeItemsCategory glyph="告" title="НАЙОЧІКУВАНІШІ АНОНСИ" items={feed.highest_rate} />
+      <HomeItemsCategory glyph="愛" title="НАЙКРАЩІ ТАЙТЛИ РОКУ" items={feed.highest_rate} />
     </section>
 
 
@@ -122,7 +123,7 @@ export default async function HomePageRSC() {
 
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeHeading glyph="榜" title="ТОП ОСІННЬОГО СЕЗОНУ" />
+      <HomeItemsCategory glyph="榜" title="ТОП ОСІННЬОГО СЕЗОНУ" items={feed.highest_rate} />
     </section>
   </main>;
 }

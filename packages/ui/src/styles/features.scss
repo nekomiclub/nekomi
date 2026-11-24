@@ -6,12 +6,13 @@
 // AnimeItem
 .nkf-ai {
   min-width: 200px;
-  max-width: 270px;
+  max-width: 295px;
   width: 100%;
 
   display: flex;
   flex-direction: column;
   gap: $spacings-spacing-050;
+  user-select: none;
 
   &-poster {
     aspect-ratio: 3/4;
@@ -33,6 +34,8 @@
   &-overview {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
     gap: $spacings-spacing-025;
 
     &-details {
@@ -137,7 +140,8 @@
     &_divider {
       width: 100%;
       height: 1px;
-      color: $colors-dark-900 !important;
+      background: $colors-dark-900;
+      border: none;
     }
 
     &-overview {
@@ -209,10 +213,14 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: $spacings-spacing-100;
+    padding: $spacings-spacing-075;
     border-left: 1px solid $colors-dark-800;
     background: $colors-dark-900;
     width: 100%;
+
+    @media only screen and (max-width: $break-md) {
+      padding: $spacings-spacing-050;
+    }
 
     &-backdrop {
       position: absolute;

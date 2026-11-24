@@ -83,7 +83,9 @@ const remainMask = [
   'Mic',
   'CollectionsBookmark',
   'AccountCircle',
-  'Nearby'
+  'Nearby',
+  'ArrowBackIosNew',
+  'ArrowForwardIos',
 ]
 
 

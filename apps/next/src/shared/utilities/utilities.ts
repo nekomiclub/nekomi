@@ -130,12 +130,12 @@ export const isEmpty = (arr?: any[]) => Boolean(arr?.length === 0);
 
 
 /** Filter nullish strings */
-export const filterStrings = (...values: (string | boolean | undefined | null)[]) => values.filter(Boolean);
+export const filterStrings = (...values: (string | number | boolean | undefined | null)[]) => values.filter(Boolean);
 
 
 
 /** Join strings with space & filter nullish */
-export const joinStrings = (...values: (string | boolean | undefined | null)[]) => filterStrings(...values).join(' ');
+export const joinStrings = (...values: (string | number | boolean | undefined | null)[]) => filterStrings(...values).join(' ');
 
 
 

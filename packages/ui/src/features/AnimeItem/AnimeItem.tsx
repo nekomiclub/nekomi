@@ -43,10 +43,10 @@ export type IAnimeItemProps = {
  */
 const AnimeItem: FC<IAnimeItemProps> = (props) => {
   return <PreviewCard.Root>
-    <article className={cn(`nkf-ai`, props.className)}>
-      <PreviewCard.Trigger href={props.href} className="nkf-ai-poster" delay={300} closeDelay={150}>
+    <PreviewCard.Trigger href={props.href} className={cn(`nkf-ai`, props.className)} delay={300} closeDelay={150}>
+      <div className="nkf-ai-poster">
         <StyledImage src={props.poster_url} width={'100%'} height={'auto'} borderRadius={`var(--radius-radius-025)`} />
-      </PreviewCard.Trigger>
+      </div>
 
       <div className="nkf-ai-overview">
         <TextSM text={props.title} lineClamp={2} bold />
@@ -61,7 +61,7 @@ const AnimeItem: FC<IAnimeItemProps> = (props) => {
           </div>}
         </div>}
       </div>
-    </article>
+    </PreviewCard.Trigger>
 
     {/* Article */}
     <PreviewCard.Portal>

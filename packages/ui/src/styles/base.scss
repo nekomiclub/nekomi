@@ -412,6 +412,7 @@ $nkb-text-sizes: (
   display: block;
   position: relative;
   object-fit: cover;
+  user-select: none;
 
   &--hide {
     opacity: 0;
@@ -503,5 +504,24 @@ $nkb-text-sizes: (
   &_image {
     position: absolute;
     inset: 0;
+  }
+}
+
+// Slider
+.nkb-slider {
+  &-viewport {
+    overflow: hidden;
+  }
+
+  &-container {
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+    margin-left: calc(var(--slide-spacing) * -1px);
+  }
+
+  &-slide {
+    flex: 0 0 calc(100% / var(--slides-per-view, 1));
+    min-width: 0;
+    padding-left: calc(var(--slide-spacing) * 1px);
   }
 }
