@@ -3,31 +3,25 @@ import { AnimeItemMinifiedDataType } from '@nekomi/ui/features/AnimeItemMinified
 
 import Routes from '~/routes';
 
-import { filterStrings, getUTC, joinStrings } from './utilities';
+import { filterStrings, getUTC, joinStrings, wordDeclination } from './utilities';
 
-import { TAnime, TAnimeMinified, TAnimeMinifiedSchedule } from '../lib/api/api-types';
+import { TAnime, TAnimeMinified, TAnimeMinifiedSchedule, TAnimeSearchResult } from '../lib/api/api-types';
 
 
 
 /** Data Transfrom Service */
 class DTSClass {
+  getAnimeTitle = getAnimeTitle;
+  getEpisodesTitle = getEpisodesTitle;
+
+
+
   toAnimeItem(input: TAnime | TAnimeMinified): AnimeItemDataType {
     let synopsis: string | undefined;
-    let episodes_title: string | undefined;
 
     if ('synopsis_en' in input) {
       synopsis = input.synopsis_ua ?? input.synopsis_en ?? undefined;
     } else synopsis = input.synopsis ?? undefined;
-
-    if (input.type?.slug === 'movie') {
-      episodes_title = 'Фільм';
-    } else if (input.status?.slug === 'announced') {
-      episodes_title = undefined;
-    } else if (typeof input.episodes_released === 'number' && input.episodes_released === input.episodes_total) {
-      episodes_title = `${input.episodes_released} серій`;
-    } else {
-      episodes_title = joinStrings(input.episodes_released ?? '—', `/ ${input.episodes_total ?? '?'}`, 'серій');
-    }
 
 
 
@@ -39,7 +33,7 @@ class DTSClass {
       href: Routes.anime.path({ query: input.slug }),
       synopsis,
 
-      episodes_title,
+      episodes_title: getEpisodesTitle(input),
       status_title: input.status?.name,
       translation_title: input.translation_status,
       season_title: input.season || input.year ? filterStrings(input.season?.name, input.year).join(', ') : undefined,
@@ -80,3 +74,13 @@ function getAnimeTitle(input: TAnime | TAnimeMinified) {
   if ('title_en' in input) return input.title_ua ?? input.title_en ?? input.title_ja ?? 'untitled';
   else return input.title;
 }
+
+function getEpisodesTitle(input: TAnime | TAnimeMinified | TAnimeSearchResult) {
+  if (input.type?.slug === 'movie') return 'Фільм';
+  if ('status' in input && input.status?.slug === 'announced') return undefined;
+  if (typeof input.episodes_released === 'number' && input.episodes_released === input.episodes_total) return `${input.episodes_total} ${episodesDeclination(input.episodes_total)}`;
+
+  return joinStrings(input.episodes_released ?? '—', `/ ${input.episodes_total ?? '?'}`, 'серій');
+}
+
+const episodesDeclination = (q: number) => wordDeclination(q, ['серія', 'серії', 'серій']);

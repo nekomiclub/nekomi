@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import { ModalLayer, ModalPutton } from '.';
+import { ModalLayer, ModalButton } from '.';
 
 import Modal from './Modal';
 
@@ -29,9 +29,9 @@ export default meta;
 export const Demo: FC = () => {
   return <main className="nks-col">
     <ModalLayer>
-      <ModalPutton popupId="m-1">
+      <ModalButton popupId="m-1">
         <StyledButton size="md" color="primary" label={`Invoke modal`} />
-      </ModalPutton>
+      </ModalButton>
 
       <Modal id="m-1">
         <div style={{ width: 500, height: 200, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, useEffect, useLayoutEffect, useState } from 'react';
+import { FC, useEffect, useId, useLayoutEffect, useState } from 'react';
 import { Menu } from '@base-ui/react';
 import { useRouter } from '@bprogress/next';
 import MaterialAccountCircle from '@nekomi/icons/MaterialAccountCircle.js';
@@ -9,6 +9,7 @@ import MaterialLogin from '@nekomi/icons/MaterialLogin.js';
 import MaterialLogout from '@nekomi/icons/MaterialLogout.js';
 import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
+import { ModalButton } from '@nekomi/ui/shared/ui/Modal';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
@@ -28,6 +29,7 @@ import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalize
 import { setter, state } from '~/shared/utilities/utilities';
 
 import NavigationEasterEggFeature from './NavigationEasterEgg.feature';
+import NavigationSearchModal from './NavigationSearchModal';
 
 
 
@@ -40,6 +42,8 @@ type IProps = {
 /** @scss nkw-nav */
 const NavigationWidget: FC<IProps> = (props) => {
   const isScrolled = useState(false);
+
+  const searchModalId = useId();
 
 
 
@@ -54,6 +58,8 @@ const NavigationWidget: FC<IProps> = (props) => {
 
 
   return <>
+    <NavigationSearchModal modalId={searchModalId} />
+
     <header className={cn(`nkw-navh`, state(isScrolled) && 'nkw-navh--scrolled')}>
       <div className={cn(`nkw-navh-content`, state(isScrolled) && 'nkw-navh-content--scrolled')}>
         <Link href={'/'} className="nkw-navh_logo">
@@ -61,11 +67,11 @@ const NavigationWidget: FC<IProps> = (props) => {
         </Link>
 
         {/* Searchbar */}
-        <button className="nkw-navh-search nku-squish">
+        <ModalButton popupId={searchModalId} className="nkw-navh-search nku-squish">
           <MaterialSearch size={20} color="var(--colors-text-muted)" />
 
           <TextSM text={`Пошук ...`} className="nkw-navh-search_title" />
-        </button>
+        </ModalButton>
 
         <div className="nkw-navh-user">
           {/* Easter egg */}
