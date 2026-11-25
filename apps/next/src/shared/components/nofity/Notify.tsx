@@ -9,6 +9,7 @@ interface IParams<TData extends object> {
 
 
 
+/** @deprecated use EmitDefaultNotification */
 export function TriggerNotify<TData extends object>({ component, data }: IParams<TData>) {
   return toast(component, {
     data,

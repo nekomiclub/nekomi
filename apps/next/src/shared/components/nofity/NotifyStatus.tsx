@@ -58,6 +58,11 @@ const Notification: FC<IProps> = (props) => {
 
 
 
+/** @deprecated use EmitSuccessNotification */
 export const NotifySuccess = (payload: INotifyPayload) => TriggerNotify<IData>({ data: { ...payload, type: 'success' }, component: props => <Notification {...props} /> });
+
+/** @deprecated use EmitWarningNotification */
 export const NotifyWarn = (payload: INotifyPayload) => TriggerNotify<IData>({ data: { ...payload, type: 'warn' }, component: props => <Notification {...props} /> });
+
+/** @deprecated use EmitErrorNotification */
 export const NotifyError = (payload: INotifyPayload) => TriggerNotify<IData>({ data: { ...payload, type: 'error' }, component: props => <Notification {...props} /> });

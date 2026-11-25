@@ -1,9 +1,7 @@
 import { FC } from 'react';
-import MaterialBackup from '@nekomi/icons/MaterialBackup.js';
 import { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import { EmitDefaultNotification, EmitErrorNotification, EmitSuccessNotification, EmitWarningNotification } from './_StyledNotifications';
-import NotificationToast, { INotifyToastProps, NotificationsContainer } from './Notifications';
+import { EmitDefaultNotification, EmitErrorNotification, EmitSuccessNotification, EmitWarningNotification, NotificationsContainer, NotificationToast } from './index';
 
 import { StyledButton } from '../StyledButton';
 
@@ -22,18 +20,6 @@ const meta: Meta<typeof component> = {
 };
 
 export default meta;
-
-
-
-const args: INotifyToastProps = {
-  title: 'Title',
-  description: 'Description',
-  iconLeading: <MaterialBackup />
-};
-
-export const Playground: Story = {
-  args
-};
 
 
 

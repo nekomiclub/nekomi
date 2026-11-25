@@ -1,6 +1,7 @@
 import '~/styles/styles.scss';
 import '@nekomi/ui/styles';
 
+import { NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
 import { ToastContainer } from 'react-toastify';
@@ -102,6 +103,7 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
 
 
           <ToastContainer />
+          <NotificationsContainer />
         </SkeletonTheme>
       </StateProvider> : <ErrorNoConnection />}
     </body>

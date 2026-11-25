@@ -3,11 +3,11 @@
 import { FC, useEffect, useRef, useState } from 'react';
 import MaterialCloseSmall from '@nekomi/icons/MaterialCloseSmall.js';
 import { Modal } from '@nekomi/ui/shared/ui/Modal';
+import { EmitDefaultNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { TextLG, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 
 import { isDevelopment } from '~/conf';
-import { NotifySuccess } from '~/shared/components/nofity/NotifyStatus';
 import { setter, setterFn, state } from '~/shared/utilities/utilities';
 
 
@@ -36,7 +36,7 @@ const NavigationEasterEggFeature: FC = (props) => {
     setter(totalClicks, prev => prev + 1);
 
     if (state(isFirstClick)) {
-      NotifySuccess({ title: `SPAMM THE KITTYYY`, message: `That's the cutest thing I've ever seen in my life` });
+      EmitDefaultNotification({ title: `SPAMM THE KITTYYY`, description: `That's the cutest thing I've ever seen in my life` });
 
       setter(isFirstClick, false);
     }
@@ -95,7 +95,7 @@ const NavigationEasterEggFeature: FC = (props) => {
       className="nkw-navh-ee-modal"
       isOpen={state(isModalOpen)}
       setIsOpen={setterFn(isModalOpen)}
-      keep
+      keep={!state(isFirstClick)}
     >
       <div className="nkw-navh-ee-modal-header">
         <video src="https://cdn.nekomi.club/~default/header-easter-egg.mp4" className="nkw-navh-ee-modal_video" controls={false} ref={videoRef} preload="auto" />
