@@ -8,7 +8,6 @@ import { TextXL } from '../StyledText';
 
 
 
-
 const component = Slider;
 
 

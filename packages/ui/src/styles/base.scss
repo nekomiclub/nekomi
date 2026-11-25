@@ -573,3 +573,74 @@ $nkb-text-sizes: (
     padding-left: calc(var(--slide-spacing) * 1px);
   }
 }
+
+// Notifications
+.nkb-notify {
+  --toastify-toast-padding: #{$spacings-spacing-050} #{$spacings-spacing-075};
+  --toastify-toast-width: 100%;
+  --toastify-toast-bd-radius: #{$radius-radius-025};
+  --toastify-toast-min-height: none;
+  --toastify-toast-max-height: none;
+  --toastify-toast-shadow: none;
+
+  display: flex;
+  justify-content: space-between;
+  max-width: var(--toastify-toast-max-width);
+  border: 1px solid var(--toastify-toast-bd-color);
+  color: var(--toastify-toast-fg-color) !important;
+
+  &-container {
+    --toastify-toast-bottom: 0;
+    --toastify-container-width: 100%;
+    --toastify-z-index: 99999;
+
+    --toastify-toast-max-width: 420px;
+
+    max-width: calc(calc(32px * 2) + var(--toastify-toast-max-width));
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+    gap: $spacings-spacing-075;
+
+    &_title {
+      flex-shrink: 0;
+    }
+
+    &_close {
+      .nkb-button-icon_leading svg {
+        fill: currentColor;
+      }
+    }
+
+    &--default {
+      --toastify-toast-fg-color: #{$color-text-muted};
+      --toastify-toast-bd-color: #{$colors-dark-800};
+      --toastify-color-light: #{$colors-dark-950};
+    }
+
+    &--success {
+      --toastify-toast-fg-color: #{$colors-green};
+      --toastify-toast-bd-color: #{$colors-green-20};
+      --toastify-color-light: #{$colors-green-10};
+    }
+
+    &--warning {
+      --toastify-toast-fg-color: #{$colors-yellow};
+      --toastify-toast-bd-color: #{$colors-yellow-20};
+      --toastify-color-light: #{$colors-yellow-10};
+    }
+
+    &--error {
+      --toastify-toast-fg-color: #{$colors-red};
+      --toastify-toast-bd-color: #{$colors-red-20};
+      --toastify-color-light: #{$colors-red-10};
+    }
+  }
+
+  &_icon svg {
+    width: 16px;
+    height: 16px;
+  }
+}
