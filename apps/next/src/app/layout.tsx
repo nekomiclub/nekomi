@@ -10,10 +10,10 @@ import { ErrorNoConnection } from '~/shared/components/Errors';
 import Footer from '~/shared/components/Footer';
 import { getAuthorizationToken } from '~/shared/lib/auth-lib';
 import { getCachedUser } from '~/shared/lib/cached-api';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { ILayoutProps } from '~/shared/types/PagesParams';
 import { NoConnectionTypeErrorCodes, SessionTimeoutErrorCodes } from '~/shared/types/types';
-import siteMetadata from '~/shared/utilities/site-metadata';
 import { NavigationWidget } from '~/shared/widgets/NavigationWidget';
 
 

@@ -8,7 +8,7 @@ import env from './env';
 
 
 
-/** Axios HTTP instance with api key specified & creds */
+/** @deprecated Axios HTTP instance with api key specified & creds */
 export const $api = axios.create({
   withCredentials: true,
   baseURL: conf.variables.api_url,

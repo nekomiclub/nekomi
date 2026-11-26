@@ -1,9 +1,8 @@
 'use client';
 
-import { FC, useMemo, useState } from 'react';
+import { FC } from 'react';
 import MaterialFavoriteFill from '@nekomi/icons/MaterialFavoriteFill.js';
 import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
-import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { Text3XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
@@ -13,7 +12,7 @@ import Routes from '~/routes';
 import Tooltip from '~/shared/components/Tooltip';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { TTeam, TTeamMemberExtended, TUserLib, TUserMinified } from '~/shared/lib/api/api-types';
-import { parseLibTitle, parseUserLibUI } from '~/shared/utilities/data-mappers';
+import { UserListIconMap, UserListNameMap } from '~/shared/types/constants';
 
 
 
@@ -65,17 +64,11 @@ export const UserTitle: FC<IUserTitleProps> = (props) => {
 export const UserLibItem: FC<IUserLibItemProps> = (props) => {
   const currentUser = useAppSelector(state => state.user);
 
-  const [title, setTitle] = useState(parseLibTitle(props.lib.type));
-  const [icon, setIcon] = useState<TMaterialSymbolName>('Favorite');
+  const title = UserListNameMap[props.lib.type];
+  const icon = UserListIconMap[props.lib.type];
 
   const isOwner = currentUser.id === props.user.id;
   const isPublic = props.lib.is_public;
-
-
-
-  useMemo(() => {
-    parseUserLibUI({ type: props.lib.type, setTitle, setIcon });
-  }, []);
 
 
 

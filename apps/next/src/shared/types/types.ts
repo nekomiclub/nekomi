@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { AnimePlayerDataSchema } from '~/shared/schemas/LocalStorageSchemas';
+import { AnimePlayerDataSchema } from './schemas';
 
 
 

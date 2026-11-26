@@ -1,8 +1,8 @@
 import { notFound } from 'next/navigation';
 
 import { isDevelopment } from '~/conf';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { ILayoutProps } from '~/shared/types/PagesParams';
-import siteMetadata from '~/shared/utilities/site-metadata';
 
 
 

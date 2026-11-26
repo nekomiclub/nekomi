@@ -15,7 +15,7 @@ import MediaQuery from 'react-responsive';
 import conf from '~/conf';
 import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
 import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TAnimePlayerVOD, TAnimeVODProvider, TTeamMinified } from '~/shared/lib/api/api-types';
-import { AnimePlayerDataSchema } from '~/shared/schemas/LocalStorageSchemas';
+import { AnimePlayerDataSchema } from '~/shared/types/schemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
 import { isEmpty } from '~/shared/utilities/utilities';

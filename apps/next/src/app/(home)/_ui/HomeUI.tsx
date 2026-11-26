@@ -8,7 +8,7 @@ import { Slider } from '@nekomi/ui/shared/ui/Slider';
 import useEmblaCarousel from 'embla-carousel-react';
 
 import { TAnimeMinified } from '~/shared/lib/api/api-types';
-import DTS from '~/shared/utilities/DTS';
+import DTS from '~/shared/lib/DTS';
 
 
 

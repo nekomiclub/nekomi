@@ -20,9 +20,9 @@ import { useDebounce } from 'use-debounce';
 import Routes from '~/routes';
 import { NormalizedResponseType, TAnimeSearchResult, TTeamSearchResult, TUser, TUserSearchResult } from '~/shared/lib/api/api-types';
 import { forceInputFocus } from '~/shared/lib/csr-lib';
+import DTS from '~/shared/lib/DTS';
 import { StateTuple } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
-import DTS from '~/shared/utilities/DTS';
 import { NormalizedErrorType } from '~/shared/utilities/normalize-error';
 import { getUTC, randomNumber, setter, setterFn, state } from '~/shared/utilities/utilities';
 

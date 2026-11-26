@@ -10,12 +10,12 @@ export const isProduction = process.env.NODE_ENV === 'production';
 
 
 export const firebaseApp = initializeApp({
-  apiKey: 'AIzaSyD0w3_nOwF59xSx4Ey7yJRbhBxBqGkV4-g',
-  authDomain: 'auth.nekomi.club',
-  projectId: 'fk-usapi',
-  storageBucket: 'fk-usapi.appspot.com',
-  messagingSenderId: '122911638615',
-  appId: '1:122911638615:web:8b2bb675020b3b48cecf12'
+  apiKey: env('NEXT_PUBLIC_FIREBASE_API_KEY'),
+  authDomain: env('NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN'),
+  projectId: env('NEXT_PUBLIC_FIREBASE_PROJECT_ID'),
+  storageBucket: env('NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET'),
+  messagingSenderId: env('NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID'),
+  appId: env('NEXT_PUBLIC_FIREBASE_APP_ID'),
 });
 
 

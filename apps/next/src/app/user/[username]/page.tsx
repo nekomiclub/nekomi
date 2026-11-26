@@ -10,9 +10,9 @@ import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUser } from '~/shared/lib/cached-api';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, IUserPageProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
 
 import { UserLibItem, UserTitle } from './_components/UserUI';

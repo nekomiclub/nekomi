@@ -25,8 +25,8 @@ import { ReportButton } from './Report';
 import Tooltip from './Tooltip';
 
 import { ROLE_PERMISSION_ENUM, TTeam, TUserMinified } from '../lib/api/api-types';
+import { copyToClipboard } from '../lib/csr-lib';
 import userSlice from '../store/reducers/userSlice';
-import { copyToClipboard } from '../utilities/utilities';
 
 
 

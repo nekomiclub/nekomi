@@ -1,7 +1,7 @@
 'use server';
 
 import conf from '~/conf';
-import Log from '~/shared/utilities/console-utils';
+import Log from '~/shared/lib/logger';
 import { IDv7 } from '~/shared/utilities/create-id';
 import env from '~/shared/utilities/env';
 import normalizeError from '~/shared/utilities/normalize-error';

@@ -2,7 +2,6 @@ import z from 'zod';
 
 
 
-
 export const AnimePlayerDataSchema = z.object({
   anime_id: z.string().nonempty(),
   dubber_id: z.string().nonempty().nullable(),

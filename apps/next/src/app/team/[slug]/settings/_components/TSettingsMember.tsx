@@ -14,7 +14,6 @@ import Routes from '~/routes';
 import { ROLE_PERMISSION_ENUM, TEAM_ROLE_ENUM, TTeam, TTeamMemberExtended } from '~/shared/lib/api/api-types';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { cn } from '~/shared/utilities/classnames';
-import { DubberParseRoleName } from '~/shared/utilities/data-mappers';
 import { getUTC, timestampToDayMonth } from '~/shared/utilities/utilities';
 
 
@@ -26,6 +25,15 @@ interface IProps {
 
   kickMember: (id: string, username: string) => void
 }
+
+
+
+const TeamRoleMap: Record<TEAM_ROLE_ENUM, string> = {
+  [TEAM_ROLE_ENUM.leader]: 'Лідер',
+  [TEAM_ROLE_ENUM.editor]: 'Редактор',
+  [TEAM_ROLE_ENUM.member]: 'Учасник',
+  [TEAM_ROLE_ENUM.pending]: 'Очікування ...',
+};
 
 
 
@@ -68,7 +76,7 @@ const TSettingsMember: FC<IProps> = (props) => {
           {memberRole === 'editor' && <MaterialEdit size={16} color="#fff" />}
           {memberRole === 'member' && <MaterialGroup size={16} color="#fff" />}
 
-          <p className="text-white ">{DubberParseRoleName(memberRole)}</p>
+          <p className="text-white ">{TeamRoleMap[memberRole]}</p>
         </div>
 
         {canRedactRole && <MaterialArrowDropDown size={16} color="#fff" className={cn(`duration-200`, isMenuOpen && 'rotate-180')} />}

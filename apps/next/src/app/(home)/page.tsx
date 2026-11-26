@@ -10,9 +10,9 @@ import Link from 'next/link';
 import conf from '~/conf';
 import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
 import API from '~/shared/lib/api';
-import DTS from '~/shared/utilities/DTS';
+import DTS from '~/shared/lib/DTS';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC } from '~/shared/utilities/utilities';
 
 import HomeHeadlinerSection from './_ui/HomeHeadliner';

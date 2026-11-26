@@ -10,11 +10,11 @@ import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUserLib } from '~/shared/lib/cached-api';
+import DTS from '~/shared/lib/DTS';
+import siteMetadata from '~/shared/lib/site-metadata';
+import { UserListNameMap } from '~/shared/types/constants';
 import { IRSCProps, IUserLibPageProps } from '~/shared/types/PagesParams';
-import { parseLibTitle } from '~/shared/utilities/data-mappers';
-import DTS from '~/shared/utilities/DTS';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
 
 
 
@@ -35,7 +35,7 @@ export async function generateMetadata(props: PagePropsType): Promise<Metadata> 
   if (!lib) return notFound(); // Throw not found if target user lib is not found
 
   return siteMetadata({
-    overwriteTitle: `${parseLibTitle(lib.type)} ― тека @${user.username} на nekomi`,
+    overwriteTitle: `${UserListNameMap[lib.type]} ― тека @${user.username} на nekomi`,
     description: `Список аніме @${user.username}`,
     robots: ['nofollow', 'noindex']
   });
@@ -74,7 +74,7 @@ export default async function ULibPageRSC(props: PagePropsType) {
         </Tooltip>}
 
         <div className="flex items-center gap-[8px]">
-          <Text2XL tag="h2" text={parseLibTitle(lib.type)} bold className="flex-shrink-0 whitespace-nowrap" />
+          <Text2XL tag="h2" text={UserListNameMap[lib.type]} bold className="flex-shrink-0 whitespace-nowrap" />
           {lib.anime_ids.length !== 0 && <TextMD text={`(${lib.anime_ids.length})`} className="text-[24px] flex-shrink-0" color="var(--colors-text-muted)" />}
         </div>
 

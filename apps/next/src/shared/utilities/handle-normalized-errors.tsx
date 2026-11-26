@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 
 import { isDevelopment, isProduction } from '~/conf';
 import { ErrorNoConnection, ErrorWentWrong } from '~/shared/components/Errors';
+import { ErrorWentWrongMetadata } from '~/shared/lib/site-metadata';
 import { NoConnectionTypeErrorCodes, NotFoundErrorStatuses } from '~/shared/types/types';
-import { ErrorWentWrongMetadata } from '~/shared/utilities/site-metadata';
 
 import { NormalizedErrorType } from './normalize-error';
 

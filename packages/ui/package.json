@@ -4,7 +4,7 @@
   "imports": {
     "#ui/*": "./src/*/index.ts",
     "#ui/*.js": "./src/*.ts",
-    "#ui/*.tsx": "./src/*.tsx"
+    "#ui/*.jsx": "./src/*.tsx"
   },
   "exports": {
     "./*": "./src/*/index.ts",

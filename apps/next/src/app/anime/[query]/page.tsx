@@ -15,10 +15,10 @@ import Tooltip from '~/shared/components/Tooltip';
 import API from '~/shared/lib/api';
 import { TAnimeSchedule } from '~/shared/lib/api/api-types';
 import { AnimeRatingEnum } from '~/shared/lib/api/routes/@generated.schema';
+import DTS from '~/shared/lib/DTS';
 import { IAnimePageParams, IRSCProps } from '~/shared/types/PagesParams';
-import DTS from '~/shared/utilities/DTS';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import { filterStrings, wordDeclination } from '~/shared/utilities/utilities';
+import { filterStrings, hasItems, wordDeclination } from '~/shared/utilities/utilities';
 
 import { AnimeDescriptionSection, AnimeOverviewItem, AnimeScreenshotSection } from './_ui/AnimeUI';
 
@@ -125,7 +125,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
             </div>
 
             {/* Score */}
-            {anime.score && <div className="nk-a-movie-score">
+            {anime.score > 0 && <div className="nk-a-movie-score">
               <div className="nk-a-movie-score-value">
                 <TextXL text={anime.score.toFixed(2)} bold color="var(--colors-brand-500)" />
                 <MaterialStarHalf size={24} fill="var(--colors-brand-500)" />
@@ -167,9 +167,9 @@ export default async function AnimePageRSC(props: PageParamsType) {
               </AnimeOverviewItem>}
             </div>
 
-            {(nextEpisodeSchedule || anime.studios.length > 0) && <div className="nk-a-movie-overview">
+            {(nextEpisodeSchedule || hasItems(anime.studios)) && <div className="nk-a-movie-overview">
               {/* Studios */}
-              {anime.studios.length > 0 && <AnimeOverviewItem glyph="社" label="СТУДІЇ" value={anime.studios.map(el => el.name).join(', ')} />}
+              {hasItems(anime.studios) && <AnimeOverviewItem glyph="社" label="СТУДІЇ" value={anime.studios.map(el => el.name).join(', ')} />}
 
               {/* Schedule */}
               {nextEpisodeSchedule && <AnimeOverviewItem glyph="程" label="НАСТУПНИЙ ЕПІЗОД ВИЙДЕ:" value={formatTimeUntil(nextEpisodeSchedule)} />}
@@ -199,7 +199,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
           </>}
 
           {/* Adaptation */}
-          {anime.player_teams && anime.player_teams.length > 0 && <>
+          {hasItems(anime.player_teams) && <>
             <hr className="nk-a-movie_divider" />
 
             <div className="nk-a-movie-section">
@@ -221,7 +221,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
 
 
           {/* Screenshots */}
-          {anime.screenshots && anime.screenshots.length > 0 && <>
+          {hasItems(anime.screenshots) && <>
             <hr className="nk-a-movie_divider" />
 
             <AnimeScreenshotSection screenshots={anime.screenshots} />
@@ -231,7 +231,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
     </div>
 
     {/* Related titles */}
-    {anime.relations && anime.relations?.length > 0 && <section className="nk-wrapper">
+    {hasItems(anime.relations) && <section className="nk-wrapper">
       <AnimeItemSliderWidget glyph="繋" title="ПОВ’ЯЗАНІ ТАЙТЛИ" items={anime.relations.map(DTS.toAnimeItem)} />
     </section>}
 
@@ -241,7 +241,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
     </Suspense>} */}
 
     {/* Similar titles */}
-    {anime.relations && anime.relations?.length > 0 && <section className="nk-wrapper">
+    {hasItems(anime.relations) && <section className="nk-wrapper">
       <AnimeItemSliderWidget glyph="繋" title="СХОЖІ ЗА ЖАНРАМИ" items={anime.relations.map(DTS.toAnimeItem)} />
     </section>}
   </main>;
