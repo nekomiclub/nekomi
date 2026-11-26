@@ -6,7 +6,7 @@ import MaterialBackup from '@nekomi/icons/MaterialBackup.js';
 import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
 import MaterialLink from '@nekomi/icons/MaterialLink.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
-import { EmitSuccessNotification, EmitWarningNotification } from '@nekomi/ui/shared/ui/Notifications';
+import { EmitErrorNotification, EmitSuccessNotification, EmitWarningNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
@@ -20,13 +20,11 @@ import API from '~/shared/lib/api';
 import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 
-import { HandleClientError } from './Errors';
-import { ReportButton } from './Report';
-import Tooltip from './Tooltip';
-
-import { ROLE_PERMISSION_ENUM, TTeam, TUserMinified } from '../lib/api/api-types';
-import { copyToClipboard } from '../lib/csr-lib';
-import userSlice from '../store/reducers/userSlice';
+import { ReportButton } from '../../shared/components/Report';
+import Tooltip from '../../shared/components/Tooltip';
+import { ROLE_PERMISSION_ENUM, TTeam, TUserMinified } from '../../shared/lib/api/api-types';
+import { copyToClipboard } from '../../shared/lib/csr-lib';
+import userSlice from '../../shared/store/reducers/userSlice';
 
 
 
@@ -37,17 +35,7 @@ interface IProps {
   dubber?: TTeam
 }
 
-interface IUserBannerProps {
-  bannerUrl: string
-
-  isEdit?: boolean
-  entityType?: 'user' | 'dubber'
-
-  /** User / Dubber ID */
-  entityId?: string
-}
-
-interface IUserAvatarProps {
+interface IEntityAvatarProps {
   avatarUrl: string
   initials: string
 
@@ -59,9 +47,24 @@ interface IUserAvatarProps {
   entityId?: string
 }
 
+interface IEntityCoverProps {
+  bannerUrl: string
+
+  isEdit?: boolean
+  entityType?: 'user' | 'dubber'
+
+  /** User / Dubber ID */
+  entityId?: string
+}
 
 
-const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
+
+/** 
+ * Entity (user / team) layout
+ * 
+ * @scss nk-el
+ */
+const EntityLayout: FC<IProps> = ({ type, dubber, user }) => {
   const pathname = usePathname();
   const currentUser = useAppSelector(state => state.user);
 
@@ -101,11 +104,11 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
 
 
   return <section className="wrapper relative pt-[16px] sm:pt-[var(--header-height)] gap-0">
-    <UserBanner bannerUrl={coverUrl} isEdit={isEdit} entityId={entityId} entityType={entityType} />
+    <EntityCover bannerUrl={coverUrl} isEdit={isEdit} entityId={entityId} entityType={entityType} />
 
     <div className="flex items-end gap-[24px] relative px-[16px] max-md:flex-col max-md:items-start max-md:gap-[8px]">
       <div className="w-[256px] h-[128px] flex-shrink-0 max-lg:h-[64px] max-lg:w-[128px]">
-        <UserAvatar avatarUrl={avatarUrl} initials={initials} isEdit={isEdit} entityId={entityId} entityType={entityType} className="!absolute bottom-0 max-md:-top-[64px]" />
+        <EntityAvatar avatarUrl={avatarUrl} initials={initials} isEdit={isEdit} entityId={entityId} entityType={entityType} className="!absolute bottom-0 max-md:-top-[64px]" />
       </div>
 
       <div className="w-full flex items-center justify-between gap-[24px] pb-[24px] max-lg:pb-[4px] max-lg:pt-[12px] max-md:p-0">
@@ -118,24 +121,24 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
           {/* Settings */}
           {(type === 'dubber_profile' || type === 'user_profile') && showSettings && <Tooltip content="Налаштування">
             <Link href={settingsUrl}>
-              <StyledButton size="md" color="default" className="cui-ul-action">
-                <MaterialSettings size={24} className="cui-ul-action_icon" />
+              <StyledButton size="md" color="default" className="nk-el-action">
+                <MaterialSettings size={24} className="nk-el-action_icon" />
               </StyledButton>
             </Link>
           </Tooltip>}
 
           {/* Copy link */}
           {(type === 'dubber_profile' || type === 'user_profile' || type === 'user_lib') && <Tooltip content={isLinkCopied ? 'Посилання скопійовано!' : 'Скопіювати посилання'}>
-            <StyledButton size="md" color="default" className={cn(`cui-ul-action`, isLinkCopied && 'cui-ul-action--succeed')} disabled={isLinkCopied} onClick={copyLink}>
-              <MaterialLink size={24} className="cui-ul-action_icon" />
+            <StyledButton size="md" color="default" className={cn(`nk-el-action`, isLinkCopied && 'nk-el-action--succeed')} disabled={isLinkCopied} onClick={copyLink}>
+              <MaterialLink size={24} className="nk-el-action_icon" />
             </StyledButton>
           </Tooltip>}
 
           {/* Back to profile */}
           {(type === 'dubber_settings' || type === 'user_settings' || type === 'user_lib') && <Tooltip content="В профіль">
             <Link href={profileUrl}>
-              <StyledButton size="md" color="default" className="cui-ul-action">
-                <MaterialAccountBox size={24} className="cui-ul-action_icon" />
+              <StyledButton size="md" color="default" className="nk-el-action">
+                <MaterialAccountBox size={24} className="nk-el-action_icon" />
               </StyledButton>
             </Link>
           </Tooltip>}
@@ -147,7 +150,7 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
 
 
 
-const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityId, entityType, isEdit, className, initials }) => {
+const EntityAvatar: FC<IEntityAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityId, entityType, isEdit, className, initials }) => {
   const user = useAppSelector(state => state.user);
   const dispatch = useAppDispatch();
 
@@ -208,7 +211,9 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
 
       EmitSuccessNotification({ title: 'Аватар оновлено', description: file.name });
     } catch (e) {
-      HandleClientError(e);
+      console.error(e);
+
+      EmitErrorNotification({ title: 'Щось пішло не так ...' });
     }
   }
 
@@ -269,7 +274,7 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
   </div>;
 };
 
-const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit, entityId, entityType }) => {
+const EntityCover: FC<IEntityCoverProps> = ({ bannerUrl: initialBannerUrl, isEdit, entityId, entityType }) => {
   const [bannerUrl, setBannerUrl] = useState(initialBannerUrl);
   const [isDrag, setIsDrag] = useState(false);
 
@@ -322,7 +327,9 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
 
       EmitSuccessNotification({ title: 'Банер оновлено', description: file.name });
     } catch (e) {
-      HandleClientError(e);
+      console.error(e);
+
+      EmitErrorNotification({ title: 'Щось пішло не так ...' });
     }
   }
 
@@ -385,4 +392,4 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
   </div>;
 };
 
-export default UserLayout;
+export default EntityLayout;

@@ -10,6 +10,7 @@ import MaterialLogout from '@nekomi/icons/MaterialLogout.js';
 import MaterialSearch from '@nekomi/icons/MaterialSearch.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
 import { ModalButton } from '@nekomi/ui/shared/ui/Modal';
+import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
@@ -19,7 +20,6 @@ import { usePathname } from 'next/navigation';
 
 import { firebaseApp } from '~/conf';
 import Routes from '~/routes';
-import { HandleClientError } from '~/shared/components/Errors';
 import { IcoNekomiLogoWhite } from '~/shared/components/Icons';
 import { useAppDispatch, useAppSelector } from '~/shared/hooks/redux';
 import { InvokeClientLogout, InvokeGoogleSignin } from '~/shared/lib/auth-lib';
@@ -110,7 +110,9 @@ const HeaderUserAuthorized: FC = () => {
 
       router.refresh();
     } catch (e) {
-      HandleClientError(e);
+      console.error(e);
+
+      EmitErrorNotification({ title: 'Щось пішло не так ...' });
     }
   }
 
@@ -182,7 +184,9 @@ const HeaderUserUnauthorized: FC = () => {
         router.refresh();
       } else throw new Error('No access token in provider data');
     } catch (e) {
-      HandleClientError(e);
+      console.error(e);
+
+      EmitErrorNotification({ title: 'Щось пішло не так ...' });
     } finally {
       setter(isAuthenticating, false);
     }

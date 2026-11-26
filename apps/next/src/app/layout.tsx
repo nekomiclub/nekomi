@@ -6,15 +6,15 @@ import { SkeletonTheme } from 'react-loading-skeleton';
 
 import CSRProvider from '~/app/CSRProvider';
 import conf from '~/conf';
-import { ErrorNoConnection } from '~/shared/components/Errors';
-import Footer from '~/shared/components/Footer';
 import { getAuthorizationToken } from '~/shared/lib/auth-lib';
 import { getCachedUser } from '~/shared/lib/cached-api';
 import siteMetadata from '~/shared/lib/site-metadata';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { ILayoutProps } from '~/shared/types/PagesParams';
 import { NoConnectionTypeErrorCodes, SessionTimeoutErrorCodes } from '~/shared/types/types';
-import { NavigationWidget } from '~/shared/widgets/NavigationWidget';
+import { NoConnectionErrorWidget } from '~/widgets/ErrorWidget';
+import { FooterWidget } from '~/widgets/FooterWidget';
+import { NavigationWidget } from '~/widgets/NavigationWidget';
 
 
 
@@ -96,8 +96,8 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
 
           {children}
 
-          <Footer />
-        </CSRProvider> : <ErrorNoConnection />}
+          <FooterWidget />
+        </CSRProvider> : <NoConnectionErrorWidget />}
       </SkeletonTheme>
     </body>
   </html>;

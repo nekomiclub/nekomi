@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import UserLayout from '~/shared/components/UserLayout';
 import { TTeamMemberExtended, TUser } from '~/shared/lib/api/api-types';
 import { hasAnyPermission } from '~/shared/lib/auth-lib';
 import { getCachedTeam, getCachedUser } from '~/shared/lib/cached-api';
 import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, ITeamSettingsPageParams } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import TSettingsPage from './TSettingsPage';
 
@@ -56,7 +56,7 @@ export default async function TeamSettingsRSC(props: PagePropsType) {
 
 
   return <>
-    <UserLayout type="dubber_settings" dubber={team} />
+    <EntityLayout type="dubber_settings" dubber={team} />
 
     <section className="wrapper gap-[40px] pt-[24px] relative">
       <TSettingsPage dubber={team} members={members} />

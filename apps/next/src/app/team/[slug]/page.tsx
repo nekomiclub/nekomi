@@ -3,12 +3,12 @@ import './styles.scss';
 import { Metadata } from 'next';
 import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 
-import UserLayout from '~/shared/components/UserLayout';
 import { getCachedTeam } from '~/shared/lib/cached-api';
 import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, ITeamPageParams } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { getUTC, isEmpty, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import { TeamAboutLink, TeamMember } from './_components/TeamUI';
 
@@ -58,7 +58,7 @@ export default async function TeamPageRSC({ params, searchParams }: IRSCProps<IT
 
 
   return <>
-    <UserLayout type="dubber_profile" dubber={team} />
+    <EntityLayout type="dubber_profile" dubber={team} />
 
     <section className="wrapper gap-[40px] pt-[24px] relative">
       {/* About */}

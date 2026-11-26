@@ -27,47 +27,6 @@
   }
 }
 
-// Footer
-.cui-footer {
-  &-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-    transition: 0.1s ease-in-out;
-
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: #fff;
-      transition: 0.2s ease-in-out;
-    }
-
-    &:hover,
-    &:focus-visible {
-      &::after {
-        width: 100%;
-      }
-    }
-
-    &:active {
-      scale: 0.97;
-    }
-  }
-
-  &-social {
-    transition: 0.2s ease-in-out;
-
-    &:active {
-      scale: 0.97;
-    }
-  }
-}
-
 // UserBanner
 .cui-ub {
   &-upload {
@@ -97,34 +56,6 @@
     &:hover,
     &:focus-visible {
       @extend .cui-ub-upload--visible;
-    }
-  }
-}
-
-// UserLayout
-.cui-ul {
-  &-action {
-    padding: 16px;
-
-    @media only screen and (max-width: $break-md) {
-      padding: 12px;
-    }
-
-    &_icon {
-      color: #fff;
-
-      @media only screen and (max-width: $break-md) {
-        font-size: 20px !important;
-      }
-    }
-
-    &--succeed {
-      background: $color-info-success;
-
-      &:hover,
-      &:focus-visible {
-        background: $color-info-success;
-      }
     }
   }
 }

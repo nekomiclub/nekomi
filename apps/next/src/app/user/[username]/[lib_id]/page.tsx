@@ -7,7 +7,6 @@ import { notFound } from 'next/navigation';
 
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
 import Tooltip from '~/shared/components/Tooltip';
-import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUserLib } from '~/shared/lib/cached-api';
 import DTS from '~/shared/lib/DTS';
@@ -15,6 +14,7 @@ import siteMetadata from '~/shared/lib/site-metadata';
 import { UserListNameMap } from '~/shared/types/constants';
 import { IRSCProps, IUserLibPageProps } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 
 
@@ -64,7 +64,7 @@ export default async function ULibPageRSC(props: PagePropsType) {
 
 
   return <>
-    <UserLayout type="user_lib" user={user} />
+    <EntityLayout type="user_lib" user={user} />
 
     <div className="wrapper pt-[24px] gap-[24px]">
       {/* Title */}

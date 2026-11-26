@@ -1,0 +1,1 @@
+export { default as EntityLayout } from './EntityLayout.widget';

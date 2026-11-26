@@ -2,9 +2,9 @@ import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { notFound } from 'next/navigation';
 
 import { isDevelopment, isProduction } from '~/conf';
-import { ErrorNoConnection, ErrorWentWrong } from '~/shared/components/Errors';
 import { ErrorWentWrongMetadata } from '~/shared/lib/site-metadata';
 import { NoConnectionTypeErrorCodes, NotFoundErrorStatuses } from '~/shared/types/types';
+import { NoConnectionErrorWidget, WentWrongErrorWidget } from '~/widgets/ErrorWidget';
 
 import { NormalizedErrorType } from './normalize-error';
 
@@ -21,7 +21,7 @@ export async function HandleServerNormalizedError(e: NormalizedErrorType) {
 
   // Handle no connection errors
   if (e.code && NoConnectionTypeErrorCodes.includes(e.code)) {
-    return <ErrorNoConnection code={e.code} />;
+    return <NoConnectionErrorWidget code={e.code} />;
   }
 
   // Treat Unauthorized, Forbidden, Not Found as not found
@@ -33,10 +33,10 @@ export async function HandleServerNormalizedError(e: NormalizedErrorType) {
   if (e.status && e.status >= 500) {
     if (isProduction) console.error(e);
 
-    return <ErrorWentWrong code={e.code} />;
+    return <WentWrongErrorWidget code={e.code} />;
   }
 
-  return <ErrorWentWrong />;
+  return <WentWrongErrorWidget />;
 }
 
 

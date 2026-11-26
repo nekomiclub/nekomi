@@ -7,13 +7,13 @@ import { TextMD } from '@nekomi/ui/shared/ui/StyledText';
 import { conf } from '~/conf';
 import Routes from '~/routes';
 import Tooltip from '~/shared/components/Tooltip';
-import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUser } from '~/shared/lib/cached-api';
 import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, IUserPageProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { getUTC, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import { UserLibItem, UserTitle } from './_components/UserUI';
 
@@ -83,7 +83,7 @@ export default async function UserPageRSC(props: IRSCProps<IUserPageProps>) {
 
 
   return <>
-    <UserLayout type="user_profile" user={user} />
+    <EntityLayout type="user_profile" user={user} />
 
     <div className="wrapper pt-[24px] gap-[24px]">
       {/* <div className="flex gap-[8px] w-full overflow-x-auto ui-hideScroll">

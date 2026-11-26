@@ -1,13 +1,13 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import UserLayout from '~/shared/components/UserLayout';
 import { TUser } from '~/shared/lib/api/api-types';
 import { hasAnyPermission } from '~/shared/lib/auth-lib';
 import { getCachedUser } from '~/shared/lib/cached-api';
 import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, IUserSettingsPageProps } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import USettingsPage from './USettingsPage';
 
@@ -54,7 +54,7 @@ export default async function UserSettingsRSC(props: PagePropsType) {
 
 
   return <>
-    <UserLayout type="user_settings" user={targetUser} />
+    <EntityLayout type="user_settings" user={targetUser} />
 
     <div className="wrapper pt-[24px] pb-[80px] gap-[24px]">
       <USettingsPage user={targetUser} />

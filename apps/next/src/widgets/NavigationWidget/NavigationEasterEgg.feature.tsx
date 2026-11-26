@@ -12,6 +12,11 @@ import { setter, setterFn, state } from '~/shared/utilities/utilities';
 
 
 
+/** 
+ * Navigation easter egg feature
+ * 
+ * @scss nkw-navh-ee
+ */
 const NavigationEasterEggFeature: FC = (props) => {
   const { cps, registerClick } = useCps();
 
