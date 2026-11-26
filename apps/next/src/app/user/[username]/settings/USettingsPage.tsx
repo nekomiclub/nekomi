@@ -1,9 +1,9 @@
 'use client';
 
 import { FC, useEffect, useState } from 'react';
+import { EmitSuccessNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { useRouter } from 'next/navigation';
 
-import { NotifySuccess, NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
 import { UIField, UIFieldState } from '~/shared/components/UI/Input';
 import API from '~/shared/lib/api';
 import { TUser } from '~/shared/lib/api/api-types';
@@ -55,7 +55,7 @@ const USettingsPage: FC<IProps> = (props) => {
 
 
   async function saveChanges() {
-    if (!isSomethingChanged) return NotifyWarn({ title: 'Нема що зберігати', message: 'Ніяких змін не сталося' });
+    if (!isSomethingChanged) return;
 
     setIsSaving(true);
 
@@ -100,7 +100,7 @@ const USettingsPage: FC<IProps> = (props) => {
       });
     });
 
-    NotifySuccess({ title: 'Збережено!', message: 'Зміни збережені' });
+    EmitSuccessNotification({ title: 'Збережено!' });
 
     setTimeout(() => {
       UserParamsSetters.forEach(setter => {
@@ -120,7 +120,7 @@ const USettingsPage: FC<IProps> = (props) => {
   }
 
   function resetChanges() {
-    NotifySuccess({ title: 'Зміни відхилені', message: 'Ми прибрали нові зміни за вас' });
+    EmitSuccessNotification({ title: 'Зміни відхилені' });
 
     UserParamsSetters.forEach(setter => {
       setter(prev => {

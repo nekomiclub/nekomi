@@ -25,14 +25,12 @@
   },
   "peerDependencies": {
     "@fullkekw/fkw-menu": "^1.1.1",
-    "@fullkekw/popup": "^2.0.9",
     "@types/react": "^19",
     "@types/react-dom": "19",
     "next": "^16",
     "react": "^19",
     "react-dom": "^19",
     "react-loading-skeleton": "^3.3.1",
-    "swiper": "^11.0.5",
     "embla-carousel-react": "^8.6.0",
     "react-toastify": "^11.2.0",
     "react-markdown": "^10.1.0"

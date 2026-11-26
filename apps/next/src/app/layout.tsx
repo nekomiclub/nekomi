@@ -1,15 +1,13 @@
 import '~/styles/styles.scss';
 import '@nekomi/ui/styles';
 
-import { NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
-import { ToastContainer } from 'react-toastify';
 
+import CSRProvider from '~/app/CSRProvider';
 import conf from '~/conf';
 import { ErrorNoConnection } from '~/shared/components/Errors';
 import Footer from '~/shared/components/Footer';
-import StateProvider from '~/shared/components/StateProvider';
 import { getAuthorizationToken } from '~/shared/lib/auth-lib';
 import { getCachedUser } from '~/shared/lib/cached-api';
 import { IUserState } from '~/shared/store/reducers/userSlice';
@@ -92,20 +90,15 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
 
   return <html lang="uk">
     <body className={`${fontManrope.variable} ${fontCG.variable}`}>
-      {isServerAlive ? <StateProvider user={user} isSessionExpired={isSessionExpired}>
-        <SkeletonTheme baseColor="#181818" highlightColor="#222">
+      <SkeletonTheme baseColor="var(--colors-dark-900)" highlightColor="var(--colors-dark-800)">
+        {isServerAlive ? <CSRProvider user={user} isSessionExpired={isSessionExpired}>
           <NavigationWidget />
 
           {children}
 
           <Footer />
-
-
-
-          <ToastContainer />
-          <NotificationsContainer />
-        </SkeletonTheme>
-      </StateProvider> : <ErrorNoConnection />}
+        </CSRProvider> : <ErrorNoConnection />}
+      </SkeletonTheme>
     </body>
   </html>;
 }

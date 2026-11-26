@@ -3,137 +3,6 @@
 @use "@nekomi/ui/tokens" as *;
 @use "@nekomi/ui/variables-old" as *;
 
-// deprecated. use .wp instead
-.watch {
-  &-section {
-    &_divider {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: $color-border;
-    }
-  }
-
-  &-meta {
-    &-action {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 12px 16px;
-
-      * {
-        text-align: center;
-      }
-    }
-
-    &-detail {
-      width: 100%;
-      background: $color-dark-light;
-      border-radius: 4px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      flex-grow: 1;
-      flex-basis: 180px;
-      min-width: 160px;
-
-      &_value {
-        text-transform: uppercase;
-        color: $color-text;
-      }
-
-      &_label {
-        color: $color-text-muted;
-        text-transform: uppercase;
-      }
-
-      &_container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px;
-      }
-
-      &_outlined {
-        width: 100%;
-        border: 1px solid $color-border;
-        padding: 16px;
-        display: flex;
-        align-content: center;
-        gap: 16px;
-        border-radius: 4px;
-      }
-    }
-  }
-
-  &-mobile {
-    &-poster {
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 0;
-      background-attachment: fixed;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-
-      &::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(180deg, rgba(18, 18, 18, 0.7), #121212);
-        z-index: 3;
-      }
-    }
-  }
-}
-
-@media only screen and (max-width: $break-sm) {
-  .watch {
-    &-meta {
-      &-action {
-        padding: 8px 16px;
-        justify-content: center;
-      }
-
-      &-detail {
-        flex-direction: row-reverse;
-        padding: 0;
-        justify-content: start;
-        gap: 8px;
-        background: transparent;
-        min-width: auto;
-        flex-grow: auto;
-        flex-basis: auto;
-
-        &_value {
-          font-size: 14px;
-          text-transform: none;
-        }
-
-        &_label {
-          text-transform: none;
-          width: 80px;
-        }
-
-        &_outlined {
-          padding: 8px 16px;
-        }
-      }
-    }
-  }
-}
-
-.ap {
-}
-
 // AnimePlayer styles
 .ap-player {
   display: flex;
@@ -633,12 +502,65 @@
     font-size: 40px;
     color: var(--nkb-ao-glyph-color);
     position: absolute;
-    top: 17.5px;
+    top: 18.5px;
+    line-height: 1;
   }
 }
 
 // AnimeDescriptionSection
 .nk-ad {
+  &-locale {
+    display: flex;
+
+    &_button {
+      padding: $spacings-spacing-012 $spacings-spacing-025;
+      border-radius: 0;
+
+      &:first-child {
+        border-radius: $radius-radius-025 0 0 $radius-radius-025;
+      }
+
+      &:last-child {
+        border-radius: 0 $radius-radius-025 $radius-radius-025 0;
+      }
+    }
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-100;
+
+    &_truncate {
+      &:active {
+        transform: scale(1) !important;
+      }
+
+      .nkb-button_label {
+        color: $colors-text-secondary;
+      }
+
+      .nkb-button-icon_leading {
+        transition: 0.1s ease-in-out;
+
+        svg {
+          fill: $colors-text-secondary;
+        }
+      }
+
+      &--expanded {
+        .nkb-button-icon_leading {
+          rotate: 180deg;
+        }
+      }
+    }
+  }
+
+  &-synopsis {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-100;
+  }
 }
 
 // AnimeScreenshotSection

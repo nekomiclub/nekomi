@@ -1,8 +1,8 @@
 'use client';
 
 import { FC, useEffect, useState } from 'react';
+import { EmitSuccessNotification } from '@nekomi/ui/shared/ui/Notifications';
 
-import { NotifySuccess } from '~/shared/components/nofity/NotifyStatus';
 import { ReportButton } from '~/shared/components/Report';
 import { UIField, UIFieldState } from '~/shared/components/UI/Input';
 import { useAppSelector } from '~/shared/hooks/redux';
@@ -67,7 +67,7 @@ const TSettingsPage: FC<IProps> = (props) => {
 
 
   function resetChanges() {
-    NotifySuccess({ title: 'Зміни відхилені' });
+    EmitSuccessNotification({ title: 'Зміни відхилені' });
 
     DubberParamsSetters.forEach(setter => {
       setter(prev => {

@@ -5,22 +5,20 @@ import MaterialArrowRightAlt from '@nekomi/icons/MaterialArrowRightAlt.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import MaterialStat0 from '@nekomi/icons/MaterialStat0.js';
 import TMaterialSymbolName from '@nekomi/icons/types';
+import { EmitWarningNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
-import { TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
+import { Text2XL, TextLG, TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import MediaQuery from 'react-responsive';
 
 import conf from '~/conf';
-import { NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
 import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
 import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TAnimePlayerVOD, TAnimeVODProvider, TTeamMinified } from '~/shared/lib/api/api-types';
 import { AnimePlayerDataSchema } from '~/shared/schemas/LocalStorageSchemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
 import { isEmpty } from '~/shared/utilities/utilities';
-
-import { AnimePlayerGroupTitle } from './WatchUI';
 
 
 
@@ -234,7 +232,7 @@ const AnimePlayer: FC<IProps> = (props) => {
     if (episode?.ashdi_vod) providers.push('ashdi_vod');
     if (episode?.moonanime_vod) providers.push('moonanime_vod');
     if (episode?.tortuga_vod) providers.push('tortuga_vod');
-    if (isEmpty(providers)) return NotifyWarn({ title: 'Немає доступних відео', message: 'Для цієї серії в цій озвучці нема доступних серій' });
+    if (isEmpty(providers)) return EmitWarningNotification({ title: 'Немає доступних відео', description: 'Для цієї серії в цій озвучці нема доступних серій' });
 
     let provider = providers[0];
 
@@ -544,6 +542,30 @@ const AnimePlayerTeamSelectOption: FC<IStyledSelectOptionContentProps> = (props)
 
   return team && <AnimePlayerTeamItem isSelected={isSelected} team={team} asSelectItem />;
 };
+
+
+
+interface IAnimeGroupTitleProps {
+  title: string
+  icon: TMaterialSymbolName
+
+  /** @default "h2" */
+  size?: 'h2' | 'h3'
+}
+
+
+
+export const AnimePlayerGroupTitle: FC<IAnimeGroupTitleProps> = (props) => {
+  const size = props.size ?? 'h2';
+
+  return <div className="ap-gt">
+    <StyledIcon icon={props.icon} size={size === 'h2' ? 24 : 18} color="#fff" />
+
+    {size === 'h2' && <Text2XL tag="h2" text={props.title} color="text" />}
+    {size === 'h3' && <TextLG tag="h3" text={props.title} />}
+  </div>;
+};
+
 
 
 

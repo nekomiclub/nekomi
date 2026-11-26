@@ -1,17 +1,18 @@
 import { Metadata } from 'next';
 import MaterialExtensionOff from '@nekomi/icons/MaterialExtensionOff.js';
 import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
+import { AnimeItem } from '@nekomi/ui/features/AnimeItem';
 import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
 import { notFound } from 'next/navigation';
 
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
-import AnimeItem from '~/shared/components/AnimeItem';
 import Tooltip from '~/shared/components/Tooltip';
 import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUserLib } from '~/shared/lib/cached-api';
 import { IRSCProps, IUserLibPageProps } from '~/shared/types/PagesParams';
 import { parseLibTitle } from '~/shared/utilities/data-mappers';
+import DTS from '~/shared/utilities/DTS';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';
 
@@ -91,7 +92,7 @@ export default async function ULibPageRSC(props: PagePropsType) {
 
       {catalog.length !== 0 && <div className="grid gap-[16px] grid-cols-6 max-[1470px]:grid-cols-5 max-[1250px]:grid-cols-4 max-[940px]:grid-cols-3 max-[720px]:grid-cols-2">
         {catalog.toReversed().map((anime, i) => {
-          return <AnimeItem className="max-[720px]:!min-w-[160px]" anime={anime} key={`userlib-${lib.id}--${i}`} libControls />;
+          return <AnimeItem {...DTS.toAnimeItem(anime)} className="max-[720px]:!min-w-[160px]" key={`userlib-${lib.id}--${i}`} />;
         })}
       </div>}
 

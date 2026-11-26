@@ -232,9 +232,6 @@ importers:
       '@fullkekw/fkw-menu':
         specifier: ^1.1.1
         version: 1.1.1
-      '@fullkekw/popup':
-        specifier: ^2.0.9
-        version: 2.0.11
       '@nekomi/configs':
         specifier: workspace:*
         version: link:../../packages/configs
@@ -292,9 +289,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      react-idle-timer:
-        specifier: ^5.7.2
-        version: 5.7.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-loading-skeleton:
         specifier: ^3.3.1
         version: 3.5.0(react@19.3.1)
@@ -316,15 +310,15 @@ importers:
       redux:
         specifier: ^5.0.0
         version: 5.0.1
-      swiper:
-        specifier: ^11.0.5
-        version: 11.2.10
       use-debounce:
         specifier: ^10.0.0
         version: 10.1.1(react@19.3.1)
       uuid:
         specifier: ^14.0.3
         version: 14.0.3
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -404,9 +398,6 @@ importers:
       typescript-eslint:
         specifier: ^8.72.1
         version: 8.72.1(eslint@10.14.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
 
   apps/storybook:
     dependencies:
@@ -519,9 +510,6 @@ importers:
       '@fullkekw/fkw-menu':
         specifier: ^1.1.1
         version: 1.1.1
-      '@fullkekw/popup':
-        specifier: ^2.0.9
-        version: 2.0.11
       '@nekomi/configs':
         specifier: workspace:*
         version: link:../configs
@@ -564,9 +552,6 @@ importers:
       react-toastify:
         specifier: ^11.2.0
         version: 11.2.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      swiper:
-        specifier: ^11.0.5
-        version: 11.2.10
     devDependencies:
       '@storybook/nextjs-vite':
         specifier: ^10.6.7
@@ -1212,9 +1197,6 @@ packages:
 
   '@fullkekw/fkw-menu@1.1.1':
     resolution: {integrity: sha512-ltvhvYX0M1N/fs7sbxl053lw75kIY/3qXnGMRwcJM5RSHybmskwxKCx23Vpg95rb1OeKkqseA/FZI9hw9BQIbQ==}
-
-  '@fullkekw/popup@2.0.11':
-    resolution: {integrity: sha512-a0uC8bAH3XWfILYWtfAhA95iA2fFneZwvZ0D+UBrvt6JtLsfTqathMLO/1khdi7vhgXG5JhZgUCpUbqyVins1w==}
 
   '@grpc/grpc-js@1.9.16':
     resolution: {integrity: sha512-wE4Ut/olIzfKqp631XrG+wbF0v1vWFN4YL9FyXC2LJiG33DsV7PLzURjrCvY/6je2ntdRkeLpPDluzSRGaVltQ==}
@@ -4937,12 +4919,6 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-idle-timer@5.7.3:
-    resolution: {integrity: sha512-7QuPkJ8ffraiECVRP1KlzHOocvkvN1XEPeOevnfMLNc7A6O/TMZo11j5sPfYvftvkOqNA84iCc5dYXoX+m2raQ==}
-    peerDependencies:
-      react: '>=16'
-      react-dom: '>=16'
-
   react-is@16.13.1:
     resolution: {integrity: sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ==}
 
@@ -5305,10 +5281,6 @@ packages:
     resolution: {integrity: sha512-8SQMzdrvWaD8deUmrnYB+ASyxBVgWUOilg+A75nE/76WdLpj6LopCwiAVvkzkcqy/9b7t2Mg7faFLjg0ZRcZ3w==}
     engines: {node: '>=14.0.0'}
     hasBin: true
-
-  swiper@11.2.10:
-    resolution: {integrity: sha512-RMeVUUjTQH+6N3ckimK93oxz6Sn5la4aDlgPzB+rBrG/smPdCTicXyhxa+woIpopz+jewEloiEE3lKo1h9w2YQ==}
-    engines: {node: '>= 4.7.0'}
 
   tagged-tag@1.0.0:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
@@ -6493,8 +6465,6 @@ snapshots:
   '@fullkekw/fkw-menu@1.1.1':
     dependencies:
       classnames: 2.5.1
-
-  '@fullkekw/popup@2.0.11': {}
 
   '@grpc/grpc-js@1.9.16':
     dependencies:
@@ -10489,11 +10459,6 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-idle-timer@5.7.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
   react-is@16.13.1: {}
 
   react-is@17.0.2: {}
@@ -11011,8 +10976,6 @@ snapshots:
       csso: 5.0.5
       picocolors: 1.1.1
       sax: 1.6.1
-
-  swiper@11.2.10: {}
 
   tagged-tag@1.0.0: {}
 

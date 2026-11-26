@@ -1,8 +1,8 @@
+import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { notFound } from 'next/navigation';
 
 import { isDevelopment, isProduction } from '~/conf';
 import { ErrorNoConnection, ErrorWentWrong } from '~/shared/components/Errors';
-import { NotifyError } from '~/shared/components/nofity/NotifyStatus';
 import { NoConnectionTypeErrorCodes, NotFoundErrorStatuses } from '~/shared/types/types';
 import { ErrorWentWrongMetadata } from '~/shared/utilities/site-metadata';
 
@@ -45,10 +45,7 @@ export async function HandleServerNormalizedError(e: NormalizedErrorType) {
 export function HandleClientNormalizedError(e: NormalizedErrorType) {
   console.error(e);
 
-  NotifyError({
-    title: `Щось пішло не так ...`,
-    message: e.message
-  });
+  EmitErrorNotification({ title: `Щось пішло не так ...` });
 }
 
 

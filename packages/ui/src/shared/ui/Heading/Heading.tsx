@@ -1,6 +1,6 @@
 'use client';
 
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import MaterialArrowBackIosNew from '@nekomi/icons/MaterialArrowBackIosNew.js';
 import MaterialArrowForwardIos from '@nekomi/icons/MaterialArrowForwardIos.js';
 
@@ -26,6 +26,7 @@ export type IHeadingProps = {
   slidePrev?(): void
   slideNext?(): void
 
+  children?: ReactNode
   className?: string
 };
 
@@ -44,11 +45,13 @@ const Heading: FC<IHeadingProps> = (props) => {
     <div className="nkb-heading-content">
       {/* Glyph */}
       <div className="nkb-heading-glyph">
-        <StyledText size="md" tag="span" text={props.glyph} fontFamily="cormorant" bold color="var(--colors-brand-500)" className="nkb-heading-glyph_text" />
+        <StyledText size="md" tag="p" text={props.glyph} fontFamily="cormorant" bold color="var(--colors-brand-500)" className="nkb-heading-glyph_text" />
       </div>
 
       {/* Title */}
       <StyledText size={size === 'md' ? '4xl' : '2xl'} tag="h3" text={props.title} fontFamily="cormorant" />
+
+      {props.children}
     </div>
 
     {(props.slideNext || props.slidePrev) && <div className="nkb-heading-actions">

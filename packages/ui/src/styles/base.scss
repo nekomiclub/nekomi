@@ -683,8 +683,7 @@ $nkb-text-sizes: (
       width: var(--nkb-glyph-text-size);
       height: var(--nkb-glyph-text-size);
       font-size: var(--nkb-glyph-text-size);
-      align-items: center;
-      justify-content: center;
+      line-height: 1;
     }
   }
 
@@ -699,5 +698,18 @@ $nkb-text-sizes: (
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+// StyledMarkdown
+.nkb-markdown {
+  &--h1,
+  &--h2,
+  &--h3 {
+    margin-top: $spacings-spacing-100;
+  }
+
+  &--p {
+    margin-bottom: $spacings-spacing-025;
   }
 }

@@ -3,6 +3,8 @@
 @use "./app-backdrop.scss";
 
 * {
+  font-family: var(--font-manrope);
+
   &::-webkit-scrollbar {
     width: 2px;
   }

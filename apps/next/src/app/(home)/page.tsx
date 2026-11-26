@@ -62,7 +62,7 @@ export default async function HomePageRSC() {
 
 
     {/* Schedule */}
-    <HomeScheduleSection currentDayIndex={getUTC().weekDay} />
+    <HomeScheduleSection currentDayIndex={getUTC().weekDay - 1} />
 
 
 

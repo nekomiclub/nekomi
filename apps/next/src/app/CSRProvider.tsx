@@ -2,11 +2,11 @@
 
 import { FC, ReactNode, useEffect } from 'react';
 import { ProgressProvider as BProgress } from '@bprogress/next/app';
-import { PopupLayer } from '@fullkekw/popup';
 import { ModalLayer } from '@nekomi/ui/shared/ui/Modal';
+import { EmitWarningNotification, NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
 import { Provider } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
 
-import { NotifyWarn } from '~/shared/components/nofity/NotifyStatus';
 import { ReportModal } from '~/shared/components/Report';
 import { InvokeClientLogout } from '~/shared/lib/auth-lib';
 import { IUserState } from '~/shared/store/reducers/userSlice';
@@ -24,13 +24,14 @@ interface IProps {
 
 
 
-const StateProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
+/** Root layout CSR components provider */
+const CSRProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
   // Handle user authorization
   useEffect(() => {
     // Logout if session expire
     if (isSessionExpired) {
       (async function () {
-        NotifyWarn({ title: 'Ваша авторизація закінчилась', message: 'Перезайдіть в акаунт' });
+        EmitWarningNotification({ title: 'Термін дії вашої авторизації сплинув' });
 
         const logoutRes = await InvokeClientLogout();
         if (!logoutRes.success) return HandleClientNormalizedError(logoutRes.error);
@@ -48,14 +49,17 @@ const StateProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
       shallowRouting
     >
       <ModalLayer>
-        <PopupLayer>
-          <ReportModal />
+        <ReportModal />
 
-          {children}
-        </PopupLayer>
+        {children}
       </ModalLayer>
     </BProgress>
+
+
+
+    <ToastContainer />
+    <NotificationsContainer />
   </Provider>;
 };
 
-export default StateProvider;
+export default CSRProvider;

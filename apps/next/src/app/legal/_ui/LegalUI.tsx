@@ -2,7 +2,7 @@
 
 import React, { FC, ReactNode } from 'react';
 import MaterialTranslate from '@nekomi/icons/MaterialTranslate.js';
-import { TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 
@@ -45,10 +45,6 @@ export const LegalHeader: FC = (props) => {
 
 
   return <div className="flex items-center gap-[32px] justify-center w-full max-[880px]:flex-col">
-    <button className="ui-button flex items-center gap-[16px] py-[8px] px-[16px]" onClick={toggleLocale}>
-      <MaterialTranslate size={20} color="#fff" />
-
-      <TextMD text={locale === 'en' ? 'Українською' : 'English'} className="whitespace-nowrap" />
-    </button>
+    <StyledButton size="sm" color="default" label={locale === 'en' ? 'Українською' : 'English'} iconLeading={<MaterialTranslate />} onClick={toggleLocale} />
   </div>;
 };

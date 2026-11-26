@@ -75,6 +75,7 @@ export type TAnimeMinifiedSchedule = z.infer<typeof OpenAPI.AnimeMinifiedSchedul
 // export type TAnimeExtended = z.infer<typeof OpenAPI.AnimeExtended>
 export type TAnimeSearchResult = z.infer<typeof OpenAPI.AnimeSearchResult>
 
+export type TAnimeSchedule = z.infer<typeof OpenAPI.AnimeSchedule>
 export type TAnimeScreenshot = z.infer<typeof OpenAPI.AnimeScreenshot>
 export type TAnimeStudio = z.infer<typeof OpenAPI.AnimeStudio>
 export type TAnimeType = z.infer<typeof OpenAPI.AnimeType>

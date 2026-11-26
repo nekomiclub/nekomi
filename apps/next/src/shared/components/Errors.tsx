@@ -4,6 +4,7 @@ import { FC } from 'react';
 import MaterialCottage from '@nekomi/icons/MaterialCottage.js';
 import MaterialEmergencyHome from '@nekomi/icons/MaterialEmergencyHome.js';
 import MaterialRefresh from '@nekomi/icons/MaterialRefresh.js';
+import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { Text2XL, TextMD, TextXL, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 import { AxiosError } from 'axios';
@@ -12,7 +13,6 @@ import Link from 'next/link';
 
 import conf, { isDevelopment } from '~/conf';
 
-import { NotifyError } from './nofity/NotifyStatus';
 
 
 
@@ -25,10 +25,10 @@ export function HandleClientError(e: unknown) {
   if (e instanceof AxiosError) {
     if (isDevelopment) console.error(e);
 
-    NotifyError({ message: e.response?.data?.message ?? e.message, title: `HTTP - ${e.status ?? e.code}` });
+    EmitErrorNotification({ title: `Сталась HTTP помилка` });
   } else {
     console.error(e);
-    NotifyError({ message: `При обробці запиту виникла невідома помилка. Створіть тікет з логом консолі (F12)`, title: 'Щось пішло не так...' });
+    EmitErrorNotification({ title: 'Щось пішло не так...' });
   }
 }
 

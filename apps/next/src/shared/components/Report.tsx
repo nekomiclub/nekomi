@@ -1,8 +1,8 @@
 'use client';
 
 import { FC } from 'react';
-import { PopupButton, PopupWindow } from '@fullkekw/popup';
 import MaterialFlag from '@nekomi/icons/MaterialFlag.js';
+import { ModalButton, ModalWindow } from '@nekomi/ui/shared/ui/Modal';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import Link from 'next/link';
 
@@ -27,7 +27,7 @@ const REPORT_MODAL_ID = `report-modal-generic`;
 
 
 export const ReportModal: FC = (props) => {
-  return <PopupWindow className="px-[24px] py-[40px] max-w-[700px] w-full" id={REPORT_MODAL_ID}>
+  return <ModalWindow className="px-[24px] py-[40px] max-w-[700px] w-full" id={REPORT_MODAL_ID}>
     <div className="w-full bg-dark-primary flex flex-col gap-[24px] p-[16px] rounded-[4px]">
       <div className="flex flex-col gap-[8px] items-center">
         <MaterialFlag size={64} color="#fff" />
@@ -52,7 +52,7 @@ export const ReportModal: FC = (props) => {
         </Link>
       </div>
     </div>
-  </PopupWindow>;
+  </ModalWindow>;
 };
 
 
@@ -64,23 +64,23 @@ export const ReportButton: FC<IReportButtonProps> = (props) => {
 
   return <>
     {props.type === 'icon' && <Tooltip content={text} className={cn(`z-[5] w-fit h-fit`, props.className)}>
-      <PopupButton popupId={REPORT_MODAL_ID}>
+      <ModalButton popupId={REPORT_MODAL_ID}>
         <StyledButton size="md" color="default" icon as="div" iconLeading={<MaterialFlag />} className={cn('w-[40px] h-[40px] flex justify-center items-center rounded-[4px]')} />
-      </PopupButton>
+      </ModalButton>
     </Tooltip>}
 
-    {props.type === 'text' && <PopupButton className={cn('flex justify-center items-center gap-[8px]')} popupId={REPORT_MODAL_ID}>
+    {props.type === 'text' && <ModalButton className={cn('flex justify-center items-center gap-[8px]')} popupId={REPORT_MODAL_ID}>
       <MaterialFlag size={24} color="#555" />
 
       <p className="text-grey-new ">{text}</p>
-    </PopupButton>}
+    </ModalButton>}
 
-    {props.type === 'button' && <PopupButton popupId={REPORT_MODAL_ID}>
+    {props.type === 'button' && <ModalButton popupId={REPORT_MODAL_ID}>
       <StyledButton size="md" color="default" as="div" className={cn('flex justify-center items-center gap-[8px] px-[16px] py-[8px]')}>
         <MaterialFlag size={24} color="#fff" />
 
         <p className="text-white ">{text}</p>
       </StyledButton>
-    </PopupButton>}
+    </ModalButton>}
   </>;
 };

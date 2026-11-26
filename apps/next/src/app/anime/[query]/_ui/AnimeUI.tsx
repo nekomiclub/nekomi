@@ -1,15 +1,19 @@
 'use client';
 
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, useMemo, useState } from 'react';
+import MaterialKeyboardArrowDown from '@nekomi/icons/MaterialKeyboardArrowDown.js';
 import useEmbla from '@nekomi/ui/shared/hooks/useEmbla.js';
 import { Heading } from '@nekomi/ui/shared/ui/Heading';
 import { Slider } from '@nekomi/ui/shared/ui/Slider';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
+import { StyledMarkdown } from '@nekomi/ui/shared/ui/StyledMarkdown';
 import { TextMD, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 import useEmblaCarousel from 'embla-carousel-react';
 
 import { TAnimeScreenshot } from '~/shared/lib/api/api-types';
 import cn from '~/shared/utilities/classnames';
+import { setter, state } from '~/shared/utilities/utilities';
 
 
 
@@ -67,11 +71,42 @@ type IAnimeDescriptionSectionProps = {
  * @scss .nk-ad
  */
 export const AnimeDescriptionSection: FC<IAnimeDescriptionSectionProps> = (props) => {
-  return <div className="nk-a-movie-section nk-ad">
-    <Heading size="sm" glyph="説" title="ОПИС" />
+  const selectedLocale = useState(props.uk ? 'uk' : 'en');
+  const isTruncated = useState(true);
+  const shouldTruncate = useState(false);
 
-    <div className="nk-ad-synopsis">
-      <TextMD text={props.uk ?? props.en ?? ''} />
+  const markdown = useMemo<string>(() => {
+    const content = fixDescriptionMarkdown(props[state(selectedLocale)]);
+    const words = content.split(' ');
+
+    const WORDS_TO_TRUNCATE = 65;
+    const canBeTruncated = words.length > WORDS_TO_TRUNCATE;
+
+    setter(shouldTruncate, canBeTruncated);
+
+    if (state(isTruncated)) {
+      if (canBeTruncated) {
+        return words.slice(0, WORDS_TO_TRUNCATE).join(' ') + '...';
+      } else return content;
+    } else return content;
+  }, [selectedLocale[0], isTruncated[0]]);
+
+
+
+  return <div className="nk-a-movie-section nk-ad">
+    <Heading size="sm" glyph="説" title="ОПИС">
+      {(props.en && props.uk) && <div className="nk-ad-locale">
+        {props.uk && <StyledButton size="sm" color={state(selectedLocale) === 'uk' ? `primary` : 'secondary'} label={`UK`} className="nk-ad-locale_button" onClick={() => setter(selectedLocale, 'uk')} />}
+        {props.en && <StyledButton size="sm" color={state(selectedLocale) === 'en' ? `primary` : 'secondary'} label={`EN`} className="nk-ad-locale_button" onClick={() => setter(selectedLocale, 'en')} />}
+      </div>}
+    </Heading>
+
+    <div className="nk-ad-content">
+      <div className="nk-ad-synopsis">
+        <StyledMarkdown linkTarget="_blank" {...{ markdown }} />
+      </div>
+
+      {state(shouldTruncate) && <StyledButton size="sm" color="inline" label={state(isTruncated) ? 'Розгорнути' : 'Згорнути'} iconLeading={<MaterialKeyboardArrowDown />} className={cn(`nk-ad-content_truncate`, !state(isTruncated) && 'nk-ad-content_truncate--expanded')} onClick={() => setter(isTruncated, prev => !prev)} />}
     </div>
   </div>;
 };
@@ -108,3 +143,10 @@ export const AnimeScreenshotSection: FC<IAnimeScreenshotSectionProps> = (props) 
     </Slider>
   </div>;
 };
+
+
+
+function fixDescriptionMarkdown(cnt: string): string {
+  return cnt
+    .replace(/hikka\.io\/character\//gi, 'hikka.io/characters/');
+}

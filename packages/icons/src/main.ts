@@ -87,7 +87,8 @@ const remainMask = [
   'ArrowBackIosNew',
   'ArrowForwardIos',
   'PlayArrow',
-  'Info'
+  'Info',
+  'KeyboardArrowDown'
 ]
 
 

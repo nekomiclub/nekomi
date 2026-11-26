@@ -5,7 +5,6 @@ import { Menu, MenuTrigger } from '@fullkekw/fkw-menu';
 import TMaterialSymbolName from '@nekomi/icons/types';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 
-import { AnimeItemEditMenu } from '~/shared/components/AnimeItem';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { TAnime } from '~/shared/lib/api/api-types';
 import cn from '~/shared/utilities/classnames';
@@ -18,6 +17,7 @@ interface IProps {
 
 
 
+/** @deprecated */
 const WatchEditLibs: FC<IProps> = (props) => {
   const currentUser = useAppSelector(state => state.user);
   const id = useId();
@@ -82,7 +82,7 @@ const WatchEditLibs: FC<IProps> = (props) => {
       <p className={cn(`text-white  uppercase max-sm:text-[14px]`, isChanged && 'font-bold')}>{title}</p>
     </MenuTrigger>
 
-    <AnimeItemEditMenu animeId={props.anime.id} />
+    {/* <AnimeItemEditMenu animeId={props.anime.id} /> */}
   </Menu>;
 };
 

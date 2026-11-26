@@ -6,6 +6,7 @@ import MaterialBackup from '@nekomi/icons/MaterialBackup.js';
 import MaterialEdit from '@nekomi/icons/MaterialEdit.js';
 import MaterialLink from '@nekomi/icons/MaterialLink.js';
 import MaterialSettings from '@nekomi/icons/MaterialSettings.js';
+import { EmitSuccessNotification, EmitWarningNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
@@ -20,7 +21,6 @@ import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 
 import { HandleClientError } from './Errors';
-import { NotifySuccess, NotifyWarn } from './nofity/NotifyStatus';
 import { ReportButton } from './Report';
 import Tooltip from './Tooltip';
 
@@ -90,7 +90,7 @@ const UserLayout: FC<IProps> = ({ type, dubber, user }) => {
     copyToClipboard(window.location.href);
     setIsLinkCopied(true);
 
-    NotifySuccess({ title: 'Copied!', message: 'Посилання на команду скопійовано в буфер обміну' });
+    EmitSuccessNotification({ title: 'Посилання на команду скопійовано в буфер обміну' });
 
     setTimeout(() => {
       setIsLinkCopied(false);
@@ -172,7 +172,7 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
     if (!input) return console.error(`[dev]: Input not provided to function`);
 
     const file = input.files && input.files[0];
-    if (!file) return NotifyWarn({ title: 'Аватар не завантажено', message: '' });
+    if (!file) return EmitWarningNotification({ title: 'Аватар не обрано' });
 
     uploadFile(file);
   }
@@ -183,7 +183,7 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
     let url: string;
 
     try {
-      NotifySuccess({ title: 'Завантажуємо аватар...', message: file.name });
+      EmitSuccessNotification({ title: 'Завантажуємо аватар...', description: file.name });
 
       if (entityType === 'user') {
         const uploadRes = await API.User.uploadAvatarOrCover(entityId, file, 'avatar');
@@ -206,7 +206,7 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
 
       setAvatarUrl(url);
 
-      NotifySuccess({ title: 'Аватар оновлено', message: file.name });
+      EmitSuccessNotification({ title: 'Аватар оновлено', description: file.name });
     } catch (e) {
       HandleClientError(e);
     }
@@ -237,7 +237,7 @@ const UserAvatar: FC<IUserAvatarProps> = ({ avatarUrl: initialAvatarUrl, entityI
       setIsDrag(false);
 
       const file = e.dataTransfer?.files[0];
-      if (!file) return NotifyWarn({ title: 'Файл не завантажено', message: '' });
+      if (!file) return EmitWarningNotification({ title: 'Файл не обрано' });
 
       uploadFile(file);
     });
@@ -291,7 +291,7 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
     if (!input) return console.error(`[dev]: Input not provided to function`);
 
     const file = input.files && input.files[0];
-    if (!file) return NotifyWarn({ title: 'Банер не завантажено', message: '' });
+    if (!file) return EmitWarningNotification({ title: 'Банер не обрано' });
 
     uploadFile(file);
   }
@@ -302,7 +302,7 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
     let url: string;
 
     try {
-      NotifySuccess({ title: 'Завантажуємо банер...', message: file.name });
+      EmitSuccessNotification({ title: 'Завантажуємо банер...', description: file.name });
 
       if (entityType === 'user') {
         const uploadRes = await API.User.uploadAvatarOrCover(entityId, file, 'cover');
@@ -320,7 +320,7 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
 
       setBannerUrl(url);
 
-      NotifySuccess({ title: 'Банер оновлено', message: file.name });
+      EmitSuccessNotification({ title: 'Банер оновлено', description: file.name });
     } catch (e) {
       HandleClientError(e);
     }
@@ -350,7 +350,7 @@ const UserBanner: FC<IUserBannerProps> = ({ bannerUrl: initialBannerUrl, isEdit,
       setIsDrag(false);
 
       const file = e.dataTransfer?.files[0];
-      if (!file) return NotifyWarn({ title: 'Банер не завантажено', message: '' });
+      if (!file) return EmitWarningNotification({ title: 'Банер не обрано' });
 
       uploadFile(file);
     });
