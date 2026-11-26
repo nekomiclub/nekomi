@@ -1,7 +1,6 @@
 'use client';
 
 import { FC, useEffect, useId, useLayoutEffect, useState } from 'react';
-import { Menu } from '@base-ui/react';
 import { useRouter } from '@bprogress/next';
 import MaterialAccountCircle from '@nekomi/icons/MaterialAccountCircle.js';
 import MaterialCollectionsBookmark from '@nekomi/icons/MaterialCollectionsBookmark.js';
@@ -13,6 +12,7 @@ import { ModalButton } from '@nekomi/ui/shared/ui/Modal';
 import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { StyledMenu, StyledMenuRoot, StyledMenuTrigger } from '@nekomi/ui/shared/ui/StyledMenu';
 import { TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import Link from 'next/link';
@@ -124,36 +124,32 @@ const HeaderUserAuthorized: FC = () => {
 
 
 
-  return user.id && <Menu.Root open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
-    <Menu.Trigger>
+  return user.id && <StyledMenuRoot open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
+    <StyledMenuTrigger>
       <StyledAvatar src={user.avatar} name={user.username} width="32px" height="32px" borderRadius={2} />
-    </Menu.Trigger>
+    </StyledMenuTrigger>
 
-    <Menu.Portal>
-      <Menu.Positioner sideOffset={16} align="start" className={`nkw-navh-menu_positioner`}>
-        <Menu.Popup className={`nkw-navh-menu`}>
-          <Link href={Routes.user.path({ username: user.username })}>
-            <StyledButton as="div" size="sm" color="default" className="nkw-navh-menu_item nkw-navh-menu-profile">
-              <img src={user.avatar} alt="..." className="nkw-navh-menu-profile_avatar" />
-              <div className="nkw-navh-menu-profile_backdrop"></div>
+    <StyledMenu>
+      <Link href={Routes.user.path({ username: user.username })}>
+        <StyledButton as="div" size="sm" color="default" className="nkw-navh-menu_item nkw-navh-menu-profile">
+          <img src={user.avatar} alt="..." className="nkw-navh-menu-profile_avatar" />
+          <div className="nkw-navh-menu-profile_backdrop"></div>
 
-              <MaterialAccountCircle size={14} color="var(--colors-text)" />
-              <TextSM text={`Профіль`} bold />
-            </StyledButton>
-          </Link>
+          <MaterialAccountCircle size={14} color="var(--colors-text)" />
+          <TextSM text={`Профіль`} bold />
+        </StyledButton>
+      </Link>
 
-          <Link href={Routes.user.path({ username: user.username })}>
-            <StyledButton as="div" size="sm" color="default" label={'Списки'} iconLeading={<MaterialCollectionsBookmark />} className="nkw-navh-menu_item" />
-          </Link>
-          <Link href={Routes.user_settings.path({ username: user.username })}>
-            <StyledButton as="div" size="sm" color="default" label={'Налаштування'} iconLeading={<MaterialSettings />} className="nkw-navh-menu_item" />
-          </Link>
+      <Link href={Routes.user.path({ username: user.username })}>
+        <StyledButton as="div" size="sm" color="default" label={'Списки'} iconLeading={<MaterialCollectionsBookmark />} className="nkw-navh-menu_item" />
+      </Link>
+      <Link href={Routes.user_settings.path({ username: user.username })}>
+        <StyledButton as="div" size="sm" color="default" label={'Налаштування'} iconLeading={<MaterialSettings />} className="nkw-navh-menu_item" />
+      </Link>
 
-          <StyledButton size="sm" color="default" label={'Вийти'} iconLeading={<MaterialLogout />} className="nkw-navh-menu_item nkw-navh-menu_logout" onClick={logout} />
-        </Menu.Popup>
-      </Menu.Positioner>
-    </Menu.Portal>
-  </Menu.Root>;
+      <StyledButton size="sm" color="default" label={'Вийти'} iconLeading={<MaterialLogout />} className="nkw-navh-menu_item nkw-navh-menu_logout" onClick={logout} />
+    </StyledMenu>
+  </StyledMenuRoot>;
 };
 
 

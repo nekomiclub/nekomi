@@ -6,14 +6,16 @@ import MaterialNearby from '@nekomi/icons/MaterialNearby.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import MaterialTranslate from '@nekomi/icons/MaterialTranslate.js';
 
-import { StyledButton } from '#ui/shared/ui/StyledButton';
 import { StyledImage } from '#ui/shared/ui/StyledImage';
 import { TextMD, TextSM, TextXS } from '#ui/shared/ui/StyledText';
 import cn from '#ui/shared/utilities/clsx.js';
 
+import { EditListsAnimeFeature } from '../EditListsAnime';
+
 
 
 export type AnimeItemDataType = {
+  id: string
   title: string
   poster_url: string
   href: string
@@ -95,7 +97,7 @@ const AnimeItem: FC<IAnimeItemProps> = (props) => {
               </div>
             </>}
 
-            <StyledButton size="sm" color="secondary" label={`{{В СПИСКАХ}}`} className="nkf-ai-preview_lists" />
+            <EditListsAnimeFeature animeId={props.id} className="nkf-ai-preview_lists" sideOffset={8} />
           </PreviewCard.Viewport>
         </PreviewCard.Popup>
       </PreviewCard.Positioner>

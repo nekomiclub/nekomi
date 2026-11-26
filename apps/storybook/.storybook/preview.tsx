@@ -5,14 +5,27 @@ import '@fontsource-variable/cormorant-garamond'
 import './main.scss'
 
 import React from 'react';
-import type { Preview } from '@storybook/react-vite'
+import type { Preview } from '@storybook/nextjs-vite'
+import { UIStoreContext } from '@nekomi/ui/shared/types/ui-store-context.ts'
 
 
 
 const preview: Preview = {
   decorators: [
     (Story => {
-      return <Story />
+      return <UIStoreContext.Provider value={{
+        is_authorized: true,
+        user_lists: [
+          { name: 'Улюблене', id: 'favorite', icon: <>ICON</>, anime_ids: [] },
+          { name: 'Дивлюсь', id: 'watching', icon: <>ICON</>, anime_ids: [] },
+          { name: 'Переглянуте', id: 'watched', icon: <>ICON</>, anime_ids: [] },
+          { name: 'В планах', id: 'plans', icon: <>ICON</>, anime_ids: [] },
+          { name: 'Відкладене', id: 'delayed', icon: <>ICON</>, anime_ids: [] },
+        ],
+        toggle_user_list_anime(slug) { },
+      }}>
+        <Story />
+      </UIStoreContext.Provider>
     })
   ],
   parameters: {

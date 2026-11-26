@@ -26,6 +26,7 @@ class DTSClass {
 
 
     return {
+      id: input.id,
       title: getAnimeTitle(input),
       poster_url: input.poster,
       genres: input.genres.map(el => el.name),

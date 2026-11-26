@@ -3,6 +3,7 @@
 import { FC, useEffect, useState } from 'react';
 import MaterialPlayArrow from '@nekomi/icons/MaterialPlayArrow.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
+import { EditListsAnimeFeature } from '@nekomi/ui/features/EditListsAnime';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text2XL, TextLG, TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
@@ -127,7 +128,7 @@ const HomeHeadlinerSection: FC<IProps> = (props) => {
                   <StyledButton as="div" size="md" color="primary" label={`Дивитись`} className="nk-hr-article-actions_play" iconLeading={<MaterialPlayArrow />} />
                 </Link>
 
-                <StyledButton size="md" color="secondary" label={`{{В СПИСКАХ}}`} className="nk-hr-article-actions_lists" />
+                <EditListsAnimeFeature animeId={hero.id} className="nk-hr-article-actions_lists" triggerSize="md" />
               </div>
             </article>
           </div>

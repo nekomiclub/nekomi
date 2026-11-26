@@ -8,8 +8,10 @@
   },
   "exports": {
     "./*": "./src/*/index.ts",
-    "./*.js": "./src/*.ts",
-    "./*.jsx": "./src/*.tsx",
+    "./shared/*.js": "./src/shared/*.ts",
+    "./shared/*.jsx": "./src/shared/*.tsx",
+    "./shared/ui/*.js": "./src/shared/ui/*/index.ts",
+    "./shared/ui/*.jsx": "./src/shared/ui/*/index.tsx",
     "./styles": "./src/styles/_utils/_main.scss",
     "./tokens": "./src/styles/tokens.scss",
     "./variables-old": "./src/styles/variables-old.scss"

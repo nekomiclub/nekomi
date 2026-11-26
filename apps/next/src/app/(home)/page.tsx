@@ -2,8 +2,7 @@ import './styles.scss';
 
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
-import { TextLG, TextSM } from '@nekomi/ui/shared/ui/StyledText';
-import { Text4XL } from '@nekomi/ui/shared/ui/StyledText/StyledText.jsx';
+import { Text4XL, TextLG, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { AnimeItemSliderWidget } from '@nekomi/ui/widgets/AnimeItemSlider';
 import Link from 'next/link';
 

@@ -3,6 +3,7 @@ import './styles.scss';
 import { cache } from 'react';
 import MaterialPlayArrow from '@nekomi/icons/MaterialPlayArrow.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
+import { EditListsAnimeFeature } from '@nekomi/ui/features/EditListsAnime';
 import { Heading } from '@nekomi/ui/shared/ui/Heading';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
@@ -112,7 +113,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
         <div className="nk-a-movie-poster">
           <StyledImage src={posterUrl} width={'100%'} height={'auto'} className="nk-a-movie-poster_image" borderRadius={`var(--radius-radius-025)`} />
 
-          <StyledButton size="md" color="secondary" label={`{{В СПИСКАХ}}`} className="nk-a-movie-poster_lists" />
+          <EditListsAnimeFeature animeId={anime.id} className="nk-hr-article-actions_lists" triggerSize="md" />
         </div>
 
         <div className="nk-a-movie-container">

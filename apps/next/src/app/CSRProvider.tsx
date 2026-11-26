@@ -1,17 +1,27 @@
 'use client';
 
-import { FC, ReactNode, useEffect } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import { ProgressProvider as BProgress } from '@bprogress/next/app';
+import MaterialAutoDelete from '@nekomi/icons/MaterialAutoDelete.js';
+import MaterialBookmarkAdded from '@nekomi/icons/MaterialBookmarkAdded.js';
+import MaterialFavorite from '@nekomi/icons/MaterialFavorite.js';
+import MaterialStack from '@nekomi/icons/MaterialStack.js';
+import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
+import { IStoreUserList, UIStoreContext } from '@nekomi/ui/shared/types/ui-store-context.js';
 import { ModalLayer } from '@nekomi/ui/shared/ui/Modal';
-import { EmitWarningNotification, NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
+import { EmitErrorNotification, EmitWarningNotification, NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
 import { Provider } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 
 import { ReportModal } from '~/shared/components/Report';
+import API from '~/shared/lib/api';
+import { USER_LIB_TYPE_ENUM } from '~/shared/lib/api/api-types';
 import { InvokeClientLogout } from '~/shared/lib/auth-lib';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { setupStore } from '~/shared/store/store';
+import { UserListNameMap } from '~/shared/types/constants';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import { setter, state } from '~/shared/utilities/utilities';
 
 
 
@@ -24,8 +34,70 @@ interface IProps {
 
 
 
+const UserListIconMap: Record<USER_LIB_TYPE_ENUM, ReactNode> = {
+  [USER_LIB_TYPE_ENUM.favorite]: <MaterialFavorite />,
+  [USER_LIB_TYPE_ENUM.watching]: <MaterialVisibilityLock />,
+  [USER_LIB_TYPE_ENUM.watched]: <MaterialBookmarkAdded />,
+  [USER_LIB_TYPE_ENUM.plans]: <MaterialStack />,
+  [USER_LIB_TYPE_ENUM.delayed]: <MaterialAutoDelete />,
+};
+
+
+
 /** Root layout CSR components provider */
 const CSRProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
+  const userLists = useState<IStoreUserList[]>(user?.libs.map(el => ({
+    id: el.id,
+    name: UserListNameMap[el.type],
+    icon: UserListIconMap[el.type],
+    anime_ids: el.anime_ids,
+  })) ?? []);
+
+  async function toggle_user_list_anime(list_id: string, anime_id: string) {
+    if (!user) return EmitErrorNotification({ title: 'Methon is not allowed', description: 'toggle_user_list_anime' });
+
+    const list = state(userLists).find(el => el.id === list_id);
+    if (!list) return;
+
+    if (list.anime_ids.includes(anime_id)) {
+      // Remove from the list
+      list.anime_ids = list.anime_ids.filter(el => el !== anime_id);
+
+      API.User.patchUserById({
+        params: {
+          id: user.id,
+        },
+        body: {
+          remove_lib_anime: {
+            lib_id: list_id,
+            anime_id
+          }
+        }
+      }).catch(e => HandleClientNormalizedError(e));
+    } else {
+      // Append in the list
+      list.anime_ids.push(anime_id);
+
+      API.User.patchUserById({
+        params: {
+          id: user.id,
+        },
+        body: {
+          add_lib_anime: {
+            lib_id: list_id,
+            anime_id
+          }
+        }
+      }).catch(e => HandleClientNormalizedError(e));
+    }
+
+    setter(userLists, prev => {
+      return prev.map(el => el.id === list_id ? list : el);
+    });
+  }
+
+
+
   // Handle user authorization
   useEffect(() => {
     // Logout if session expire
@@ -48,11 +120,17 @@ const CSRProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
       options={{ showSpinner: false }}
       shallowRouting
     >
-      <ModalLayer>
-        <ReportModal />
+      <UIStoreContext.Provider value={{
+        is_authorized: Boolean(user),
+        user_lists: state(userLists),
+        toggle_user_list_anime
+      }}>
+        <ModalLayer>
+          <ReportModal />
 
-        {children}
-      </ModalLayer>
+          {children}
+        </ModalLayer>
+      </UIStoreContext.Provider>
     </BProgress>
 
 

@@ -90,7 +90,7 @@ export default async function ULibPageRSC(props: PagePropsType) {
         </div>
       </div>}
 
-      {catalog.length !== 0 && <div className="grid gap-[16px] grid-cols-6 max-[1470px]:grid-cols-5 max-[1250px]:grid-cols-4 max-[940px]:grid-cols-3 max-[720px]:grid-cols-2">
+      {catalog.length !== 0 && <div className="grid gap-[16px] grid-cols-7 max-[1645px]:grid-cols-6 max-[1470px]:grid-cols-5 max-[1250px]:grid-cols-4 max-[940px]:grid-cols-3 max-[720px]:grid-cols-2">
         {catalog.toReversed().map((anime, i) => {
           return <AnimeItem {...DTS.toAnimeItem(anime)} className="max-[720px]:!min-w-[160px]" key={`userlib-${lib.id}--${i}`} />;
         })}

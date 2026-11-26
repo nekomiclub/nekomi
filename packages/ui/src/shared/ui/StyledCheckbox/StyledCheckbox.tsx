@@ -23,6 +23,9 @@ type IStyledCheckboxBaseProps = {
 
   className?: string
   disabled?: boolean
+
+  /** Whether to prevent button native state updating and prefer onClick */
+  useImperativeState?: boolean
 }
 
 /** Either `label` or `children`, never both */
@@ -53,7 +56,7 @@ const StyledCheckbox: FC<IStyledCheckboxProps> = (props) => {
   };
 
   function onCheckedChange(value: boolean) {
-    if (props.disabled) return;
+    if (props.disabled || props.useImperativeState) return;
 
     setter(isChecked, value);
   }

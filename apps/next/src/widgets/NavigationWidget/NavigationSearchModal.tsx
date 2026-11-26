@@ -1,16 +1,17 @@
 'use client';
 
-import { ChangeEvent, FC, useEffect, useMemo, useRef, useState } from 'react';
-import { Menu } from '@base-ui/react';
+import { ChangeEvent, FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import MaterialAcute from '@nekomi/icons/MaterialAcute.js';
 import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 import MaterialExpandAll from '@nekomi/icons/MaterialExpandAll.js';
 import MaterialGroup from '@nekomi/icons/MaterialGroup.js';
 import MaterialPerson from '@nekomi/icons/MaterialPerson.js';
+import MaterialSlideshow from '@nekomi/icons/MaterialSlideshow.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import { Modal } from '@nekomi/ui/shared/ui/Modal';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
+import { StyledMenu, StyledMenuRoot, StyledMenuTrigger } from '@nekomi/ui/shared/ui/StyledMenu';
 import { TextMD, TextSM, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -50,6 +51,12 @@ const SelectCategoryTitleMap: Record<SearchCategoryType, string> = {
   anime: 'Аніме',
   team: 'Команди',
   user: 'Користувачі',
+};
+
+const SelectCategoryIconMap: Record<SearchCategoryType, ReactNode> = {
+  anime: <MaterialSlideshow />,
+  team: <MaterialGroup />,
+  user: <MaterialPerson />,
 };
 
 
@@ -204,26 +211,22 @@ const SelectCategory: FC<ISelectCategoryProps> = (props) => {
 
 
 
-  return <Menu.Root open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
-    <Menu.Trigger>
-      <StyledButton as="div" color="default" size="md" iconLeading={<MaterialStarHalf />} className="nkw-navh-sm-category">
+  return <StyledMenuRoot open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
+    <StyledMenuTrigger>
+      <StyledButton as="div" color="default" size="md" iconLeading={SelectCategoryIconMap[state(props.category)]} className="nkw-navh-sm-category">
         <div className="nkw-navh-sm-category_content">
           <TextMD text={SelectCategoryTitleMap[state(props.category)]} bold />
           <MaterialExpandAll size={12} fill="var(--colors-text-muted)" />
         </div>
       </StyledButton>
-    </Menu.Trigger>
+    </StyledMenuTrigger>
 
-    <Menu.Portal>
-      <Menu.Positioner sideOffset={6} align="start" className={`nkw-navh-sm-category_positioner`}>
-        <Menu.Popup className={`nkw-navh-sm-category_menu`}>
-          <StyledButton size="sm" color="transparent" label={`Аніме`} iconLeading={<MaterialStarHalf />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('anime')} />
-          <StyledButton size="sm" color="transparent" label={`Команди`} iconLeading={<MaterialGroup />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('team')} />
-          <StyledButton size="sm" color="transparent" label={`Користувачі`} iconLeading={<MaterialPerson />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('user')} />
-        </Menu.Popup>
-      </Menu.Positioner>
-    </Menu.Portal>
-  </Menu.Root>;
+    <StyledMenu sideOffset={8} className="nkw-navh-sm-category_menu">
+      <StyledButton size="sm" color="transparent" label={`Аніме`} iconLeading={<MaterialSlideshow />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('anime')} />
+      <StyledButton size="sm" color="transparent" label={`Команди`} iconLeading={<MaterialGroup />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('team')} />
+      <StyledButton size="sm" color="transparent" label={`Користувачі`} iconLeading={<MaterialPerson />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('user')} />
+    </StyledMenu>
+  </StyledMenuRoot>;
 };
 
 

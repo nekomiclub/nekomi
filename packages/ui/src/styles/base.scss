@@ -713,3 +713,28 @@ $nkb-text-sizes: (
     margin-bottom: $spacings-spacing-025;
   }
 }
+
+// StyledMenu
+.nkb-menu {
+  background: $colors-dark-950;
+  border: 1px solid $colors-dark-800;
+  border-radius: $radius-radius-025;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  transform-origin: var(--transform-origin);
+  transition: 0.2s ease-in-out;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+
+  &_positioner {
+    z-index: 99999;
+  }
+}
