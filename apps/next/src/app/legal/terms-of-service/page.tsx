@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
+import { StyledMarkdown } from '@nekomi/ui/shared/ui/StyledMarkdown';
 
 import { ILegalPagesQueryParams, IRSCProps } from '~/shared/types/PagesParams';
 import { getDocumentMarkdown } from '~/shared/utilities/get-document-markdown';
 import siteMetadata from '~/shared/utilities/site-metadata';
 
-import LegalMarkdown from '../_components/LegalMarkdown';
-import { LegalArticle, LegalHeader, LegalWrapper } from '../_components/LegalUI';
+import { LegalArticle, LegalHeader, LegalWrapper } from '../_ui/LegalUI';
 
 
 type PageParamsType = IRSCProps<undefined, ILegalPagesQueryParams>
@@ -38,7 +38,7 @@ export default async function LegalTermsOfServiceRSC(props: PageParamsType) {
     <LegalHeader />
 
     <LegalArticle>
-      <LegalMarkdown {...{ markdown }} />
+      <StyledMarkdown {...{ markdown }} />
     </LegalArticle>
   </LegalWrapper >;
 }

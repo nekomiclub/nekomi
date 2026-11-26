@@ -109,10 +109,6 @@ $nkb-text-sizes: (
   white-space: pre-line;
   overflow-wrap: anywhere;
 
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-
   transition: color 0.1s ease-in-out;
 
   // Smoother glyph rendering on macOS / iOS (avoids subpixel clipping)

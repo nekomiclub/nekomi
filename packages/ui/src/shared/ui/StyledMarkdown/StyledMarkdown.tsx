@@ -2,54 +2,56 @@ import { FC } from 'react';
 import Link from 'next/link';
 import MarkdownRenderer from 'react-markdown';
 
+import { Text2XL, Text4XL, TextMD, TextXL } from '../StyledText/StyledText';
 
 
 
-export type IMarkdownProps = {
+
+export type IStyledMarkdownProps = {
   markdown: string
 }
 
 
 
-const LegalMarkdown: FC<IMarkdownProps> = (props) => {
+const StyledMarkdown: FC<IStyledMarkdownProps> = (props) => {
   return <MarkdownRenderer components={{
     h1({ children }) {
-      return <h1 className="text-white text-[32px] font-bold text-center mb-[16px]">
+      return <Text4XL tag="h1" bold fontFamily="cormorant">
         {children}
-      </h1>;
+      </Text4XL>;
     },
     h2({ children }) {
-      return <h2 className="text-white text-[24px] font-bold mt-[16px]">
+      return <Text2XL tag="h2" bold>
         {children}
-      </h2>;
+      </Text2XL>;
     },
     h3({ children }) {
-      return <h3 className="text-white text-[20px] font-bold mt-[16px]">
+      return <TextXL tag="h3" bold>
         {children}
-      </h3>;
+      </TextXL>;
     },
     p({ children }) {
-      return <p className="text-white text-[16px]">
+      return <TextMD>
         {children}
-      </p>;
+      </TextMD>;
     },
     strong({ children }) {
-      return <b className="text-white text-[16px] font-bold">
+      return <TextMD tag="b" bold>
         {children}
-      </b>;
+      </TextMD>;
     },
     li({ children }) {
       return <li className="!list-disc relative left-[16px] text-white">
-        <span className="text-white text-[16px]">
+        <TextMD tag="span" bold>
           {children}
-        </span>
+        </TextMD>
       </li>;
     },
     a({ href, children }) {
       return <Link href={href ?? '#'}>
-        <span className="text-primary text-[16px] font-bold">
+        <TextMD tag="span" bold color="var(--colors-brand-500)">
           {children}
-        </span>
+        </TextMD>
       </Link>;
     }
   }}>
@@ -57,4 +59,4 @@ const LegalMarkdown: FC<IMarkdownProps> = (props) => {
   </MarkdownRenderer>;
 };
 
-export default LegalMarkdown;
+export default StyledMarkdown;

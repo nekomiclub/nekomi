@@ -34,7 +34,8 @@
     "react-loading-skeleton": "^3.3.1",
     "swiper": "^11.0.5",
     "embla-carousel-react": "^8.6.0",
-    "react-toastify": "^11.2.0"
+    "react-toastify": "^11.2.0",
+    "react-markdown": "^10.1.0"
   },
   "devDependencies": {
     "@storybook/nextjs-vite": "^10.6.7"
