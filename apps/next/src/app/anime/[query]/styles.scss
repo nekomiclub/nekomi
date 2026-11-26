@@ -1,5 +1,6 @@
 // Anime page styles
 
+@use "@nekomi/ui/tokens" as *;
 @use "@nekomi/ui/variables-old" as *;
 
 // deprecated. use .wp instead
@@ -442,4 +443,208 @@
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+}
+
+// AnimePageRSC
+.nk-a {
+  &-page {
+    gap: $spacings-spacing-400;
+    margin-bottom: 40px;
+    padding-top: $spacings-spacing-150;
+  }
+
+  &-movie {
+    display: flex;
+    gap: $spacings-spacing-200;
+
+    @media only screen and (max-width: $break-lg) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &-poster {
+      max-width: 500px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-050;
+      position: sticky;
+      top: calc(var(--header-height) + #{$spacings-spacing-150});
+      height: fit-content;
+
+      @media only screen and (max-width: $break-lg) {
+        position: relative;
+        top: 0;
+        align-items: center;
+      }
+
+      &_image {
+        aspect-ratio: 3/4;
+      }
+
+      &_lists {
+        width: 100%;
+      }
+    }
+
+    &-container {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-150;
+      width: 100%;
+    }
+
+    &_divider {
+      border: none;
+      background: $colors-dark-900;
+      height: 1px;
+    }
+
+    &-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacings-spacing-100;
+    }
+
+    &-titles {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-050;
+    }
+
+    &-score {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $spacings-spacing-025;
+      flex-shrink: 0;
+
+      &-value {
+        display: flex;
+        align-items: center;
+        gap: $spacings-spacing-050;
+      }
+    }
+
+    &_watch {
+      max-width: 300px;
+
+      .nkb-button {
+        width: 100%;
+      }
+    }
+
+    &-overview {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      flex-wrap: wrap;
+
+      &-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: $spacings-spacing-050;
+      }
+
+      &_status {
+        --nkb-ao-fg-color: #{$colors-brand-500} !important;
+        --nkb-ao-glyph-color: #{$colors-brand-500} !important;
+        --nkb-ao-background: #{$colors-brand-500-10} !important;
+        --nkb-ao-borer-color: #{$colors-brand-500-20} !important;
+      }
+
+      &-genres {
+        border: 0 !important;
+      }
+
+      &_genres {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4em;
+      }
+
+      &_hint {
+        text-decoration: underline dashed;
+        text-underline-offset: 6px;
+
+        text-decoration-color: $colors-dark-700;
+      }
+    }
+
+    &-section {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-100;
+    }
+
+    &-adapt {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// AnimeOverviewItem
+.nk-ao {
+  --nkb-ao-fg-color: #{$colors-text};
+  --nkb-ao-glyph-color: #{$colors-dark-900};
+  --nkb-ao-background: transparent;
+  --nkb-ao-borer-color: #{$colors-dark-900};
+
+  display: flex;
+  align-items: center;
+  gap: $spacings-spacing-150;
+  padding: $spacings-spacing-100;
+  background: var(--nkb-ao-background);
+  border: 1px solid var(--nkb-ao-borer-color);
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+
+  &-glyphPos {
+    &--left {
+      padding-left: 80px;
+
+      .nk-ao_glyph {
+        left: $spacings-spacing-100;
+      }
+    }
+
+    &--right {
+      .nk-ao_glyph {
+        right: $spacings-spacing-100;
+      }
+    }
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-025;
+    z-index: 2;
+  }
+
+  &_glyph {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    color: var(--nkb-ao-glyph-color);
+    position: absolute;
+    top: 17.5px;
+  }
+}
+
+// AnimeDescriptionSection
+.nk-ad {
+}
+
+// AnimeScreenshotSection
+.nk-as {
+  &_image {
+    max-width: 386px;
+    aspect-ratio: 16/9;
+  }
 }

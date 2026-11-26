@@ -1,6 +1,11 @@
 @use "./tokens.scss" as *;
 
-// Utilies must be prefixed with nku
+/*
+
+  === Utilities must be prefixed with nku
+
+*/
+
 .nku-squish {
   transition: 0.1s linear;
 

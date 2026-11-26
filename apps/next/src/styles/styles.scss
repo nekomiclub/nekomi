@@ -20,6 +20,11 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + #{$spacings-spacing-150});
+}
+
 body {
   display: flex;
   flex-direction: column;

@@ -2,6 +2,7 @@
 
 import { FC, useEffect, useState } from 'react';
 import { AnimeItemMinified } from '@nekomi/ui/features/AnimeItemMinified';
+import { Heading } from '@nekomi/ui/shared/ui/Heading';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Tab } from '@nekomi/ui/shared/ui/Tab';
 import Skeleton from 'react-loading-skeleton';
@@ -13,8 +14,6 @@ import cn from '~/shared/utilities/classnames';
 import DTS from '~/shared/utilities/DTS';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { getUTC, setter, state } from '~/shared/utilities/utilities';
-
-import { HomeHeading } from '../HomePage';
 
 
 
@@ -67,7 +66,7 @@ const HomeScheduleSection: FC<IProps> = (props) => {
 
       {/* Header */}
       <div className="nk-h-schedule-header">
-        <HomeHeading glyph="予" title="РОЗКЛАД ВИХОДУ СЕРІЙ" className="nk-h-schedule_heading" />
+        <Heading glyph="予" title="РОЗКЛАД ВИХОДУ СЕРІЙ" size="sm" className="nk-h-schedule_heading" />
 
         <div className="nk-h-schedule-tabs">
           <DayTab index={0} label="ПН"{...{ selectedDayIndex }} />

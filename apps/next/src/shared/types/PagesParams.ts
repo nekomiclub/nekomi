@@ -42,11 +42,6 @@ export interface IAnimePageParams {
   query: string;
 }
 
-export interface IAnimePageSearchParams {
-  /** Whether device is mobile */
-  mobile?: any;
-}
-
 
 
 export type ILegalPagesQueryParams = {

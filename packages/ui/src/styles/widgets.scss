@@ -1,6 +1,11 @@
 @use "./tokens.scss" as *;
+@use "./variables-old.scss" as *;
 
-// Widgets must be prefixed with nkw
+/*
+
+  === Widgets must be prefixed with nkw
+
+*/
 
 // NavigationWidget/Header
 .nkw-navh {
@@ -439,5 +444,20 @@
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+// AnimeSliderWidget
+.nkw-ai {
+  display: flex;
+  flex-direction: column;
+  gap: $spacings-spacing-150;
+
+  &-slider {
+    &_item {
+      @media only screen and (max-width: $break-md) {
+        min-width: 130px;
+      }
+    }
   }
 }

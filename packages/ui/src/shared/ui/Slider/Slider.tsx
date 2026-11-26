@@ -47,6 +47,7 @@ const Slider: FC<ISliderProps> = ({ children, emblaRef, ...props }) => {
       property: '--slides-per-view',
       container: `s${id}`,
       min: props.min ?? 200,
+      max: props.max,
       count: Children.count(children),
       gap: props.gap ?? 8,
     })}</style>}
@@ -110,10 +111,14 @@ type AutoOptions = {
   container: string;
   /** Min slide content width, px */
   min: number;
+  /** Max slide content width, px. If set, slides-per-view keeps growing (even past `count`) so slides never exceed it */
+  max?: number;
   /** Gap between slides, px */
   gap?: number;
-  /** Total slide count: no point in generating rules beyond it */
+  /** Total slide count: limits rules when no `max` is set */
   count: number;
+  /** Widest container width to generate rules for when `max` is set, px */
+  maxContainer?: number;
   property?: string;
 };
 
@@ -121,15 +126,32 @@ function autoSlidesPerViewCss({
   selector,
   container,
   min,
+  max,
   gap = 0,
   count,
+  maxContainer = 2560,
   property = '--slides-per-view',
 }: AutoOptions): string {
   const rules = [`${selector}{${property}:1}`];
 
-  for (let n = 2; n <= count; n++) {
-    // n slides fit when: n * min + (n - 1) * gap <= container width
-    const width = n * min + (n - 1) * gap;
+  // Without max: no point going beyond the slide count.
+  // With max: go as far as needed so slides fit under max up to maxContainer.
+  const limit =
+    max === undefined
+      ? count
+      : Math.max(count, Math.ceil((maxContainer + gap) / (max + gap)));
+
+  for (let n = 2; n <= limit; n++) {
+    // n slides fit at min width when: n * min + (n - 1) * gap <= container width
+    const fitMin = n * min + (n - 1) * gap;
+
+    // (n - 1) slides at max width fill: (n - 1) * max + (n - 2) * gap.
+    // Past that, we need n slides to keep each one <= max.
+    const needForMax =
+      max === undefined ? 0 : (n - 1) * max + (n - 2) * gap;
+
+    const width = Math.max(fitMin, needForMax);
+
     rules.push(
       `@container ${container} (min-width:${width}px){${selector}{${property}:${n}!important}}`,
     );

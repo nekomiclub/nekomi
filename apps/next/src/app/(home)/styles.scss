@@ -305,59 +305,8 @@
   }
 }
 
-// HomeHeading
-.nk-hh {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-
-  &-content {
-    display: flex;
-    align-items: center;
-    gap: $spacings-spacing-100;
-  }
-
-  &-glyph {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &_text {
-      width: 28px;
-      height: 28px;
-      align-items: center;
-      justify-content: center;
-    }
-  }
-
-  &-actions {
-    display: flex;
-    gap: $spacings-spacing-050;
-  }
-
-  &_action {
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-// HomeItemsCategory
-.nk-hi {
+.nk-hc {
   display: flex;
   flex-direction: column;
   gap: $spacings-spacing-150;
-
-  &-slider {
-    &_item {
-      @media only screen and (max-width: $break-md) {
-        min-width: 130px;
-      }
-    }
-  }
 }

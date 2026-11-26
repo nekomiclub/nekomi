@@ -4,18 +4,20 @@ import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { TextLG, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 import { Text4XL } from '@nekomi/ui/shared/ui/StyledText/StyledText.jsx';
+import { AnimeItemSliderWidget } from '@nekomi/ui/widgets/AnimeItemSlider';
 import Link from 'next/link';
 
 import conf from '~/conf';
 import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
 import API from '~/shared/lib/api';
+import DTS from '~/shared/utilities/DTS';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC } from '~/shared/utilities/utilities';
 
 import HomeHeadlinerSection from './_ui/HomeHeadliner';
 import HomeScheduleSection from './_ui/HomeSchedule';
-import { HomeContinueWatch, HomeItemsCategory } from './HomePage';
+import { HomeContinueWatch } from './_ui/HomeUI';
 
 
 
@@ -29,6 +31,11 @@ export const metadata = siteMetadata({
 
 
 
+/** 
+ * Home page RSC
+ * 
+ * @scss nk-h
+ */
 export default async function HomePageRSC() {
   const homeFeedRes = await API.Generic.getFeed({});
   if (!homeFeedRes.success) return HandleServerNormalizedError(homeFeedRes.error);
@@ -49,7 +56,7 @@ export default async function HomePageRSC() {
 
 
     <div className="nk-wrapper nk-h-wrapper">
-      <HomeItemsCategory glyph="季" title={`${feed.current_season_title.toUpperCase()} СЕЗОН`} items={feed.current_season} />
+      <AnimeItemSliderWidget glyph="季" title={`${feed.current_season_title.toUpperCase()} СЕЗОН`} items={feed.current_season.map(DTS.toAnimeItem)} />
     </div>
 
 
@@ -60,8 +67,8 @@ export default async function HomePageRSC() {
 
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeItemsCategory glyph="告" title="АНОНСОВАНІ ТАЙТЛИ" items={feed.announcements} />
-      <HomeItemsCategory glyph="愛" title="НАЙКРАЩІ ТАЙТЛИ РОКУ" items={feed.titles_of_the_year} />
+      <AnimeItemSliderWidget glyph="告" title="АНОНСОВАНІ ТАЙТЛИ" items={feed.announcements.map(DTS.toAnimeItem)} />
+      <AnimeItemSliderWidget glyph="愛" title="НАЙКРАЩІ ТАЙТЛИ РОКУ" items={feed.titles_of_the_year.map(DTS.toAnimeItem)} />
     </section>
 
 
@@ -106,7 +113,7 @@ export default async function HomePageRSC() {
 
 
     <section className="nk-wrapper nk-h-wrapper">
-      <HomeItemsCategory glyph="榜" title={`ТОП ${feed.previous_season_title.toUpperCase()} СЕЗОНУ`} items={feed.previous_season_top} />
+      <AnimeItemSliderWidget glyph="榜" title={`ТОП ${feed.previous_season_title.toUpperCase()} СЕЗОНУ`} items={feed.previous_season_top.map(DTS.toAnimeItem)} />
     </section>
   </main>;
 }

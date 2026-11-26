@@ -1,7 +1,11 @@
 @use "./tokens.scss" as *;
 @use "./variables-old.scss" as *;
 
-// Base styles must be prefixed with nkb
+/*
+
+  === Base styles must be prefixed with nkb
+
+*/
 
 .wrapper {
   --wrapper-side-padding: var(--wrapper-side-paddingLG);
@@ -233,8 +237,8 @@ $nkb-text-sizes: (
 
 // StyledButton
 .nkb-button {
-  --nkb-bg-color: #{$colors-dark-950};
-  --nkb-loading-bg-color: #{$colors-dark-950};
+  --nkb-bg-color: #{$colors-dark-900};
+  --nkb-loading-bg-color: #{$colors-dark-900};
   --nkb-border-color: #{$colors-dark-800};
   --nkb-paddings: #{$spacings-spacing-075} #{$spacings-spacing-125};
   --nkb-gap: #{$spacings-spacing-075};
@@ -320,8 +324,8 @@ $nkb-text-sizes: (
   }
 
   &--disabled {
-    --nkb-bg-color: #{$colors-dark-900};
-    --nkb-border-color: #{$colors-dark-900};
+    --nkb-bg-color: #{$colors-dark-950};
+    --nkb-border-color: #{$colors-dark-950};
     --nkb-fg-color: #{$colors-text-muted};
 
     cursor: not-allowed;
@@ -646,5 +650,58 @@ $nkb-text-sizes: (
       --toastify-toast-bd-color: #{$colors-red-20};
       --toastify-color-light: #{$colors-red-10};
     }
+  }
+}
+
+// Heading
+.nkb-heading {
+  --nkb-glyph-size: 48px;
+  --nkb-glyph-text-size: 28px;
+  --nkb-content-gap: #{$spacings-spacing-100};
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  &--sm {
+    --nkb-glyph-size: 32px;
+    --nkb-glyph-text-size: 22px;
+    --nkb-content-gap: #{$spacings-spacing-075};
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+    gap: var(--nkb-content-gap);
+  }
+
+  &-glyph {
+    width: var(--nkb-glyph-size);
+    height: var(--nkb-glyph-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &_text {
+      width: var(--nkb-glyph-text-size);
+      height: var(--nkb-glyph-text-size);
+      font-size: var(--nkb-glyph-text-size);
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &-actions {
+    display: flex;
+    gap: $spacings-spacing-050;
+  }
+
+  &_action {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }

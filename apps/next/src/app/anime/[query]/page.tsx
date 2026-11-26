@@ -1,266 +1,248 @@
 import './styles.scss';
 
-import { Metadata } from 'next';
-import { Suspense } from 'react';
+import { cache, Suspense } from 'react';
+import MaterialPlayArrow from '@nekomi/icons/MaterialPlayArrow.js';
+import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
+import { Heading } from '@nekomi/ui/shared/ui/Heading';
+import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
-import { headers } from 'next/headers';
+import { Text3XL, TextMD, TextSM, TextXL } from '@nekomi/ui/shared/ui/StyledText';
+import { AnimeItemSliderWidget } from '@nekomi/ui/widgets/AnimeItemSlider';
 import Link from 'next/link';
 import Skeleton from 'react-loading-skeleton';
 
-import conf from '~/conf';
 import Routes from '~/routes';
-import AnimeItem from '~/shared/components/AnimeItem';
-import Carousel from '~/shared/components/Carousel';
-import { getCachedAnime } from '~/shared/lib/cached-api';
-import { IAnimePageParams, IAnimePageSearchParams, IRSCProps } from '~/shared/types/PagesParams';
+import Tooltip from '~/shared/components/Tooltip';
+import API from '~/shared/lib/api';
+import { AnimeRatingEnum } from '~/shared/lib/api/routes/@generated.schema';
+import { IAnimePageParams, IRSCProps } from '~/shared/types/PagesParams';
+import DTS from '~/shared/utilities/DTS';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
-import { isEmpty, isUserAgentMobile } from '~/shared/utilities/utilities';
+import { filterStrings } from '~/shared/utilities/utilities';
 
 import AnimePlayer from './_components/AnimePlayer';
-import { WatchActions } from './_components/WatchActions';
-import WatchCheckMobile from './_components/WatchCheckMobile';
-import WatchDetail from './_components/WatchDetail';
-import WatchEditLibs from './_components/WatchEditLibs';
-import { WatchRating, WatchSectionLabel } from './_components/WatchUI';
+import { AnimeDescriptionSection, AnimeOverviewItem, AnimeScreenshotSection } from './_ui/AnimeUI';
 
 
 
-// eslint-disable-next-line react-refresh/only-export-components
-export async function generateMetadata(
-  props: IRSCProps<IAnimePageParams>,
-): Promise<Metadata> {
-  const params = await props.params;
-  const { query } = params;
+type PageParamsType = IRSCProps<IAnimePageParams>;
 
-  const animeRes = await getCachedAnime(query);
-  if (!animeRes.success) {
-    if (animeRes.error.status === 404) return siteMetadata({ title: 'Аніме не знайдено', robots: ['nofollow', 'noindex'] });
 
-    return siteMetadata({ title: 'Щось пішло не так ...', robots: ['nofollow', 'noindex'] });
-  }
 
-  const anime = animeRes.response.data.anime;
-
-  const title = `${anime.title_ua ?? anime.title_en} (${anime.year})`;
-  const description = anime.synopsis_ua ?? anime.synopsis_en ?? 'Опис відсутній';
-
-  return siteMetadata({
-    title,
-    description,
-    keywords: [anime.title_ua, anime.title_en, anime.title_ja, ...anime.title_synonims].filter(el => el !== null && el?.length) as string[],
-    openGraph: {
-      title,
-      description,
-      type: 'video.tv_show',
-      images: anime.poster,
-      url: Routes.anime.path({ query }),
-      locale: 'uk_UA',
-      siteName: conf.domain.split('.')[0],
+const getCachedAnime = cache(async (query: string) => {
+  return await API.Anime.getAnime({
+    params: {
+      qr: query
+    },
+    searchParams: {
+      is_extended: true,
+      get_episodes: true,
+      drop_synopsis_markdown: false
     }
   });
-}
+});
 
 
 
-export default async function WatchPageRSC(props: IRSCProps<IAnimePageParams, IAnimePageSearchParams>) {
+// // eslint-disable-next-line react-refresh/only-export-components
+// export async function generateMetadata(props: PageParamsType): Promise<Metadata> {
+//   const params = await props.params;
+//   const { query } = params;
+
+//   const animeRes = await getCachedAnime(query);
+//   if (!animeRes.success) {
+//     if (animeRes.error.status === 404) return siteMetadata({ title: 'Аніме не знайдено', robots: ['nofollow', 'noindex'] });
+
+//     return siteMetadata({ title: 'Щось пішло не так ...', robots: ['nofollow', 'noindex'] });
+//   }
+
+//   const anime = animeRes.response.data.anime;
+
+//   const title = `${anime.title_ua ?? anime.title_en} (${anime.year})`;
+//   const description = anime.synopsis_ua ?? anime.synopsis_en ?? 'Опис відсутній';
+
+//   return siteMetadata({
+//     title,
+//     description,
+//     keywords: [anime.title_ua, anime.title_en, anime.title_ja, ...anime.title_synonims].filter(el => el !== null && el?.length) as string[],
+//     openGraph: {
+//       title,
+//       description,
+//       type: 'video.tv_show',
+//       images: anime.poster,
+//       url: Routes.anime.path({ query }),
+//       locale: 'uk_UA',
+//       siteName: conf.domain.split('.')[0],
+//     }
+//   });
+// }
+
+
+
+/** 
+ * Anime page RSC
+ * 
+ * @scss nk-a
+ */
+export default async function AnimePageRSC(props: PageParamsType) {
   const { query } = await props.params;
-  const { mobile } = await props.searchParams;
-
-  const userAgent = (await headers()).get('user-agent') || '';
-  const isMobile = mobile ?? isUserAgentMobile(userAgent) ?? true;
-
   const animeRes = await getCachedAnime(query);
+
   if (!animeRes.success) return HandleServerNormalizedError(animeRes.error);
 
   const anime = {
     ...animeRes.response.data.anime,
-    ...animeRes.response.data.anime_episodes!,
-    ...animeRes.response.data.anime_extended!,
+    ...animeRes.response.data.anime_extended,
+    ...animeRes.response.data.anime_episodes,
   };
 
-  const titleH1 = anime.title_ua ?? anime.title_en ?? `Untitled`;
-  const titleH2 = titleH1 ? anime.title_en : null;
-  const hasEpisodes = [...anime.player.dubbed, ...anime.player.subbed].some(el => !isEmpty(el.vods));
-  const synopsis = anime.synopsis_ua ?? anime.synopsis_en;
-  const poster = anime.posters.find(el => el.is_hero) ?? anime.posters[0];
+  const posterUrl = anime.posters?.find(el => el.is_hero)?.original ?? anime.poster;
+
+  const scoreFormatted = new Intl.NumberFormat('en', {
+    notation: 'compact',
+    compactDisplay: 'short',
+  });
 
 
 
-
-  return isMobile ? <>
-    {/* MOBILE */}
-    <main>
-      <div className="w-full h-[500px] pt-[32px] flex justify-center relative">
-        {/* Background */}
-        <div className="watch-mobile-poster" style={{ backgroundImage: `url(${poster.medium})` }}></div>
-
-        <div className="flex flex-col items-center gap-[4px] z-[10] w-fit px-[24px]">
-          <StyledImage src={poster.medium} width="270px" height="370px" className="rounded-[4px] overflow-hidden" loading="eager" />
-
-          <WatchEditLibs anime={anime} />
-
-          <div className="flex items-center justify-between w-full">
-            <WatchRating anime={anime} />
-          </div>
-        </div>
-      </div>
-
-      <section className="wrapper gap-[16px]">
-        <div className="flex flex-col gap-[4px]">
-          <h1 className="text-white  font-bold text-[20px]">{titleH1}</h1>
-          {titleH2 && <h2 className="text-grey-new ">{titleH2}</h2>}
-        </div>
-
-        {/* {nextBroadcast && <WatchNextEpisode timestamp={nextBroadcast} />} */}
-
-        <WatchActions anime={anime} hasEpisodes={hasEpisodes} />
-
-        <div className="watch-section_divider"></div>
-
-        {/* Meta */}
-        <div className="flex flex-col gap-[6px]">
-          <WatchDetail name="епізоди" value={`${anime.episodes_released ?? '—'} / ${anime.episodes_total ?? '—'}`} />
-          {anime.status && <WatchDetail name="Cтатус:" status={anime.status} />}
-          {anime.rating && <WatchDetail name="Рейтинг:" rate={anime.rating} />}
-          {anime.season && <WatchDetail name="Cезон:" season={anime.season} year={anime.year} />}
-          {anime.type && <WatchDetail name="Тип:" type={anime.type} />}
-
-          <WatchDetail name="Жанри:" genres={anime.genres} />
-          <WatchDetail name="Студії:" studios={anime.studios} />
-        </div>
-
-        {/* Description */}
-        {synopsis && <p className="text-white text-[14px] ">{synopsis}</p>}
-        {!synopsis && <p className="text-grey-new text-[14px] ">Опис відсутній</p>}
-
-        {/* Divider */}
-        <div className="watch-section_divider"></div>
-
-        {/* Screenshots */}
-        {anime.screenshots && anime.screenshots.length > 0 && <div className="wrapper gap-[16px]">
-          <WatchSectionLabel icon="GalleryThumbnail" label={`Кадри`} />
-
-          <Carousel>
-            {anime.screenshots.map((screenshot, i) => {
-              return <Link href={screenshot.original} target="_blank" title="Відкрити велике зображення" key={`screenshot-${i}`}>
-                <StyledImage src={screenshot.preview} width="192px" height="108px" borderRadius={2} />
-              </Link>;
-            })}
-          </Carousel>
-        </div>}
-
-        {/* Related */}
-        {anime.relations && anime.relations?.length > 0 && <div className="wrapper gap-[16px]">
-          <WatchSectionLabel icon="Link" label={`Пов’язане аніме`} />
-
-          <Carousel>
-            {anime.relations.map((hydrated, i) => {
-              return <AnimeItem anime={hydrated} className="!w-[170px]" key={`relation-${anime.id}--${i}`} />;
-            })}
-          </Carousel>
-        </div>}
-
-        {/* Player */}
-        {hasEpisodes && <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
-          <AnimePlayer player={anime.player} player_teams={anime.player_teams} episodes={anime.episodes_meta ?? []} episodes_total={anime.episodes_total} anime_id={anime.id} />
-        </Suspense>}
-      </section>
-    </main>
-  </> : <>
-    {/* DESKTOP */}
-    <WatchCheckMobile />
-
-    <div style={{ height: `calc(32px + var(--header-height))` }}></div>
-
-    <main className="flex flex-col gap-[40px]">
-      {/* Meta */}
-      <section className="wrapper !flex-row gap-[32px] max-lg:!flex-col max-lg:items-center">
+  return <main className="nk-page nk-a-page">
+    <div className="nk-wrapper">
+      <div className="nk-a-movie">
         {/* Poster */}
-        <div className="flex flex-col gap-[8px] w-[500px] shrink-0 max-xl:w-[400px]">
-          <div className="watch-poster w-full h-[700px] bg-dark-medium rounded-[4px] overflow-hidden max-xl:h-[600px]">
-            <Link href={poster.original} target="_blank" title="Відкрити велике зображення">
-              <StyledImage src={poster.medium} width="100%" height="100%" loading="eager" />
-            </Link>
-          </div>
+        <div className="nk-a-movie-poster">
+          <StyledImage src={posterUrl} width={'100%'} height={'auto'} className="nk-a-movie-poster_image" borderRadius={`var(--radius-radius-025)`} />
 
-          <WatchEditLibs anime={anime} />
+          <StyledButton size="md" color="secondary" label={`{{В СПИСКАХ}}`} className="nk-a-movie-poster_lists" />
         </div>
 
-        {/* Content */}
-        <div className="flex flex-col gap-[32px] w-full">
+        <div className="nk-a-movie-container">
           {/* Heading */}
-          <div className="flex items-center justify-between w-full gap-[24px]">
-            <div className="flex flex-col gap-[4px]">
-              <h1 className="text-white text-[32px]  font-bold" title={titleH1}>{titleH1}</h1>
-              {titleH2 && <h2 className="text-grey-new text-[24px] " title={titleH2}>{titleH2}</h2>}
+          <div className="nk-a-movie-heading">
+            {/* Titles */}
+            <div className="nk-a-movie-titles">
+              <Text3XL tag="h1" text={anime.title_ua ?? anime.title_en ?? anime.title_ja ?? 'Unnamed'} bold />
+              {(anime.title_en || anime.title_ja) && <TextXL tag="h2" text={anime.title_en ?? anime.title_ja ?? ''} color="var(--colors-text-muted)" />}
             </div>
 
-            <div className="flex flex-col items-center gap-[4px]">
-              <WatchRating anime={anime} />
+            {/* Score */}
+            <div className="nk-a-movie-score">
+              <div className="nk-a-movie-score-value">
+                <TextXL text={anime.score.toFixed(2)} bold color="var(--colors-brand-500)" />
+                <MaterialStarHalf size={24} fill="var(--colors-brand-500)" />
+              </div>
+
+              <TextSM text={`${scoreFormatted.format(anime.scored_by)} оцінок`} color="var(--colors-text-muted)" />
             </div>
           </div>
 
-          {/* Actions */}
-          <WatchActions anime={anime} hasEpisodes={hasEpisodes} />
+          <hr className="nk-a-movie_divider" />
 
-          {/* Divider */}
-          <div className="watch-section_divider"></div>
+          {/* Watch */}
+          {anime.player && <Link href={'#player'} className="nk-a-movie_watch">
+            <StyledButton size="md" color="primary" label={`ДИВИТИСЬ`} iconLeading={<MaterialPlayArrow />} />
+          </Link>}
 
-          {/* Details */}
-          <div className="flex flex-col gap-[8px]">
-            <div className="flex flex-wrap gap-[8px] max-2xl:grid-cols-3">
-              <WatchDetail name="епізоди" value={`${anime.episodes_released ?? '—'} / ${anime.episodes_total ?? '—'}`} />
-              {anime.status && <WatchDetail name="статус" status={anime.status} />}
-              {anime.rating && <WatchDetail name="рейтинг" rate={anime.rating} />}
-              {anime.season && <WatchDetail name="сезон" season={anime.season} year={anime.year} />}
-              {anime.type && <WatchDetail name="тип" type={anime.type} />}
+          <hr className="nk-a-movie_divider" />
+
+          {/* Overview */}
+          <div className="nk-a-movie-overview-wrapper">
+            <div className="nk-a-movie-overview">
+              {/* Status */}
+              {anime.status && <AnimeOverviewItem glyph="放" label="СТАТУС" value={anime.status?.name} className="nk-a-movie-overview_status" />}
+
+              {/* Episodes */}
+              <AnimeOverviewItem glyph="話" label="ЕПІЗОДИ" value={`${anime.episodes_released ?? '—'} / ${anime.episodes_total ?? '?'}`} />
+
+              {/* Type */}
+              {anime.type && <AnimeOverviewItem glyph="種" label="ТИП" value={anime.type?.name} />}
+
+              {/* Season */}
+              {(anime.season || anime.year) && <AnimeOverviewItem glyph="季" label="СЕЗОН" value={filterStrings(anime.season?.name, anime.year).join(', ')} />}
+
+              {/* Rating */}
+              {anime.rating && <AnimeOverviewItem glyph="齢" label="РЕЙТИНГ">
+                <Tooltip content={anime.rating.description}>
+                  <TextMD text={anime.rating.name} bold className="nk-a-movie-overview_hint" color={([AnimeRatingEnum.enum.rx, AnimeRatingEnum.enum.r_plus] as string[]).includes(anime.rating.slug) ? 'var(--colors-brand-500)' : 'var(--nkb-ao-fg-color)'} />
+                </Tooltip>
+              </AnimeOverviewItem>}
             </div>
 
-            <div className="flex flex-wrap gap-[8px] max-lg:grid-cols-1">
-              <WatchDetail name="жанри" genres={anime.genres} />
-              <WatchDetail name="студії" studios={anime.studios} />
+            <div className="nk-a-movie-overview">
+              {/* Studios */}
+              <AnimeOverviewItem glyph="社" label="СТУДІЇ" value={anime.studios.map(el => el.name).join(', ')} />
+
+              {/* Schedule */}
+              <AnimeOverviewItem glyph="程" label="НАСТУПНИЙ ЕПІЗОД ВИЙДЕ:" value={`VALUE`} />
             </div>
 
-            {/* <div className="flex gap-[8px] max-2xl:flex-col">
-                {nextBroadcast && <WatchNextEpisode timestamp={nextBroadcast} />}
-              </div> */}
+            <div className="nk-a-movie-overview">
+              {/* genres */}
+              <AnimeOverviewItem glyph="類" label="ЖАНРИ" glyphAlign="left" className="nk-a-movie-overview-genres">
+                <div className="nk-a-movie-overview_genres">
+                  {anime.genres.map((el, i) => {
+                    const shouldAppendComa = anime.genres.length - 1 > i;
+
+                    return <Tooltip content={el.description} key={`nk-a-genre--${i}`}>
+                      <TextMD text={filterStrings(el.name.toUpperCase(), shouldAppendComa && ',').join('')} bold className="nk-a-movie-overview_hint" color="var(--nkb-ao-fg-color)" />
+                    </Tooltip>;
+                  })}
+                </div>
+              </AnimeOverviewItem>
+            </div>
           </div>
 
           {/* Description */}
-          {synopsis && <p className="text-white ">{synopsis}</p>}
-          {!synopsis && <p className="text-grey-new ">Опис відсутній</p>}
+          {(anime.synopsis_en || anime.synopsis_ua) && <>
+            <hr className="nk-a-movie_divider" />
+
+            <AnimeDescriptionSection en={anime.synopsis_en} uk={anime.synopsis_ua} />
+          </>}
+
+          {/* Adaptation */}
+          {anime.player_teams && anime.player_teams.length > 0 && <>
+            <hr className="nk-a-movie_divider" />
+
+            <div className="nk-a-movie-section">
+              <Heading size="sm" glyph="翻" title="АДАПТОВАНО" />
+
+              <div className="nk-a-movie-adapt">
+                {anime.player_teams.map(team => {
+                  return <Link href={Routes.team.path({ slug: team.slug })}>
+                    <StyledButton as="div" size="sm" color="default" key={`nk-a-movie-adapt--${team.id}`}>
+                      <StyledImage src={team.avatar} width={22} height={22} borderRadius={`var(--radius-radius-025)`} />
+
+                      <TextMD text={team.name} bold />
+                    </StyledButton>
+                  </Link>;
+                })}
+              </div>
+            </div>
+          </>}
+
+
+          {/* Screenshots */}
+          {anime.screenshots && anime.screenshots.length > 0 && <>
+            <hr className="nk-a-movie_divider" />
+
+            <AnimeScreenshotSection screenshots={anime.screenshots} />
+          </>}
         </div>
-      </section>
+      </div>
+    </div>
 
-      {/* Screenshots */}
-      {anime.screenshots && anime.screenshots.length > 0 && <div className="wrapper gap-[16px]">
-        <WatchSectionLabel icon="GalleryThumbnail" label={`Кадри`} />
+    {/* Related titles */}
+    {anime.relations && anime.relations?.length > 0 && <section className="nk-wrapper">
+      <AnimeItemSliderWidget glyph="繋" title="ПОВ’ЯЗАНІ ТАЙТЛИ" items={anime.relations.map(DTS.toAnimeItem)} />
+    </section>}
 
-        <Carousel>
-          {anime.screenshots.map((screenshot, i) => {
-            return <Link href={screenshot.original} target="_blank" title="Відкрити велике зображення" key={`screenshot-${i}`}>
-              <StyledImage src={screenshot.preview} width="384px" height="216px" borderRadius={2} />
-            </Link>;
-          })}
-        </Carousel>
-      </div>}
+    {/* Player */}
+    {anime.player && anime.player_teams && <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
+      <AnimePlayer player={anime.player} player_teams={anime.player_teams} episodes={anime.episodes_meta ?? []} episodes_total={anime.episodes_total} anime_id={anime.id} />
+    </Suspense>}
 
-      {/* Related */}
-      {anime.relations && anime.relations?.length > 0 && <div className="wrapper gap-[16px]">
-        <WatchSectionLabel icon="Link" label={`Пов’язане аніме`} />
-
-        <Carousel>
-          {anime.relations.map((anime, i) => {
-            return <AnimeItem anime={anime} className="!w-[230px]" key={`relation-${i}`} />;
-          })}
-        </Carousel>
-      </div>}
-
-      {/* Player */}
-      {hasEpisodes && <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
-        <AnimePlayer player={anime.player} player_teams={anime.player_teams} episodes={anime.episodes_meta ?? []} episodes_total={anime.episodes_total} anime_id={anime.id} />
-      </Suspense>}
-    </main>
-  </>;
+    {/* Similar titles */}
+    {anime.relations && anime.relations?.length > 0 && <section className="nk-wrapper">
+      <AnimeItemSliderWidget glyph="繋" title="СХОЖІ ЗА ЖАНРАМИ" items={anime.relations.map(DTS.toAnimeItem)} />
+    </section>}
+  </main>;
 }
