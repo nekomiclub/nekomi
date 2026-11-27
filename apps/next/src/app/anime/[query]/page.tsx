@@ -1,6 +1,8 @@
 import './styles.scss';
 
-import { cache } from 'react';
+import { Metadata } from 'next';
+import { cache, Suspense } from 'react';
+import MaterialMimoDisconnect from '@nekomi/icons/MaterialMimoDisconnect.js';
 import MaterialPlayArrow from '@nekomi/icons/MaterialPlayArrow.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import { EditListsAnimeFeature } from '@nekomi/ui/features/EditListsAnime';
@@ -10,17 +12,21 @@ import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text3XL, TextMD, TextSM, TextXL } from '@nekomi/ui/shared/ui/StyledText';
 import { AnimeItemSliderWidget } from '@nekomi/ui/widgets/AnimeItemSlider';
 import Link from 'next/link';
+import Skeleton from 'react-loading-skeleton';
 
+import conf from '~/conf';
 import Routes from '~/routes';
 import Tooltip from '~/shared/components/Tooltip';
 import API from '~/shared/lib/api';
 import { TAnimeSchedule } from '~/shared/lib/api/api-types';
 import { AnimeRatingEnum } from '~/shared/lib/api/routes/@generated.schema';
 import DTS from '~/shared/lib/DTS';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { IAnimePageParams, IRSCProps } from '~/shared/types/PagesParams';
-import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import { filterStrings, hasItems, wordDeclination } from '~/shared/utilities/utilities';
+import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import { filterStrings, hasItems, joinStrings, wordDeclination } from '~/shared/utilities/utilities';
 
+import AnimePlayer from './_ui/AnimePlayer';
 import { AnimeDescriptionSection, AnimeOverviewItem, AnimeScreenshotSection } from './_ui/AnimeUI';
 
 
@@ -37,45 +43,42 @@ const getCachedAnime = cache(async (query: string) => {
     searchParams: {
       is_extended: true,
       get_episodes: true,
-      drop_synopsis_markdown: false
+      drop_synopsis_markdown: false,
+      get_similar: true
     }
   });
 });
 
 
 
-// // eslint-disable-next-line react-refresh/only-export-components
-// export async function generateMetadata(props: PageParamsType): Promise<Metadata> {
-//   const params = await props.params;
-//   const { query } = params;
+// eslint-disable-next-line react-refresh/only-export-components
+export async function generateMetadata(props: PageParamsType): Promise<Metadata> {
+  const params = await props.params;
+  const { query } = params;
 
-//   const animeRes = await getCachedAnime(query);
-//   if (!animeRes.success) {
-//     if (animeRes.error.status === 404) return siteMetadata({ title: 'Аніме не знайдено', robots: ['nofollow', 'noindex'] });
+  const animeRes = await getCachedAnime(query);
+  if (!animeRes.success) return HandleMetadataNormalizedError(animeRes.error);
 
-//     return siteMetadata({ title: 'Щось пішло не так ...', robots: ['nofollow', 'noindex'] });
-//   }
+  const anime = animeRes.response.data.anime;
 
-//   const anime = animeRes.response.data.anime;
+  const title = joinStrings(anime.title_ua ?? anime.title_en ?? anime.title_ja ?? 'unnamed', anime.year && anime.year > 0 && `(${anime.year})`);
+  const description = anime.synopsis_ua ?? anime.synopsis_en ?? 'Опис відсутній';
 
-//   const title = `${anime.title_ua ?? anime.title_en} (${anime.year})`;
-//   const description = anime.synopsis_ua ?? anime.synopsis_en ?? 'Опис відсутній';
-
-//   return siteMetadata({
-//     title,
-//     description,
-//     keywords: [anime.title_ua, anime.title_en, anime.title_ja, ...anime.title_synonims].filter(el => el !== null && el?.length) as string[],
-//     openGraph: {
-//       title,
-//       description,
-//       type: 'video.tv_show',
-//       images: anime.poster,
-//       url: Routes.anime.path({ query }),
-//       locale: 'uk_UA',
-//       siteName: conf.domain.split('.')[0],
-//     }
-//   });
-// }
+  return siteMetadata({
+    title,
+    description,
+    keywords: [anime.title_ua, anime.title_en, anime.title_ja, ...anime.title_synonims].filter(Boolean) as string[],
+    openGraph: {
+      title,
+      description,
+      type: 'video.tv_show',
+      images: anime.poster,
+      url: Routes.anime.path({ query }),
+      locale: 'uk_UA',
+      siteName: conf.domain.split('.')[0],
+    }
+  });
+}
 
 
 
@@ -86,10 +89,11 @@ const getCachedAnime = cache(async (query: string) => {
  */
 export default async function AnimePageRSC(props: PageParamsType) {
   const { query } = await props.params;
-  const animeRes = await getCachedAnime(query);
 
+  const animeRes = await getCachedAnime(query);
   if (!animeRes.success) return HandleServerNormalizedError(animeRes.error);
 
+  const similar = animeRes.response.data.similar ?? [];
   const anime = {
     ...animeRes.response.data.anime,
     ...animeRes.response.data.anime_extended,
@@ -237,13 +241,20 @@ export default async function AnimePageRSC(props: PageParamsType) {
     </section>}
 
     {/* Player */}
-    {/* {anime.player && anime.player_teams && <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
-      <AnimePlayer player={anime.player} player_teams={anime.player_teams} episodes={anime.episodes_meta ?? []} episodes_total={anime.episodes_total} anime_id={anime.id} />
-    </Suspense>} */}
+    {(hasItems(anime.player?.dubbed) || hasItems(anime.player?.subbed)) ? <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
+      <AnimePlayer player={anime.player} player_teams={anime.player_teams ?? []} episodes={anime.episodes_meta ?? []} episodes_total={anime.episodes_total} anime_id={anime.id} />
+    </Suspense> : <section className="nk-wrapper nk-a-pna">
+      <div className="nk-a-pna-container">
+        <MaterialMimoDisconnect size={60} fill="var(--colors-text)" />
+
+        <TextXL text={`ПЛЕЄР НЕДОСТУПНИЙ`} bold fontFamily="cormorant" />
+        <TextSM text={`Цей тайтл не має доступних джерел перегляду.`} color="var(--colors-text-secondary)" />
+      </div>
+    </section>}
 
     {/* Similar titles */}
-    {hasItems(anime.relations) && <section className="nk-wrapper">
-      <AnimeItemSliderWidget glyph="繋" title="СХОЖІ ЗА ЖАНРАМИ" items={anime.relations.map(DTS.toAnimeItem)} />
+    {hasItems(similar) && <section className="nk-wrapper">
+      <AnimeItemSliderWidget glyph="繋" title="СХОЖІ ЗА ЖАНРАМИ" items={similar.map(DTS.toAnimeItem)} />
     </section>}
   </main>;
 }

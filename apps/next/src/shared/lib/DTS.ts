@@ -9,6 +9,20 @@ import { filterStrings, getUTC, joinStrings, wordDeclination } from '../utilitie
 
 
 
+const AnimeRelationNameMap = {
+  Adaptation: 'Адаптація',
+  'Alternative version': 'Альтернативна версія',
+  'Alternative setting': 'Альтернативний сюжет',
+  'Side story': 'Побічна історія',
+  'Spin-off': 'Спін-оф',
+  Summary: 'Підсумок',
+  Sequel: 'Продовження',
+  Prequel: 'Передісторія',
+  'Parent story': 'Основна історія',
+  Character: 'Персонаж',
+  Other: 'Інше',
+};
+
 /** Data Transfrom Service */
 class DTSClass {
   getAnimeTitle = getAnimeTitle;
@@ -18,10 +32,15 @@ class DTSClass {
 
   toAnimeItem(input: TAnime | TAnimeMinified): AnimeItemDataType {
     let synopsis: string | undefined;
+    let relation_status: string | undefined;
 
     if ('synopsis_en' in input) {
       synopsis = input.synopsis_ua ?? input.synopsis_en ?? undefined;
     } else synopsis = input.synopsis ?? undefined;
+
+    if ('relation_type' in input && input.relation_type) {
+      relation_status = AnimeRelationNameMap[input.relation_type as string];
+    }
 
 
 
@@ -34,7 +53,7 @@ class DTSClass {
       href: Routes.anime.path({ query: input.slug }),
       synopsis,
 
-      episodes_title: getEpisodesTitle(input),
+      episodes_title: filterStrings(relation_status, getEpisodesTitle(input)).join(' • '),
       status_title: input.status?.name,
       translation_title: input.translation_status,
       season_title: input.season || input.year ? filterStrings(input.season?.name, input.year).join(', ') : undefined,

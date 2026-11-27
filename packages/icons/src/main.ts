@@ -88,7 +88,8 @@ const remainMask = [
   'ArrowForwardIos',
   'PlayArrow',
   'Info',
-  'KeyboardArrowDown'
+  'KeyboardArrowDown',
+  'MimoDisconnect'
 ]
 
 

@@ -1,24 +1,24 @@
 'use client';
 
-import { createContext, FC, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, FC, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
+import MaterialAdaptiveAudioMic from '@nekomi/icons/MaterialAdaptiveAudioMic.js';
 import MaterialArrowRightAlt from '@nekomi/icons/MaterialArrowRightAlt.js';
+import MaterialAutoplay from '@nekomi/icons/MaterialAutoplay.js';
+import MaterialClosedCaption from '@nekomi/icons/MaterialClosedCaption.js';
+import MaterialMovie from '@nekomi/icons/MaterialMovie.js';
 import MaterialStarHalf from '@nekomi/icons/MaterialStarHalf.js';
 import MaterialStat0 from '@nekomi/icons/MaterialStat0.js';
-import TMaterialSymbolName from '@nekomi/icons/types';
 import { EmitWarningNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
-import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
-import { Text2XL, TextLG, TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
-import MediaQuery from 'react-responsive';
+import { TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 
-import conf from '~/conf';
 import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
 import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TAnimePlayerVOD, TAnimeVODProvider, TTeamMinified } from '~/shared/lib/api/api-types';
 import { AnimePlayerDataSchema } from '~/shared/types/schemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
-import { isEmpty } from '~/shared/utilities/utilities';
+import { hasItems, isEmpty } from '~/shared/utilities/utilities';
 
 
 
@@ -41,34 +41,6 @@ interface IAnimePlayerContextParams {
   setEpisode: (params?: ISetEpisodeParams, synthetic?: boolean) => void
   nextEpisode(): void
   selectProvider(provider: TAnimeVODProvider): void
-}
-
-interface IAnimePlayerDividerProps {
-  icon: TMaterialSymbolName
-  title: string
-}
-
-interface IAnimePlayerTeamsListProps {
-  subbed: boolean
-}
-
-interface IAnimePlayerTeamAvatarsProps {
-  team: IPlayerTeam
-}
-
-interface IAnimePlayerTeamItemProps {
-  team: IPlayerTeam
-  isSelected: boolean
-
-  asSelectItem?: boolean
-}
-
-interface IAnimePLayerEpisodesListProps {
-  className?: string
-}
-
-interface IAnimePlayerNextEpisodeProps {
-  style: 'desktop' | 'mobile'
 }
 
 
@@ -113,9 +85,6 @@ const AnimePlayer: FC<IProps> = (props) => {
   const [selectedProvider, setSelectedProvider] = useState<TAnimeVODProvider>();
   const [vodUrl, setVodUrl] = useState<string>();
 
-  const videoRef = useRef<HTMLDivElement>(null);
-  const settingsRef = useRef<HTMLDivElement>(null);
-
 
 
   // Handle initial load
@@ -155,21 +124,6 @@ const AnimePlayer: FC<IProps> = (props) => {
 
       teams.push(team);
     }
-  }, []);
-
-
-
-  // Handle settings max height
-  useEffect(() => {
-    const video = videoRef.current;
-    const settings = settingsRef.current;
-    if (!video || !settings) return;
-
-    const observer = new ResizeObserver(() => {
-      settings.style.maxHeight = `${video.offsetHeight}px`;
-    });
-
-    observer.observe(video);
   }, []);
 
   // Handle initial state load
@@ -223,6 +177,7 @@ const AnimePlayer: FC<IProps> = (props) => {
   function setEpisode(params?: ISetEpisodeParams, synthetic = true) {
     let team = teams.find(el => el.id === (params?.teamId ?? selectedTeamId));
     if (!team) team = teams.find(el => el.id === teams[0].id)!;
+    if (!team) return;
 
     let episode = team.vods.find(el => el.episode === (params?.episode ?? selectedEpisode))!;
     if (!episode) episode = team.vods.find(el => el.episode === team.vods[0].episode)!;
@@ -254,17 +209,9 @@ const AnimePlayer: FC<IProps> = (props) => {
     if (!synthetic) saveLocalData({ dubber_id: team.id, episode: episode.episode, provider });
   }
 
-  function nextEpisode() {
-    setEpisode({ episode: (selectedEpisode ?? 1) + 1 }, false);
-  }
-
-  function selectProvider(provider: TAnimeVODProvider) {
-    setEpisode({ provider }, false);
-  }
-
-  function selectTeam(slug: string) {
-    setEpisode({ teamId: slug }, false);
-  }
+  const nextEpisode = () => setEpisode({ episode: (selectedEpisode ?? 1) + 1 }, false);
+  const selectProvider = (provider: TAnimeVODProvider) => setEpisode({ provider }, false);
+  const selectTeam = (slug: string) => setEpisode({ teamId: slug }, false);
 
 
 
@@ -279,82 +226,65 @@ const AnimePlayer: FC<IProps> = (props) => {
     nextEpisode,
     selectProvider
   }}>
-    <section className="ap-player_layer" id="player">
-      <div className="ap-player">
-        <div className="ap-player-video_layer" ref={videoRef}>
-          {/* Mobile settings */}
-          <MediaQuery maxWidth={conf.variables.breakpoints.breakLG}>
-            <div className="wrapper ap-player-video-settings">
-              <div className="ap-player-video-settings_group">
-                <AnimePlayerGroupTitle icon="Movie" title="Плеер:" size="h3" />
-                <StyledSelect options={providerOptions} slug={selectedProvider ?? ''} setSlug={selectProvider} />
-              </div>
-
-              <div className="ap-player-video-settings_group">
-                <AnimePlayerGroupTitle icon="AdaptiveAudioMic" title="Команда:" size="h3" />
-                <StyledSelect className="ap-player-video-settings_teams" options={teamOptions} slug={selectedTeamId ?? ''} setSlug={selectTeam} triggerContent={AnimePlayerTeamSelectTrigger} optionContent={AnimePlayerTeamSelectOption} />
-              </div>
-            </div>
-          </MediaQuery>
-
+    <section className="nk-ap-layer" id="player">
+      <div className="nk-ap">
+        <div className="nk-ap-video-layer">
           {/* Player */}
-          <div className="ap-player-video">
+          <div className="nk-ap-video">
             {vodUrl && <iframe src={vodUrl} width={'100%'} height={'100%'} allowFullScreen frameBorder={0} scrolling="no"></iframe>}
           </div>
 
-          {/* Mid-size episodes under player */}
-          <MediaQuery maxWidth={conf.variables.breakpoints.breakXXL - 1}>
-            <AnimePLayerEpisodesList className="ap-player-video_episodes" />
-          </MediaQuery>
+          {/* Mobile settings */}
+          <div className="nk-wrapper nk-ap-settings--mobile">
+            <div className="nk-ap-settings--mobile-group">
+              <PlayerGroupTitle icon={<MaterialMovie />} title="Плеер:" />
+              <StyledSelect options={providerOptions} slug={selectedProvider ?? ''} setSlug={selectProvider} />
+            </div>
+
+            <div className="nk-ap-settings--mobile-group">
+              <PlayerGroupTitle icon={<MaterialAdaptiveAudioMic />} title="Команда:" />
+              <StyledSelect className="nk-ap-settings--mobile-teams" options={teamOptions} slug={selectedTeamId ?? ''} setSlug={selectTeam} triggerContent={PlayerTeamSelectTrigger} optionContent={PlayerTeamSelectOption} />
+            </div>
+          </div>
         </div>
 
         {/* Settings */}
-        <article className="ap-player_settings" ref={settingsRef}>
-          <MediaQuery minWidth={conf.variables.breakpoints.breakLG}>
-            <div className="ap-player_preferences">
-              {/* Player select */}
-              <div className="ap-player-selectProvider">
-                <AnimePlayerGroupTitle icon="Movie" title="Плеер:" size="h3" />
-                <StyledSelect options={providerOptions} slug={selectedProvider ?? ''} setSlug={selectProvider} />
-              </div>
-
-              {/* Team select */}
-              <div className="ap-player-selectTeam">
-                {/* Divider */}
-                <div className="ap-player-divider_line"></div>
-
-                {/* Select dubber */}
-                {!isEmpty(teams.filter(el => !el.subbed)) && <AnimePlayerTeamsList subbed={false} />}
-
-                {/* Select subber */}
-                {!isEmpty(teams.filter(el => el.subbed)) && <div className="ap-player-subs">
-                  <AnimePlayerDivider icon="ClosedCaption" title="Субтитри" />
-                  <AnimePlayerTeamsList subbed />
-                </div>}
-              </div>
+        <article className="nk-ap-settings">
+          <div className="nk-ap-settings-inner">
+            {/* Player select */}
+            <div className="nk-ap-settings-provider">
+              <PlayerGroupTitle icon={<MaterialMovie />} title="Плеер:" />
+              <StyledSelect options={providerOptions} slug={selectedProvider ?? ''} setSlug={selectProvider} />
             </div>
 
-            <AnimePlayerNextEpisode style="desktop" />
-          </MediaQuery>
+            {/* Divider */}
+            <div className="nk-ap-divider_line"></div>
+
+            {/* Team select */}
+            <div className="nk-ap-settings-teams">
+              {/* Select dubber */}
+              {hasItems(teams.filter(el => !el.subbed)) && <PlayerTeamsList subbed={false} />}
+
+              {/* Select subber */}
+              {hasItems(teams.filter(el => el.subbed)) && <div className="nk-ap-settings-teams-subtitles">
+                <PlayerDivider icon={<MaterialClosedCaption />} title="Субтитри" />
+                <PlayerTeamsList subbed />
+              </div>}
+            </div>
+
+            {/* Next episode */}
+            <PlayerNextEpisode style="desktop" />
+          </div>
         </article>
       </div>
 
       {/* Mobile next episode */}
-      <MediaQuery maxWidth={conf.variables.breakpoints.breakLG}>
-        <div className="wrapper">
-          <AnimePlayerNextEpisode style="mobile" />
-        </div>
-      </MediaQuery>
+      <div className="nk-wrapper nk-ap-next-wrapper--mobile">
+        <PlayerNextEpisode style="mobile" />
+      </div>
 
-      {/* Desktop episodes list */}
-      <MediaQuery minWidth={conf.variables.breakpoints.breakXXL}>
-        <AnimePLayerEpisodesList />
-      </MediaQuery>
-
-      {/* Mobile episodes list */}
-      <MediaQuery maxWidth={conf.variables.breakpoints.breakLG}>
-        <AnimePLayerEpisodesList />
-      </MediaQuery>
+      {/* Episodes list */}
+      <PlayerEpisodesList />
     </section>
   </AnimePlayerContext.Provider>;
 };
@@ -363,38 +293,59 @@ export default AnimePlayer;
 
 
 
-const AnimePlayerDivider: FC<IAnimePlayerDividerProps> = (props) => {
-  return <div className="ap-player-divider">
-    <div className="ap-player-divider_line ap-player-divider_line--start"></div>
 
-    <div className="ap-player-divider-title">
-      <StyledIcon icon={props.icon} size={18} color="var(--colors-text-muted)" />
+
+type IPlayerDividerProps = {
+  icon: ReactNode
+  title: string
+}
+
+const PlayerDivider: FC<IPlayerDividerProps> = (props) => {
+  return <div className="nk-ap-divider">
+    <div className="nk-ap-divider_line nk-ap-divider_line--start"></div>
+
+    <div className="nk-ap-divider-title">
+      <span className="nk-ap-divider_icon">
+        {props.icon}
+      </span>
 
       <TextSM text={props.title} color="var(--colors-text-muted)" />
     </div>
 
-    <div className="ap-player-divider_line"></div>
+    <div className="nk-ap-divider_line"></div>
   </div>;
 };
 
 
 
-const AnimePlayerTeamsList: FC<IAnimePlayerTeamsListProps> = (props) => {
+
+
+type IPlayerTeamsListProps = {
+  subbed: boolean
+}
+
+const PlayerTeamsList: FC<IPlayerTeamsListProps> = (props) => {
   const ctx = useContext(AnimePlayerContext);
 
-  return <section className="ap-player_teams">
+  return <section className="nk-ap_teams">
     {ctx.teams.filter(el => el.subbed === props.subbed).map(team => {
       const isSelected = ctx.selectedTeamId === team.id;
 
-      return <AnimePlayerTeamItem team={team} isSelected={isSelected} key={`ap-player-team--${team.id}${team.subbed && '-subbed'}`} />;
+      return <PlayerTeamItem team={team} isSelected={isSelected} key={`nk-ap-team--${team.id}${team.subbed && '-subbed'}`} />;
     })}
   </section>;
 };
 
 
 
-const AnimePlayerTeamAvatars: FC<IAnimePlayerTeamAvatarsProps> = (props) => {
-  return <div className="ap-player-team_avatars" style={{ width: props.team.members.length === 1 ? 28 : 44 }}>
+
+
+type IPlayerTeamAvatarsProps = {
+  team: IPlayerTeam
+}
+
+const PlayerTeamAvatars: FC<IPlayerTeamAvatarsProps> = (props) => {
+  return <div className="nk-ap-team_avatars" style={{ width: props.team.members.length === 1 ? 28 : 44 }}>
     {props.team.members[0] && <StyledAvatar src={props.team.avatars[0]} width="28px" height="28px" name={props.team.members[0]} />}
     {props.team.members[1] && <StyledAvatar src={props.team.avatars[1]} width="28px" height="28px" name={props.team.members[1]} />}
   </div>;
@@ -402,23 +353,32 @@ const AnimePlayerTeamAvatars: FC<IAnimePlayerTeamAvatarsProps> = (props) => {
 
 
 
-const AnimePlayerTeamItem: FC<IAnimePlayerTeamItemProps> = (props) => {
+
+
+type IPlayerTeamItemProps = {
+  team: IPlayerTeam
+  isSelected: boolean
+
+  asSelectItem?: boolean
+}
+
+const PlayerTeamItem: FC<IPlayerTeamItemProps> = (props) => {
   const ctx = useContext(AnimePlayerContext);
 
 
 
-  return <StyledButton size="md" color="default" className={cn(`ap-player-team`, props.isSelected && 'ap-player-team--selected')} onClick={() => ctx.setEpisode({ teamId: props.team.id }, false)}>
-    <div className="ap-player-team_about">
-      <AnimePlayerTeamAvatars team={props.team} />
+  return <StyledButton size="md" color="default" className={cn(`nk-ap-team`, props.isSelected && 'nk-ap-team--selected')} onClick={() => ctx.setEpisode({ teamId: props.team.id }, false)}>
+    <div className="nk-ap-team_about">
+      <PlayerTeamAvatars team={props.team} />
 
-      <TextMD text={props.team.name} lineClamp={1} title={props.team.name} className="ap-player-team_name" />
+      <TextMD text={props.team.name} lineClamp={1} title={props.team.name} className="nk-ap-team_name" />
     </div>
 
     {/* Info */}
-    <div className="ap-player-team-info">
-      {props.asSelectItem && props.team.subbed && <TextSM text={`SUB`} fontWeight={600} color="var(--colors-brand-500)" className="ap-player-team-info_item ap-player-team_subbed" />}
+    <div className="nk-ap-team-info">
+      {props.asSelectItem && props.team.subbed && <TextSM text={`SUB`} fontWeight={600} color="var(--colors-brand-500)" className="nk-ap-team-info_item nk-ap-team_subbed" />}
 
-      {!isEmpty(props.team.vods) && <TextSM text={`${props.team.vods.length} еп.`} fontWeight={600} color="var(--colors-brand-500)" className="ap-player-team-info_item ap-player-team_episodesReleased" />}
+      {!isEmpty(props.team.vods) && <TextSM text={`${props.team.vods.length} еп.`} fontWeight={600} color="var(--colors-brand-500)" className="nk-ap-team-info_item nk-ap-team_episodesReleased" />}
 
       {props.isSelected && <MaterialStat0 size={16} color="var(--color-accent)" />}
     </div>
@@ -427,32 +387,41 @@ const AnimePlayerTeamItem: FC<IAnimePlayerTeamItemProps> = (props) => {
 
 
 
-const AnimePLayerEpisodesList: FC<IAnimePLayerEpisodesListProps> = (props) => {
+
+
+type IPlayerEpisodesListProps = {
+  className?: string
+}
+
+const PlayerEpisodesList: FC<IPlayerEpisodesListProps> = (props) => {
   const ctx = useContext(AnimePlayerContext);
 
-  const [episodes, setEpisodes] = useState<number[]>([]);
-
-
-
-  useMemo(() => {
+  const episodes = useMemo<number[]>(() => {
     const team = ctx.teams.find(el => el.id === ctx.selectedTeamId);
 
-    if (team) setEpisodes(team.vods.map(el => el.episode));
-  }, [ctx.selectedTeamId, ctx.selectedEpisode]);
+    return team?.vods.map(el => el.episode) ?? [];
+  }, [ctx.selectedTeamId]);
 
 
 
-  return episodes.length > 1 && <ul className={cn(`wrapper ap-player_episodes`, props.className)}>
+  return episodes.length > 1 && <ul className={cn(`nk-wrapper nk-ap_episodes`, props.className)}>
     {episodes.map(episode => {
-      return <li className="ap-player-episode" key={`ap-player-episode--${episode}`}>
-        <StyledButton size="md" color={episode === ctx.selectedEpisode ? 'primary' : 'default'} label={episode} className="ap-player-episode_button" onClick={() => ctx.setEpisode({ episode }, false)} />
+      return <li className="nk-ap-episode" key={`nk-ap-episode--${episode}`}>
+        <StyledButton size="md" color={episode === ctx.selectedEpisode ? 'primary' : 'default'} label={episode} className="nk-ap-episode_button" onClick={() => ctx.setEpisode({ episode }, false)} />
       </li>;
     })}
   </ul>;
 };
 
 
-const AnimePlayerNextEpisode: FC<IAnimePlayerNextEpisodeProps> = (props) => {
+
+
+
+type IPlayerNextEpisodeProps = {
+  style: 'desktop' | 'mobile'
+}
+
+const PlayerNextEpisode: FC<IPlayerNextEpisodeProps> = (props) => {
   const ctx = useContext(AnimePlayerContext);
 
   const [episodeMeta, setEpisodeMeta] = useState<TAnimeEpisode>();
@@ -470,62 +439,66 @@ const AnimePlayerNextEpisode: FC<IAnimePlayerNextEpisodeProps> = (props) => {
 
 
 
-  return hasNextEpisode && <div className="ap-player-next_layer">
-    <AnimePlayerDivider icon="Autoplay" title="Наступний епізод" />
+  return hasNextEpisode && <div className="nk-ap-next-wrapper">
+    <PlayerDivider icon={<MaterialAutoplay />} title="Наступний епізод" />
 
     {/* Episode meta is present */}
-    {episodeMeta && <article className={cn(`ap-player-next ap-player-next--${props.style}`)}>
-      <button className="ap-player-next_screenshot" onClick={ctx.nextEpisode}>
+    {episodeMeta && <article className={cn(`nk-ap-next nk-ap-next--${props.style}`)}>
+      <button className="nk-ap-next_screenshot" onClick={ctx.nextEpisode}>
         {/* Screenshot exist */}
         {/* {false && <>
           <StyledImage src="https://cdn.nekomi.club/26585c1e-e49d-46b0-a703-f9bee858f25a" width="100%" height="100%" borderRadius={4} />
         </>} */}
 
         {/* Screenshot does not exist fallback */}
-        <div className="ap-player-next_rate ap-player-next_rate--large">
+        <div className="nk-ap-next_rate nk-ap-next_rate--large">
           <MaterialStarHalf size={20} color="var(--color-text)" />
 
           <TextMD text={Number(episodeMeta?.score).toFixed(2)} bold />
         </div>
       </button>
 
-      <div className="ap-player-next_content">
-        <div className="ap-player-next_titles">
+      <div className="nk-ap-next_content">
+        <div className="nk-ap-next_titles">
           <TextSM text={episodeMeta?.title} lineClamp={3} />
         </div>
 
-        <StyledButton size="md" iconLeading={<MaterialArrowRightAlt />} label={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="ap-player-next_button" color="secondary" onClick={ctx.nextEpisode} />
+        <StyledButton size="md" iconLeading={<MaterialArrowRightAlt />} label={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="nk-ap-next_button" color="secondary" onClick={ctx.nextEpisode} />
       </div>
     </article>}
 
     {/* Episode meta is missing, but next episode exist */}
-    {!episodeMeta && <StyledButton size="md" iconLeading={<MaterialArrowRightAlt />} label={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="ap-player-next_button" color="secondary" onClick={ctx.nextEpisode} />}
+    {!episodeMeta && <StyledButton size="md" iconLeading={<MaterialArrowRightAlt />} label={`${(ctx.selectedEpisode ?? 1) + 1} епізод`} className="nk-ap-next_button" color="secondary" onClick={ctx.nextEpisode} />}
   </div>;
 };
 
 
 
-const AnimePlayerTeamSelectTrigger: FC = () => {
+
+
+const PlayerTeamSelectTrigger: FC = () => {
   const ctx = useContext(AnimePlayerContext);
 
   const team = useMemo(() => ctx.teams.find(el => el.id === ctx.selectedTeamId), [ctx.teams, ctx.selectedTeamId]);
 
 
 
-  return team && <div className="ap-player-tst">
-    <div className="ap-player-tst_info">
-      <AnimePlayerTeamAvatars team={team} />
+  return team && <div className="nk-ap-tst">
+    <div className="nk-ap-tst_info">
+      <PlayerTeamAvatars team={team} />
 
       <TextMD text={team.name} />
     </div>
 
-    <TextSM text={team.subbed ? 'SUB' : 'DUB'} fontWeight={600} color="var(--colors-brand-500)" className="ap-player-team-info_item ap-player-team_subbed" />
+    <TextSM text={team.subbed ? 'SUB' : 'DUB'} fontWeight={600} color="var(--colors-brand-500)" className="nk-ap-team-info_item nk-ap-team_subbed" />
   </div>;
 };
 
 
 
-const AnimePlayerTeamSelectOption: FC<IStyledSelectOptionContentProps> = (props) => {
+
+
+const PlayerTeamSelectOption: FC<IStyledSelectOptionContentProps> = (props) => {
   const ctx = useContext(AnimePlayerContext);
 
   const [isSelected, setIsSelected] = useState(false);
@@ -540,29 +513,25 @@ const AnimePlayerTeamSelectOption: FC<IStyledSelectOptionContentProps> = (props)
 
 
 
-  return team && <AnimePlayerTeamItem isSelected={isSelected} team={team} asSelectItem />;
+  return team && <PlayerTeamItem isSelected={isSelected} team={team} asSelectItem />;
 };
 
 
 
-interface IAnimeGroupTitleProps {
-  title: string
-  icon: TMaterialSymbolName
 
-  /** @default "h2" */
-  size?: 'h2' | 'h3'
+
+type IPlayerGroupTitleProps = {
+  title: string
+  icon: ReactNode
 }
 
+export const PlayerGroupTitle: FC<IPlayerGroupTitleProps> = (props) => {
+  return <div className="nk-ap-gt">
+    <span className="nk-ap-gt_icon">
+      {props.icon}
+    </span>
 
-
-export const AnimePlayerGroupTitle: FC<IAnimeGroupTitleProps> = (props) => {
-  const size = props.size ?? 'h2';
-
-  return <div className="ap-gt">
-    <StyledIcon icon={props.icon} size={size === 'h2' ? 24 : 18} color="#fff" />
-
-    {size === 'h2' && <Text2XL tag="h2" text={props.title} color="text" />}
-    {size === 'h3' && <TextLG tag="h3" text={props.title} />}
+    <TextMD text={props.title} fontFamily="cormorant" bold />
   </div>;
 };
 
