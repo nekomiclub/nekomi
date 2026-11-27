@@ -11,16 +11,19 @@ import * as OpenAPI from '~/shared/lib/api/routes/@generated.schema';
 
 
 
-/** @deprecated rework into CSR */
-export const getSearch = APIMethodFactory(`/anime/search`, APIOptionsSchemaFactory({
+export const getContinueWatch = APIMethodFactory(`/anime/continue-watch`, APIOptionsSchemaFactory({
   method: 'get',
-  searchParams: OpenAPI.GetAnimeSearchQueryParams,
-  response: OpenAPI.GetAnimeSearchResponse,
-}));
+  searchParams: OpenAPI.GetAnimeContinueWatchQueryParams,
+  response: OpenAPI.GetAnimeContinueWatchResponse,
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60 * 24
+  }
+});
 
 
 
-/** @deprecated rework into CSR */
 export const getSchedule = APIMethodFactory(`/anime/schedule`, APIOptionsSchemaFactory({
   method: 'get',
   searchParams: OpenAPI.GetAnimeScheduleQueryParams,
@@ -48,7 +51,6 @@ export const getAnime = APIMethodFactory(`/anime/:qr`, APIOptionsSchemaFactory({
 
 
 
-/** @deprecated rework into CSR */
 export const getEpisodes = APIMethodFactory(`/anime/:qr/episodes`, APIOptionsSchemaFactory({
   method: 'get',
   params: OpenAPI.GetAnimeQrEpisodesParams,

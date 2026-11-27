@@ -48,7 +48,7 @@ export default async function HomePageRSC() {
       <HomeHeadlinerSection feed={feed.headliners} />
 
       <div className="nk-wrapper nk-h-wrapper">
-        <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" items={feed.current_season} />
+        <HomeContinueWatch glyph="続" title="ПРОДОВЖИТИ ПЕРЕГЛЯД" />
       </div>
     </div>
 

@@ -114,7 +114,7 @@ export const AnimeVODProviderList = {
   moonanime_vod: 'Moonanime',
   ashdi_vod: 'Ashdi',
   tortuga_vod: 'Tortuga',
-};
+} as const;
 export type TAnimeVODProvider = keyof typeof AnimeVODProviderList
 
 

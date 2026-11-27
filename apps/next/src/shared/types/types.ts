@@ -5,7 +5,7 @@ import { AnimePlayerDataSchema } from './schemas';
 
 
 export enum LOCAL_STORAGE_KEY {
-  AnimePlayerData = 'apd'
+  AnimePlayerData = 'nk:player_data'
 }
 
 
@@ -22,14 +22,6 @@ export type ISODateString = string;
 export type CDNString = string;
 
 export type IAnimePlayerData = z.infer<typeof AnimePlayerDataSchema>
-
-
-
-export const zBoolean = z.preprocess((value) => {
-  if (value === 'true') return true;
-  if (value === 'false') return false;
-  return value;
-}, z.boolean());
 
 
 

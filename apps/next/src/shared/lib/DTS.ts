@@ -5,6 +5,7 @@ import Routes from '~/routes';
 
 import { TAnime, TAnimeMinified, TAnimeMinifiedSchedule, TAnimeSearchResult } from './api/api-types';
 
+import { IAnimePlayerData } from '../types/types';
 import { filterStrings, getUTC, joinStrings, wordDeclination } from '../utilities/utilities';
 
 
@@ -61,11 +62,11 @@ class DTSClass {
     };
   }
 
-  toAnimeMinifiedContinueWatch(input: TAnime | TAnimeMinified): AnimeItemMinifiedDataType {
+  toAnimeMinifiedContinueWatch(input: TAnimeMinified, pd: IAnimePlayerData): AnimeItemMinifiedDataType {
     return {
       title: getAnimeTitle(input),
       poster_url: input.poster,
-      summary: `2 серія, Amanogawa`,
+      summary: filterStrings(pd.episode && `${pd.episode} серія`, pd.team_name).join(', '),
       href: Routes.anime.path({ query: input.slug })
     };
   }

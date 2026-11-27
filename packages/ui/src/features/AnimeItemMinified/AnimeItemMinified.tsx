@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import Link from 'next/link';
+import Skeleton from 'react-loading-skeleton';
 
 import { StyledImage } from '#ui/shared/ui/StyledImage';
 import { TextMD, TextSM } from '#ui/shared/ui/StyledText';
@@ -45,3 +46,9 @@ const AnimeItemMinified: FC<IAnimeItemMinifiedProps> = (props) => {
 };
 
 export default AnimeItemMinified;
+
+
+
+export const AnimeItemMinifiedPlaceholder: FC = () => {
+  return <Skeleton className="nkf-am" />;
+};

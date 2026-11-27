@@ -18,7 +18,7 @@ import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TA
 import { AnimePlayerDataSchema } from '~/shared/types/schemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
-import { hasItems, isEmpty } from '~/shared/utilities/utilities';
+import { getUTC, hasItems, isEmpty } from '~/shared/utilities/utilities';
 
 
 
@@ -128,12 +128,12 @@ const AnimePlayer: FC<IProps> = (props) => {
 
   // Handle initial state load
   useEffect(() => {
-    const localData = retrieveLocalData();
+    const localData = getLocalPlayerData();
     const item = localData.find(el => el.anime_id === props.anime_id) as IAnimePlayerData;
 
     if (item) {
       setEpisode({
-        teamId: item.dubber_id ?? undefined,
+        teamId: item.team_id ?? undefined,
         episode: item.episode ?? undefined,
         provider: item.provider ?? undefined
       });
@@ -142,7 +142,7 @@ const AnimePlayer: FC<IProps> = (props) => {
 
 
 
-  function retrieveLocalData(): IAnimePlayerData[] {
+  function getLocalPlayerData(): IAnimePlayerData[] {
     if (typeof window === 'undefined') return [];
     const data: IAnimePlayerData[] = [];
 
@@ -158,15 +158,20 @@ const AnimePlayer: FC<IProps> = (props) => {
     return data;
   }
 
-  function saveLocalData(params?: ISaveLocalDataParams) {
+  function updateLocalPlayerData(params?: ISaveLocalDataParams) {
     if (typeof window === 'undefined') return;
-    let data = retrieveLocalData();
+    let data = getLocalPlayerData();
+
+    const team_id = params?.dubber_id ?? selectedTeamId ?? null;
 
     const item: IAnimePlayerData = {
       anime_id: props.anime_id,
-      dubber_id: params?.dubber_id ?? selectedTeamId ?? null,
+      team_id,
+      team_name: team_id ? teams.find(el => el.id === team_id)?.name ?? null : null,
       episode: params?.episode ?? selectedEpisode ?? null,
-      provider: params?.provider ?? selectedProvider ?? null
+      provider: params?.provider ?? selectedProvider ?? null,
+      time: 0,
+      updated_at: getUTC().ISO
     };
 
     data = [...data.filter(el => el.anime_id !== item.anime_id), item];
@@ -206,7 +211,7 @@ const AnimePlayer: FC<IProps> = (props) => {
 
     setVodUrl(episode[provider]);
 
-    if (!synthetic) saveLocalData({ dubber_id: team.id, episode: episode.episode, provider });
+    if (!synthetic) updateLocalPlayerData({ dubber_id: team.id, episode: episode.episode, provider });
   }
 
   const nextEpisode = () => setEpisode({ episode: (selectedEpisode ?? 1) + 1 }, false);
