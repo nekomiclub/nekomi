@@ -42,7 +42,7 @@ const AnimeItemSliderWidget: FC<IAnimeSliderWidgetProps> = (props) => {
       slideNextDisabled={!canNext}
     />
 
-    <Slider {...{ emblaRef }} slidesPerView={'auto'} min={230} max={270} gap={16}>
+    <Slider {...{ emblaRef }} slidesPerView={'auto'} min={150} max={270} gap={16}>
       {props.items.map(el => {
         return <AnimeItem {...el} className="nkw-ai-slider_item" />;
       })}

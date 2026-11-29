@@ -61,7 +61,7 @@ export const HomeContinueWatch: FC<IHomeContinueWatchProps> = (props) => {
 
       API.Anime.getContinueWatch({
         searchParams: {
-          anime_ids: playerData.map(el => el.anime_id).join(',')
+          anime_ids: playerData.map(el => el.anime_id).slice(0, 6).join(',')
         }
       }).then(res => {
         if (!res.success) return HandleClientNormalizedError(res.error);

@@ -8,6 +8,7 @@ import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { TextLG, TextXS } from '@nekomi/ui/shared/ui/StyledText';
 
 import { isDevelopment } from '~/conf';
+import { useAppSelector } from '~/shared/hooks/redux';
 import { setter, setterFn, state } from '~/shared/utilities/utilities';
 
 
@@ -15,12 +16,13 @@ import { setter, setterFn, state } from '~/shared/utilities/utilities';
 /** 
  * Navigation easter egg feature
  * 
- * @scss nkw-navh-ee
+ * @scss nk-navh-ee
  */
 const NavigationEasterEggFeature: FC = (props) => {
   const { cps, registerClick } = useCps();
+  const currentUser = useAppSelector(state => state.user);
 
-  const modalId = 'nkw-navh-eemodal';
+  const modalId = 'nk-navh-eemodal';
 
   const isAvailable = useState(false);
   const isModalOpen = useState(false);
@@ -56,7 +58,9 @@ const NavigationEasterEggFeature: FC = (props) => {
 
 
 
+  // Handle isAvailable
   useEffect(() => {
+    if (!currentUser.id) return;
     setter(isAvailable, !localStorage.getItem('nk:spam_the_kitten') || isDevelopment);
   });
 
@@ -67,7 +71,7 @@ const NavigationEasterEggFeature: FC = (props) => {
       playSound('/assets/kitty-bop.MP3');
 
       const el = document.createElement('div');
-      el.className = 'nkw-navh_blackout';
+      el.className = 'nk-navh_blackout';
       document.body.appendChild(el);
 
       document.documentElement.requestFullscreen();
@@ -97,24 +101,24 @@ const NavigationEasterEggFeature: FC = (props) => {
   return <>
     {state(isAvailable) && <Modal
       id={modalId}
-      className="nkw-navh-ee-modal"
+      className="nk-navh-ee-modal"
       isOpen={state(isModalOpen)}
       setIsOpen={setterFn(isModalOpen)}
       keep={!state(isFirstClick)}
     >
-      <div className="nkw-navh-ee-modal-header">
-        <video src="https://cdn.nekomi.club/~default/header-easter-egg.mp4" className="nkw-navh-ee-modal_video" controls={false} ref={videoRef} preload="auto" />
+      <div className="nk-navh-ee-modal-header">
+        <video src="https://cdn.nekomi.club/~default/header-easter-egg.mp4" className="nk-navh-ee-modal_video" controls={false} ref={videoRef} preload="auto" />
       </div>
 
       <TextLG text={`BAN WHOEVE- © caseoh`} bold />
 
-      <div className="nkw-navh-ee-modal-content">
-        <StyledButton size="md" color="primary" disabled label={`OIIA OIIA`} className="nkw-navh-ee-modal_button" />
+      <div className="nk-navh-ee-modal-content">
+        <StyledButton size="md" color="primary" disabled label={`OIIA OIIA`} className="nk-navh-ee-modal_button" />
         <TextXS text={`Система нагород поки відсутня. Кнопка нічого не робить ахахахахха`} color="var(--colors-dark-700)" />
       </div>
 
       {/* Close */}
-      <StyledButton size="md" color="transparent" icon iconLeading={<MaterialCloseSmall />} className="nkw-navh-ee-modal_close" onClick={closeModal} />
+      <StyledButton size="md" color="transparent" icon iconLeading={<MaterialCloseSmall />} className="nk-navh-ee-modal_close" onClick={closeModal} />
     </Modal>}
 
     <img src="/assets/header-sonic.gif" alt="Sonic" width={24} height={26} onClick={state(isClickedEnough) ? undefined : click} />

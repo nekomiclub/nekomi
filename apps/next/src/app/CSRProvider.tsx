@@ -6,7 +6,7 @@ import MaterialAutoDelete from '@nekomi/icons/MaterialAutoDelete.js';
 import MaterialBookmarkAdded from '@nekomi/icons/MaterialBookmarkAdded.js';
 import MaterialFavorite from '@nekomi/icons/MaterialFavorite.js';
 import MaterialStack from '@nekomi/icons/MaterialStack.js';
-import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
+import MaterialVisibility from '@nekomi/icons/MaterialVisibility.js';
 import { IStoreUserList, UIStoreContext } from '@nekomi/ui/shared/types/ui-store-context.js';
 import { ModalLayer } from '@nekomi/ui/shared/ui/Modal';
 import { EmitErrorNotification, EmitWarningNotification, NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
@@ -36,7 +36,7 @@ interface IProps {
 
 const UserListIconMap: Record<USER_LIB_TYPE_ENUM, ReactNode> = {
   [USER_LIB_TYPE_ENUM.favorite]: <MaterialFavorite />,
-  [USER_LIB_TYPE_ENUM.watching]: <MaterialVisibilityLock />,
+  [USER_LIB_TYPE_ENUM.watching]: <MaterialVisibility />,
   [USER_LIB_TYPE_ENUM.watched]: <MaterialBookmarkAdded />,
   [USER_LIB_TYPE_ENUM.plans]: <MaterialStack />,
   [USER_LIB_TYPE_ENUM.delayed]: <MaterialAutoDelete />,

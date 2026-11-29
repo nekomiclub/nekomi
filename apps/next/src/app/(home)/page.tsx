@@ -67,7 +67,7 @@ export default async function HomePageRSC() {
 
     <section className="nk-wrapper nk-h-wrapper">
       <AnimeItemSliderWidget glyph="告" title="АНОНСОВАНІ ТАЙТЛИ" items={feed.announcements.map(DTS.toAnimeItem)} />
-      <AnimeItemSliderWidget glyph="愛" title="НАЙКРАЩІ ТАЙТЛИ РОКУ" items={feed.titles_of_the_year.map(DTS.toAnimeItem)} />
+      <AnimeItemSliderWidget glyph="愛" title="ТАЙТЛИ РОКУ" items={feed.titles_of_the_year.map(DTS.toAnimeItem)} />
     </section>
 
 

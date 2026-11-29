@@ -84,11 +84,35 @@
       }
     }
 
-    &_watch {
-      max-width: 300px;
+    &-links {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-100;
 
-      .nkb-button {
+      &_watch {
         width: 100%;
+        max-width: 300px;
+
+        .nkb-button {
+          width: 100%;
+        }
+      }
+
+      &_divider {
+        border: none;
+        background: $colors-dark-900;
+        width: 1px;
+        height: 30px;
+
+        @media only screen and (max-width: $break-sm) {
+          display: none;
+        }
+      }
+
+      &-3rds {
+        display: flex;
+        align-items: center;
+        gap: $spacings-spacing-050;
       }
     }
 
@@ -328,7 +352,6 @@
 
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
       gap: $spacings-spacing-100;
     }
 
@@ -376,6 +399,7 @@
       flex-direction: column;
       gap: $spacings-spacing-200;
       overflow-y: auto;
+      height: 100%;
 
       &::-webkit-scrollbar {
         width: 1px;

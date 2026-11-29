@@ -3,6 +3,7 @@
 import { ChangeEvent, FC, ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import MaterialAcute from '@nekomi/icons/MaterialAcute.js';
 import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
+import MaterialCloseSmall from '@nekomi/icons/MaterialCloseSmall.js';
 import MaterialExpandAll from '@nekomi/icons/MaterialExpandAll.js';
 import MaterialGroup from '@nekomi/icons/MaterialGroup.js';
 import MaterialPerson from '@nekomi/icons/MaterialPerson.js';
@@ -64,7 +65,7 @@ const SelectCategoryIconMap: Record<SearchCategoryType, ReactNode> = {
 /** 
  * Navigation search modal
  * 
- * @scss nkw-navh-sm
+ * @scss nk-navh-sm
  */
 const NavigationSearchModal: FC<IProps> = (props) => {
   const pathname = usePathname();
@@ -134,14 +135,14 @@ const NavigationSearchModal: FC<IProps> = (props) => {
   useEffect(() => {
     if (!state(isModalOpen)) return;
 
-    forceInputFocus('#nkw-navh-sm-options_input');
+    forceInputFocus('#nk-navh-sm-options_input');
   }, [state(isModalOpen)]);
 
 
 
-  return <Modal id={props.modalId} className="nkw-navh-sm" isOpen={state(isModalOpen)} setIsOpen={setterFn(isModalOpen)}>
+  return <Modal id={props.modalId} className="nk-navh-sm" layerClassName="nk-navh-sm-layer" isOpen={state(isModalOpen)} setIsOpen={setterFn(isModalOpen)}>
     {/* Options */}
-    <div className={cn(`nkw-navh-sm-options`, state(status) !== 'default' && 'nkw-navh-sm-options--searched')}>
+    <div className={cn(`nk-navh-sm-options`, state(status) !== 'default' && 'nk-navh-sm-options--searched')}>
       {/* Category select */}
       <SelectCategory {...{ category }} />
 
@@ -149,27 +150,28 @@ const NavigationSearchModal: FC<IProps> = (props) => {
       <input
         type="text"
         placeholder={`Можливо, "${searchPlaceholder}"?`}
-        id="nkw-navh-sm-options_input"
-        className="nkw-navh-sm-options_input"
+        id="nk-navh-sm-options_input"
+        className="nk-navh-sm-options_input"
         value={state(searchValue)}
         onChange={onSearchValueChange}
         ref={searchInputRef}
       />
 
       {/* Close button */}
-      <StyledButton size="sm" color="default" keybind label={`Esc`} className="nkw-navh-sm-options_close" onClick={closeModal} />
+      <StyledButton size="sm" color="default" keybind label={`Esc`} className="nk-navh-sm-options_close nk-navh-sm-options_close--desktop" onClick={closeModal} />
+      <StyledButton size="sm" color="default" icon iconLeading={<MaterialCloseSmall />} className="nk-navh-sm-options_close nk-navh-sm-options_close--mobile" onClick={closeModal} />
     </div>
 
     {/* Content */}
-    {state(status) !== 'default' && <div className="nkw-navh-sm-container">
+    {state(status) !== 'default' && <div className="nk-navh-sm-container">
       {/* Not found status */}
-      {state(status) === 'not_found' && <div className="nkw-navh-sm-notf">
+      {state(status) === 'not_found' && <div className="nk-navh-sm-notf">
         <TextMD text={`«${state(searchValue)}»`} lineClamp={1} bold />
         <TextSM text={`За вашим запитом нічого не знайдено`} color="var(--colors-text-muted)" />
       </div>}
 
       {/* Loading status */}
-      {state(status) === 'loading' && <div className={cn(`nkw-navh-sm-loading`, state(results).length > 0 && 'nkw-navh-sm-loading--preserved')}>
+      {state(status) === 'loading' && <div className={cn(`nk-navh-sm-loading`, state(results).length > 0 && 'nk-navh-sm-loading--preserved')}>
         {/* Display previous results with lower opacity */}
         {state(results).length > 0 && <>
           <RenderResults category={state(category)} results={state(results)} />
@@ -177,15 +179,15 @@ const NavigationSearchModal: FC<IProps> = (props) => {
 
         {/* Display placeholders */}
         {state(results).length === 0 && <>
-          <ResultPlaceholder category={state(category)} key={`nkw-navh-sm-result-0`} />
-          <ResultPlaceholder category={state(category)} key={`nkw-navh-sm-result-1`} />
-          <ResultPlaceholder category={state(category)} key={`nkw-navh-sm-result-2`} />
-          <ResultPlaceholder category={state(category)} key={`nkw-navh-sm-result-3`} />
+          <ResultPlaceholder category={state(category)} key={`nk-navh-sm-result-0`} />
+          <ResultPlaceholder category={state(category)} key={`nk-navh-sm-result-1`} />
+          <ResultPlaceholder category={state(category)} key={`nk-navh-sm-result-2`} />
+          <ResultPlaceholder category={state(category)} key={`nk-navh-sm-result-3`} />
         </>}
       </div>}
 
       {/* Found status */}
-      {state(status) === 'found' && <div className="nkw-navh-sm-results">
+      {state(status) === 'found' && <div className="nk-navh-sm-results">
         <RenderResults category={state(category)} results={state(results)} />
       </div>}
     </div>}
@@ -213,18 +215,18 @@ const SelectCategory: FC<ISelectCategoryProps> = (props) => {
 
   return <StyledMenuRoot open={state(isOpen)} onOpenChange={v => setter(isOpen, v)}>
     <StyledMenuTrigger>
-      <StyledButton as="div" color="default" size="md" iconLeading={SelectCategoryIconMap[state(props.category)]} className="nkw-navh-sm-category">
-        <div className="nkw-navh-sm-category_content">
+      <StyledButton as="div" color="default" size="md" iconLeading={SelectCategoryIconMap[state(props.category)]} className="nk-navh-sm-category">
+        <div className="nk-navh-sm-category_content">
           <TextMD text={SelectCategoryTitleMap[state(props.category)]} bold />
           <MaterialExpandAll size={12} fill="var(--colors-text-muted)" />
         </div>
       </StyledButton>
     </StyledMenuTrigger>
 
-    <StyledMenu sideOffset={8} className="nkw-navh-sm-category_menu">
-      <StyledButton size="sm" color="transparent" label={`Аніме`} iconLeading={<MaterialSlideshow />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('anime')} />
-      <StyledButton size="sm" color="transparent" label={`Команди`} iconLeading={<MaterialGroup />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('team')} />
-      <StyledButton size="sm" color="transparent" label={`Користувачі`} iconLeading={<MaterialPerson />} className="nkw-navh-sm-category_item" onClick={() => changeCategory('user')} />
+    <StyledMenu sideOffset={8} className="nk-navh-sm-category_menu">
+      <StyledButton size="sm" color="transparent" label={`Аніме`} iconLeading={<MaterialSlideshow />} className="nk-navh-sm-category_item" onClick={() => changeCategory('anime')} />
+      <StyledButton size="sm" color="transparent" label={`Команди`} iconLeading={<MaterialGroup />} className="nk-navh-sm-category_item" onClick={() => changeCategory('team')} />
+      <StyledButton size="sm" color="transparent" label={`Користувачі`} iconLeading={<MaterialPerson />} className="nk-navh-sm-category_item" onClick={() => changeCategory('user')} />
     </StyledMenu>
   </StyledMenuRoot>;
 };
@@ -239,15 +241,15 @@ type IRenderResultsProps = {
 const RenderResults: FC<IRenderResultsProps> = (props) => {
   return <>
     {props.category === 'anime' && props.results.map((el, i) => {
-      return <AnimeResultItem {...el as TAnimeSearchResult} key={`nkw-navh-result--${i}`} />;
+      return <AnimeResultItem {...el as TAnimeSearchResult} key={`nk-navh-result--${i}`} />;
     })}
 
     {props.category === 'team' && props.results.map((el, i) => {
-      return <TeamResultItem {...el as TTeamSearchResult} key={`nkw-navh-result--${i}`} />;
+      return <TeamResultItem {...el as TTeamSearchResult} key={`nk-navh-result--${i}`} />;
     })}
 
     {props.category === 'user' && props.results.map((el, i) => {
-      return <UserResultItem {...el as TUser} key={`nkw-navh-result--${i}`} />;
+      return <UserResultItem {...el as TUser} key={`nk-navh-result--${i}`} />;
     })}
   </>;
 };
@@ -257,19 +259,19 @@ const RenderResults: FC<IRenderResultsProps> = (props) => {
 const AnimeResultItem: FC<TAnimeSearchResult> = (props) => {
   const episodesTitle = DTS.getEpisodesTitle(props) ?? '—';
 
-  return <Link href={Routes.anime.path({ query: props.slug })} className="nkw-navh-smr-anime">
+  return <Link href={Routes.anime.path({ query: props.slug })} className="nk-navh-smr-anime">
     <StyledImage src={props.poster} width={62} height={82} borderRadius={`var(--radius-radius-025)`} />
 
-    <div className="nkw-navh-smr-anime-article">
-      <div className="nkw-navh-smr-anime-title">
+    <div className="nk-navh-smr-anime-article">
+      <div className="nk-navh-smr-anime-title">
         {(props.title_ua || props.title_en) && <TextMD text={props.title_ua ?? props.title_en ?? 'unnamed'} bold lineClamp={1} />}
         {props.title_en && <TextXS text={props.title_en} color="var(--colors-text-muted)" lineClamp={1} />}
       </div>
 
-      <div className="nkw-navh-smr-anime-details">
+      <div className="nk-navh-smr-anime-details">
         {/* Score */}
         {props.score > 0 && <>
-          <div className="nkw-navh-smr-anime-detail">
+          <div className="nk-navh-smr-anime-detail">
             <MaterialStarHalf size={12} fill="var(--colors-brand-500)" />
             <TextXS text={props.score.toFixed(2)} color="var(--colors-brand-500)" bold />
           </div>
@@ -279,7 +281,7 @@ const AnimeResultItem: FC<TAnimeSearchResult> = (props) => {
         {episodesTitle !== 'Фільм' && <>
           <TextXS text={`•`} color="var(--colors-text-muted)" />
 
-          <div className="nkw-navh-smr-anime-detail">
+          <div className="nk-navh-smr-anime-detail">
             <MaterialAcute size={12} fill="var(--colors-text-secondary)" />
             <TextXS text={episodesTitle} color="var(--colors-text-secondary)" />
           </div>
@@ -305,13 +307,13 @@ const AnimeResultItem: FC<TAnimeSearchResult> = (props) => {
 
 
 const TeamResultItem: FC<TTeamSearchResult> = (props) => {
-  return <Link href={Routes.team.path({ slug: props.slug })} className="nkw-navh-smr-team">
+  return <Link href={Routes.team.path({ slug: props.slug })} className="nk-navh-smr-team">
     <StyledImage src={props.avatar} width={64} height={64} borderRadius={`var(--radius-radius-025)`} />
 
-    <div className="nkw-navh-smr-team-article">
+    <div className="nk-navh-smr-team-article">
       <TextMD text={props.name} />
 
-      {/* <div className="nkw-navh-smr-user-details">
+      {/* <div className="nk-navh-smr-user-details">
 
       </div> */}
     </div>
@@ -321,13 +323,13 @@ const TeamResultItem: FC<TTeamSearchResult> = (props) => {
 
 
 const UserResultItem: FC<TUserSearchResult> = (props) => {
-  return <Link href={Routes.user.path({ username: props.username })} className="nkw-navh-smr-user">
+  return <Link href={Routes.user.path({ username: props.username })} className="nk-navh-smr-user">
     <StyledImage src={props.avatar} width={64} height={64} borderRadius={`var(--radius-radius-025)`} />
 
-    <div className="nkw-navh-smr-user-article">
+    <div className="nk-navh-smr-user-article">
       <TextMD text={`@${props.username}`} bold />
 
-      <div className="nkw-navh-smr-user-details">
+      <div className="nk-navh-smr-user-details">
         <MaterialCalendarMonth size={12} color="var(--colors-text-muted)" />
 
         <TextXS text={`На nekomi з: ${getUTC(props.created_at).fulldate}`} color="var(--colors-text-muted)" />
@@ -352,11 +354,11 @@ const ResultPlaceholder: FC<IResultPlaceholderProps> = (props) => {
 
 
   return <>
-    {props.category === 'anime' && <div className="nkw-navh-smr-anime nkw-navh-smr-anime--skeleton">
+    {props.category === 'anime' && <div className="nk-navh-smr-anime nk-navh-smr-anime--skeleton">
       <Skeleton width={60} height={82} />
 
-      <div className="nkw-navh-smr-anime-article">
-        <div className="nkw-navh-smr-anime-title">
+      <div className="nk-navh-smr-anime-article">
+        <div className="nk-navh-smr-anime-title">
           <Skeleton width={Math.max(120 * randomIndex, 80)} height={22} />
           <Skeleton width={Math.max(250 * randomIndex, 160)} height={16} />
         </div>
@@ -365,19 +367,19 @@ const ResultPlaceholder: FC<IResultPlaceholderProps> = (props) => {
       </div>
     </div>}
 
-    {props.category === 'team' && <div className="nkw-navh-smr-team nkw-navh-smr-team--skeleton">
+    {props.category === 'team' && <div className="nk-navh-smr-team nk-navh-smr-team--skeleton">
       <Skeleton width={64} height={64} />
 
-      <div className="nkw-navh-smr-team-article">
+      <div className="nk-navh-smr-team-article">
         <Skeleton width={Math.max(120 * randomIndex, 80)} height={22} />
 
-        {/* <div className="nkw-navh-smr-user-details">
+        {/* <div className="nk-navh-smr-user-details">
 
       </div> */}
       </div>
     </div>}
 
-    {props.category === 'user' && <div className="nkw-navh-smr-user nkw-navh-smr-user--skeleton">
+    {props.category === 'user' && <div className="nk-navh-smr-user nk-navh-smr-user--skeleton">
       <Skeleton width={64} height={64} />
 
       <Skeleton width={220} height={16} />

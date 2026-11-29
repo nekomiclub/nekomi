@@ -10,6 +10,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@nekomi/ui'],
+  allowedDevOrigins: ['127.0.0.1', '192.168.0.*'],
   images: {
     unoptimized: true,
     remotePatterns: [{

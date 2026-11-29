@@ -67,6 +67,7 @@ const HomeHeadlinerSection: FC<IProps> = (props) => {
 
 
 
+  // Handle auto slide change
   useEffect(() => {
     const timeout = setTimeout(() => {
       setFeedIndex(state(feedIndex) + 1);
@@ -99,7 +100,7 @@ const HomeHeadlinerSection: FC<IProps> = (props) => {
           {/* Main */}
           <div className="nk-hr-content-main">
             {/* Logo */}
-            {hero.logo && <StyledImage src={hero.logo} width="256px" height="210px" className="nk-hr-content_logo" hideFallback />}
+            {hero.logo && <img src={hero.logo} width="256px" height="210px" className="nk-hr-content_logo" />}
 
             {/* Article */}
             <article className="nk-hr-article">
@@ -124,11 +125,11 @@ const HomeHeadlinerSection: FC<IProps> = (props) => {
 
               {/* Actions */}
               <div className="nk-hr-article-actions">
-                <Link href={Routes.anime.path({ query: hero.slug })}>
-                  <StyledButton as="div" size="md" color="primary" label={`Дивитись`} className="nk-hr-article-actions_play" iconLeading={<MaterialPlayArrow />} />
+                <Link href={Routes.anime.path({ query: hero.slug })} className="nk-hr-article-actions_play-wrapper">
+                  <StyledButton as="div" size="md" color="primary" label={`Дивитись`} className="nk-hr-article-actions_action nk-hr-article-actions_play" iconLeading={<MaterialPlayArrow />} />
                 </Link>
 
-                <EditListsAnimeFeature animeId={hero.id} className="nk-hr-article-actions_lists" triggerSize="md" />
+                <EditListsAnimeFeature animeId={hero.id} className="nk-hr-article-actions_action nk-hr-article-actions_lists" triggerSize="md" />
               </div>
             </article>
           </div>

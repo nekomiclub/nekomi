@@ -60,20 +60,20 @@ const NavigationWidget: FC<IProps> = (props) => {
   return <>
     <NavigationSearchModal modalId={searchModalId} />
 
-    <header className={cn(`nkw-navh`, state(isScrolled) && 'nkw-navh--scrolled')}>
-      <div className={cn(`nkw-navh-content`, state(isScrolled) && 'nkw-navh-content--scrolled')}>
-        <Link href={'/'} className="nkw-navh_logo">
+    <header className={cn(`nk-navh`, state(isScrolled) && 'nk-navh--scrolled')}>
+      <div className={cn(`nk-wrapper nk-navh-content`, state(isScrolled) && 'nk-navh-content--scrolled')}>
+        <Link href={'/'} className="nk-navh_logo">
           <IcoNekomiLogoWhite width={32} height={32} />
         </Link>
 
         {/* Searchbar */}
-        <ModalButton popupId={searchModalId} className="nkw-navh-search nku-squish">
+        <ModalButton popupId={searchModalId} className="nk-navh-search nku-squish">
           <MaterialSearch size={20} color="var(--colors-text-muted)" />
 
-          <TextSM text={`Пошук ...`} className="nkw-navh-search_title" />
+          <TextSM text={`Пошук ...`} className="nk-navh-search_title" />
         </ModalButton>
 
-        <div className="nkw-navh-user">
+        <div className="nk-navh-user">
           {/* Easter egg */}
           <NavigationEasterEggFeature />
 
@@ -131,9 +131,9 @@ const HeaderUserAuthorized: FC = () => {
 
     <StyledMenu>
       <Link href={Routes.user.path({ username: user.username })}>
-        <StyledButton as="div" size="sm" color="default" className="nkw-navh-menu_item nkw-navh-menu-profile">
-          <img src={user.avatar} alt="..." className="nkw-navh-menu-profile_avatar" />
-          <div className="nkw-navh-menu-profile_backdrop"></div>
+        <StyledButton as="div" size="sm" color="default" className="nk-navh-menu_item nk-navh-menu-profile">
+          <img src={user.avatar} alt="..." className="nk-navh-menu-profile_avatar" />
+          <div className="nk-navh-menu-profile_backdrop"></div>
 
           <MaterialAccountCircle size={14} color="var(--colors-text)" />
           <TextSM text={`Профіль`} bold />
@@ -141,13 +141,13 @@ const HeaderUserAuthorized: FC = () => {
       </Link>
 
       <Link href={Routes.user.path({ username: user.username })}>
-        <StyledButton as="div" size="sm" color="default" label={'Списки'} iconLeading={<MaterialCollectionsBookmark />} className="nkw-navh-menu_item" />
+        <StyledButton as="div" size="sm" color="default" label={'Списки'} iconLeading={<MaterialCollectionsBookmark />} className="nk-navh-menu_item" />
       </Link>
       <Link href={Routes.user_settings.path({ username: user.username })}>
-        <StyledButton as="div" size="sm" color="default" label={'Налаштування'} iconLeading={<MaterialSettings />} className="nkw-navh-menu_item" />
+        <StyledButton as="div" size="sm" color="default" label={'Налаштування'} iconLeading={<MaterialSettings />} className="nk-navh-menu_item" />
       </Link>
 
-      <StyledButton size="sm" color="default" label={'Вийти'} iconLeading={<MaterialLogout />} className="nkw-navh-menu_item nkw-navh-menu_logout" onClick={logout} />
+      <StyledButton size="sm" color="default" label={'Вийти'} iconLeading={<MaterialLogout />} className="nk-navh-menu_item nk-navh-menu_logout" onClick={logout} />
     </StyledMenu>
   </StyledMenuRoot>;
 };
@@ -190,5 +190,8 @@ const HeaderUserUnauthorized: FC = () => {
 
 
 
-  return !user.id && <StyledButton size="sm" color="primary" label="Увійти" iconTrailing={<MaterialLogin />} onClick={signin} />;
+  return !user.id && <>
+    <StyledButton size="sm" color="primary" label="Увійти" iconTrailing={<MaterialLogin />} onClick={signin} className="nk-navh-user_signin--desktop" />
+    <StyledButton size="sm" color="primary" icon iconLeading={<MaterialLogin />} onClick={signin} className="nk-navh-user_signin--mobile" />
+  </>;
 };

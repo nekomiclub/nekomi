@@ -89,7 +89,8 @@ const remainMask = [
   'PlayArrow',
   'Info',
   'KeyboardArrowDown',
-  'MimoDisconnect'
+  'MimoDisconnect',
+  'BookmarkAdd'
 ]
 
 

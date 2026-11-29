@@ -1,3 +1,5 @@
+@use "sass:map";
+
 @use "./tokens.scss" as *;
 @use "./variables-old.scss" as *;
 
@@ -37,65 +39,46 @@ span:has(> .react-loading-skeleton) {
   line-height: 1;
 }
 
-// StyledText
-.sui-text {
-  color: inherit;
-  font-size: inherit;
-  font-family: inherit;
-  font-weight: inherit;
-  transition: 0.1s ease-in-out;
-  line-height: 1.4em;
-  overflow-wrap: anywhere;
-  position: relative;
-  width: fit-content;
-  color: $color-text;
-
-  // Fix IOS clip subpixel
-  -webkit-font-smoothing: antialiased;
-
-  &--heading {
-    font-size: 1.5rem;
-  }
-
-  &--h2 {
-    font-size: 1.25rem;
-  }
-
-  &--h3 {
-    font-size: 1.125rem;
-  }
-
-  &--m {
-    font-size: 1rem;
-  }
-
-  &--s {
-    font-size: 0.875rem;
-  }
-
-  &--xs {
-    font-size: 0.75rem;
-  }
-
-  &--clamp {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-
 $nkb-text-sizes: (
-  4xl: 2.5rem,
-  3xl: 2rem,
-  2xl: 1.5rem,
-  xl: 1.25rem,
-  lg: 1.125rem,
-  md: 1rem,
-  sm: 0.875rem,
-  xs: 0.75rem
+  4xl: (
+    min: 1.5rem,
+    max: 2.5rem
+  ),
+  3xl: (
+    min: 1.25rem,
+    max: 2rem
+  ),
+  2xl: (
+    min: 1.125rem,
+    max: 1.5rem
+  ),
+  xl: (
+    min: 1rem,
+    max: 1.25rem
+  ),
+  lg: (
+    min: 1rem,
+    max: 1.125rem
+  ),
+  md: (
+    min: 0.9375rem,
+    max: 1rem
+  ),
+  sm: (
+    min: 0.8125rem,
+    max: 0.875rem
+  ),
+  xs: (
+    min: 0.6875rem,
+    max: 0.75rem
+  )
 );
+
+@function fluid($min, $max, $min-vw: $break-xsm, $max-vw: $break-3xl) {
+  $slope: calc(($max - $min) / ($max-vw - $min-vw));
+  $intercept: calc($min - $slope * $min-vw);
+  @return clamp(#{$min}, #{$intercept} + #{$slope * 100vw}, #{$max});
+}
 
 .nkb-text {
   position: relative;
@@ -115,9 +98,9 @@ $nkb-text-sizes: (
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  @each $name, $size in $nkb-text-sizes {
+  @each $name, $range in $nkb-text-sizes {
     &--#{$name} {
-      font-size: $size;
+      font-size: fluid(map.get($range, min), map.get($range, max));
     }
   }
 
@@ -690,6 +673,10 @@ $nkb-text-sizes: (
   &-actions {
     display: flex;
     gap: $spacings-spacing-050;
+
+    @media only screen and (max-width: $break-sm) {
+      display: none;
+    }
   }
 
   &_action {

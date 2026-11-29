@@ -6,7 +6,7 @@ import './main.scss'
 
 import React from 'react';
 import type { Preview } from '@storybook/nextjs-vite'
-import { UIStoreContext } from '@nekomi/ui/shared/types/ui-store-context.ts'
+import { UIStoreContext } from '@nekomi/ui/shared/types/ui-store-context.js'
 
 
 

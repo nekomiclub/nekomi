@@ -16,6 +16,7 @@ import Skeleton from 'react-loading-skeleton';
 
 import conf from '~/conf';
 import Routes from '~/routes';
+import { IcoHikka, IcoIMDB, IcoMyAnimeList } from '~/shared/components/Icons';
 import Tooltip from '~/shared/components/Tooltip';
 import API from '~/shared/lib/api';
 import { TAnimeSchedule } from '~/shared/lib/api/api-types';
@@ -102,6 +103,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
 
   const posterUrl = anime.posters?.find(el => el.is_hero)?.original ?? anime.poster;
   const nextEpisodeSchedule = getNextEpisode(anime.schedule);
+  const hasSources = hasItems(anime.player?.dubbed) || hasItems(anime.player?.subbed);
 
   const scoreFormatted = new Intl.NumberFormat('en', {
     notation: 'compact',
@@ -117,7 +119,7 @@ export default async function AnimePageRSC(props: PageParamsType) {
         <div className="nk-a-movie-poster">
           <StyledImage src={posterUrl} width={'100%'} height={'auto'} className="nk-a-movie-poster_image" borderRadius={`var(--radius-radius-025)`} />
 
-          <EditListsAnimeFeature animeId={anime.id} className="nk-hr-article-actions_lists" triggerSize="md" />
+          <EditListsAnimeFeature animeId={anime.id} className="nk-a-movie-poster_lists" triggerSize="md" />
         </div>
 
         <div className="nk-a-movie-container">
@@ -143,9 +145,32 @@ export default async function AnimePageRSC(props: PageParamsType) {
           <hr className="nk-a-movie_divider" />
 
           {/* Watch */}
-          {anime.player && <Link href={'#player'} className="nk-a-movie_watch">
-            <StyledButton size="md" color="primary" label={`ДИВИТИСЬ`} iconLeading={<MaterialPlayArrow />} />
-          </Link>}
+          <div className="nk-a-movie-links">
+            {hasSources && <>
+              <Link href={'#player'} className="nk-a-movie-links_watch">
+                <StyledButton size="md" color="primary" label={`ДИВИТИСЬ`} iconLeading={<MaterialPlayArrow />} />
+              </Link>
+
+              <hr className="nk-a-movie-links_divider" />
+            </>}
+
+            {(anime.mal_id || anime.hikka_slug || anime.imdb_id) && <div className="nk-a-movie-links-3rds">
+              {/* Hikka */}
+              {anime.hikka_slug && <Link href={`https://hikka.io/anime/${anime.hikka_slug}`} target="_blank">
+                <StyledButton as="div" size="md" color="default" icon iconLeading={<IcoHikka width={22} height={22} />} />
+              </Link>}
+
+              {/* MAL */}
+              {anime.mal_id && <Link href={`https://myanimelist.net/anime/${anime.mal_id}`} target="_blank">
+                <StyledButton as="div" size="md" color="default" icon iconLeading={<IcoMyAnimeList width={22} height={22} />} />
+              </Link>}
+
+              {/* IMDB */}
+              {anime.imdb_id && <Link href={`https://www.imdb.com/title/${anime.imdb_id}`} target="_blank">
+                <StyledButton as="div" size="md" color="default" icon iconLeading={<IcoIMDB width={22} height={22} />} />
+              </Link>}
+            </div>}
+          </div>
 
           <hr className="nk-a-movie_divider" />
 
@@ -241,14 +266,14 @@ export default async function AnimePageRSC(props: PageParamsType) {
     </section>}
 
     {/* Player */}
-    {(hasItems(anime.player?.dubbed) || hasItems(anime.player?.subbed)) ? <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
+    {anime.player && hasSources ? <Suspense fallback={<Skeleton width={'100%'} height={'60vh'} />}>
       <AnimePlayer player={anime.player} player_teams={anime.player_teams ?? []} episodes={anime.episodes_meta ?? []} episodes_total={anime.episodes_total} anime_id={anime.id} />
     </Suspense> : <section className="nk-wrapper nk-a-pna">
       <div className="nk-a-pna-container">
         <MaterialMimoDisconnect size={60} fill="var(--colors-text)" />
 
         <TextXL text={`ПЛЕЄР НЕДОСТУПНИЙ`} bold fontFamily="cormorant" />
-        <TextSM text={`Цей тайтл не має доступних джерел перегляду.`} color="var(--colors-text-secondary)" />
+        <TextSM text={`Цей тайтл не має доступних джерел для перегляду.`} color="var(--colors-text-secondary)" />
       </div>
     </section>}
 

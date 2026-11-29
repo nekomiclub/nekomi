@@ -1,6 +1,7 @@
 'use client';
 
 import { FC, ReactNode, useId, useMemo } from 'react';
+import MaterialBookmarkAdd from '@nekomi/icons/MaterialBookmarkAdd.js';
 
 import { useUIStore } from '#ui/shared/hooks/useUIStore.js';
 import { StyledButton, StyledButtonSizeType } from '#ui/shared/ui/StyledButton';
@@ -36,11 +37,11 @@ const EditListsAnimeFeature: FC<IEditListsAnimeFeatureProps> = (props) => {
 
   const listedInLib = useMemo(() => {
     return store.user_lists.find(el => el.anime_ids.includes(props.animeId));
-  }, [store.user_lists]);
+  }, [props.animeId, store.user_lists]);
 
   const listedInLibs = useMemo(() => {
     return store.user_lists.filter(el => el.anime_ids.includes(props.animeId));
-  }, [store.user_lists]);
+  }, [props.animeId, store.user_lists]);
 
 
 
@@ -49,14 +50,14 @@ const EditListsAnimeFeature: FC<IEditListsAnimeFeatureProps> = (props) => {
       <StyledButton
         as="div"
         size={props.triggerSize ?? 'sm'}
-        color={listedInLib ? 'primary' : 'secondary'}
+        color={listedInLib ? 'secondary' : 'default'}
         label={listedInLib
           ? `${listedInLib.name.toUpperCase()}${listedInLibs.length > 1
             ? ` +${listedInLibs.length - 1}`
             : ''}`
           : 'ДОДАТИ В СПИСОК'}
         className={cn(`nkf-el-trigger_button`)}
-        iconLeading={listedInLib ? listedInLib.icon : ''} />
+        iconLeading={listedInLib ? listedInLib.icon : <MaterialBookmarkAdd />} />
     </StyledMenuTrigger>
 
     <StyledMenu className="nkf-el-menu" sideOffset={props.sideOffset ?? 8}>
