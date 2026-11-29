@@ -257,7 +257,7 @@ const RenderResults: FC<IRenderResultsProps> = (props) => {
 
 
 const AnimeResultItem: FC<TAnimeSearchResult> = (props) => {
-  const episodesTitle = DTS.getEpisodesTitle(props) ?? '—';
+  const episodesTitle = DTS.getEpisodesTitle(props);
 
   return <Link href={Routes.anime.path({ query: props.slug })} className="nk-navh-smr-anime">
     <StyledImage src={props.poster} width={62} height={82} borderRadius={`var(--radius-radius-025)`} />
@@ -278,8 +278,8 @@ const AnimeResultItem: FC<TAnimeSearchResult> = (props) => {
         </>}
 
         {/* Episodes */}
-        {episodesTitle !== 'Фільм' && <>
-          <TextXS text={`•`} color="var(--colors-text-muted)" />
+        {episodesTitle && episodesTitle !== 'Фільм' && <>
+          {props.score > 0 && <TextXS text={`•`} color="var(--colors-text-muted)" />}
 
           <div className="nk-navh-smr-anime-detail">
             <MaterialAcute size={12} fill="var(--colors-text-secondary)" />
@@ -290,13 +290,15 @@ const AnimeResultItem: FC<TAnimeSearchResult> = (props) => {
 
         {/* Type */}
         {props.type?.name && <>
-          <TextXS text={`•`} color="var(--colors-text-muted)" />
+          {episodesTitle && <TextXS text={`•`} color="var(--colors-text-muted)" />}
+
           <TextXS text={props.type.name} color="var(--colors-text-secondary)" />
         </>}
 
         {/* Year */}
         {props.year && <>
-          <TextXS text={`•`} color="var(--colors-text-muted)" />
+          {props.type?.name && <TextXS text={`•`} color="var(--colors-text-muted)" />}
+
           <TextXS text={props.year} color="var(--colors-text-secondary)" />
         </>}
       </div>

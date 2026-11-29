@@ -4,7 +4,6 @@
 @import "./normalize.css" layer(normalize);
 
 // Packages
-@import "@fullkekw/fkw-menu/css" layer(pckg);
 @import "neko-popup/css" layer(pckg);
 @import "react-loading-skeleton/dist/skeleton.css" layer(pckg);
 
@@ -12,7 +11,6 @@
 @import "./token-variables.scss" layer(base);
 @import "../base.scss" layer(base);
 @import "../ui.scss" layer(base);
-@import "../components/styled-ui.scss" layer(base);
 @import "../components/common-ui.scss" layer(base);
 
 // Utilities (global classes, e.g: .wrapper)

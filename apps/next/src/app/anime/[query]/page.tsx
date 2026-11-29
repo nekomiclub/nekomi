@@ -10,6 +10,7 @@ import { Heading } from '@nekomi/ui/shared/ui/Heading';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text3XL, TextMD, TextSM, TextXL } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 import { AnimeItemSliderWidget } from '@nekomi/ui/widgets/AnimeItemSlider';
 import Link from 'next/link';
 import Skeleton from 'react-loading-skeleton';
@@ -17,7 +18,6 @@ import Skeleton from 'react-loading-skeleton';
 import conf from '~/conf';
 import Routes from '~/routes';
 import { IcoHikka, IcoIMDB, IcoMyAnimeList } from '~/shared/components/Icons';
-import Tooltip from '~/shared/components/Tooltip';
 import API from '~/shared/lib/api';
 import { TAnimeSchedule } from '~/shared/lib/api/api-types';
 import { AnimeRatingEnum } from '~/shared/lib/api/routes/@generated.schema';
@@ -25,7 +25,7 @@ import DTS from '~/shared/lib/DTS';
 import siteMetadata from '~/shared/lib/site-metadata';
 import { IAnimePageParams, IRSCProps } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import { filterStrings, hasItems, joinStrings, wordDeclination } from '~/shared/utilities/utilities';
+import { filterStrings, hasItems, joinStrings, stripMarkdown, wordDeclination } from '~/shared/utilities/utilities';
 
 import AnimePlayer from './_ui/AnimePlayer';
 import { AnimeDescriptionSection, AnimeOverviewItem, AnimeScreenshotSection } from './_ui/AnimeUI';
@@ -63,7 +63,7 @@ export async function generateMetadata(props: PageParamsType): Promise<Metadata>
   const anime = animeRes.response.data.anime;
 
   const title = joinStrings(anime.title_ua ?? anime.title_en ?? anime.title_ja ?? 'unnamed', anime.year && anime.year > 0 && `(${anime.year})`);
-  const description = anime.synopsis_ua ?? anime.synopsis_en ?? 'Опис відсутній';
+  const description = stripMarkdown(anime.synopsis_ua ?? anime.synopsis_en ?? 'Опис відсутній');
 
   return siteMetadata({
     title,
@@ -74,7 +74,7 @@ export async function generateMetadata(props: PageParamsType): Promise<Metadata>
       description,
       type: 'video.tv_show',
       images: anime.poster,
-      url: Routes.anime.path({ query }),
+      url: `https://${conf.domain}${Routes.anime.path({ query })}`,
       locale: 'uk_UA',
       siteName: conf.domain.split('.')[0],
     }
@@ -191,9 +191,9 @@ export default async function AnimePageRSC(props: PageParamsType) {
 
               {/* Rating */}
               {anime.rating && <AnimeOverviewItem glyph="齢" label="РЕЙТИНГ">
-                <Tooltip content={anime.rating.description}>
+                <StyledTooltip content={anime.rating.description}>
                   <TextMD text={anime.rating.name} bold className="nk-a-movie-overview_hint" color={([AnimeRatingEnum.enum.rx, AnimeRatingEnum.enum.r_plus] as string[]).includes(anime.rating.slug) ? 'var(--colors-brand-500)' : 'var(--nkb-ao-fg-color)'} />
-                </Tooltip>
+                </StyledTooltip>
               </AnimeOverviewItem>}
             </div>
 
@@ -212,9 +212,9 @@ export default async function AnimePageRSC(props: PageParamsType) {
                   {anime.genres.map((el, i) => {
                     const shouldAppendComa = anime.genres.length - 1 > i;
 
-                    return <Tooltip content={el.description} key={`nk-a-genre--${i}`}>
+                    return <StyledTooltip content={el.description} key={`nk-a-genre--${i}`}>
                       <TextMD text={filterStrings(el.name.toUpperCase(), shouldAppendComa && ',').join('')} bold className="nk-a-movie-overview_hint" color="var(--nkb-ao-fg-color)" />
-                    </Tooltip>;
+                    </StyledTooltip>;
                   })}
                 </div>
               </AnimeOverviewItem>

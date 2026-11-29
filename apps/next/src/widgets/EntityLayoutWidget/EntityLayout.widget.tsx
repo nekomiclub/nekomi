@@ -11,6 +11,7 @@ import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledImage } from '@nekomi/ui/shared/ui/StyledImage';
 import { Text2XL, TextMD, TextXL } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -21,7 +22,6 @@ import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 
 import { ReportButton } from '../../shared/components/Report';
-import Tooltip from '../../shared/components/Tooltip';
 import { ROLE_PERMISSION_ENUM, TTeam, TUserMinified } from '../../shared/lib/api/api-types';
 import { copyToClipboard } from '../../shared/lib/csr-lib';
 import userSlice from '../../shared/store/reducers/userSlice';
@@ -119,29 +119,29 @@ const EntityLayout: FC<IProps> = ({ type, dubber, user }) => {
 
         <div className="flex items-center gap-[4px]">
           {/* Settings */}
-          {(type === 'dubber_profile' || type === 'user_profile') && showSettings && <Tooltip content="Налаштування">
+          {(type === 'dubber_profile' || type === 'user_profile') && showSettings && <StyledTooltip content="Налаштування">
             <Link href={settingsUrl}>
               <StyledButton size="md" color="default" className="nk-el-action">
                 <MaterialSettings size={24} className="nk-el-action_icon" />
               </StyledButton>
             </Link>
-          </Tooltip>}
+          </StyledTooltip>}
 
           {/* Copy link */}
-          {(type === 'dubber_profile' || type === 'user_profile' || type === 'user_lib') && <Tooltip content={isLinkCopied ? 'Посилання скопійовано!' : 'Скопіювати посилання'}>
+          {(type === 'dubber_profile' || type === 'user_profile' || type === 'user_lib') && <StyledTooltip content={isLinkCopied ? 'Посилання скопійовано!' : 'Скопіювати посилання'}>
             <StyledButton size="md" color="default" className={cn(`nk-el-action`, isLinkCopied && 'nk-el-action--succeed')} disabled={isLinkCopied} onClick={copyLink}>
               <MaterialLink size={24} className="nk-el-action_icon" />
             </StyledButton>
-          </Tooltip>}
+          </StyledTooltip>}
 
           {/* Back to profile */}
-          {(type === 'dubber_settings' || type === 'user_settings' || type === 'user_lib') && <Tooltip content="В профіль">
+          {(type === 'dubber_settings' || type === 'user_settings' || type === 'user_lib') && <StyledTooltip content="В профіль">
             <Link href={profileUrl}>
               <StyledButton size="md" color="default" className="nk-el-action">
                 <MaterialAccountBox size={24} className="nk-el-action_icon" />
               </StyledButton>
             </Link>
-          </Tooltip>}
+          </StyledTooltip>}
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 import { NextPage } from 'next';
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 
-import Tooltip from '~/shared/components/Tooltip';
 import { cn } from '~/shared/utilities/classnames';
 
 
@@ -145,7 +145,7 @@ export const UIField: NextPage<UIFieldProps> = ({ state, stateSetter, className,
 
 
   return <>
-    {fieldType === 'input' && <Tooltip content={status === 'changes_pending' ? `Значення змінено з: ${initialValue}` : ''} className="w-full">
+    {fieldType === 'input' && <StyledTooltip content={status === 'changes_pending' ? `Значення змінено з: ${initialValue}` : ''} className="w-full">
       <input
         className={cn(
           'ui-input',
@@ -165,9 +165,9 @@ export const UIField: NextPage<UIFieldProps> = ({ state, stateSetter, className,
       />
 
       {symbolsLimited !== undefined && <p className={cn('duration-200 absolute right-[8px] top-[50%] translate-y-[-50%] text-[12px]', value?.length > symbolsLimited ? 'text-info-error' : 'text-grey-new')} ref={symbolsLimitedRef}>{value?.length} / {symbolsLimited}</p>}
-    </Tooltip>}
+    </StyledTooltip>}
 
-    {fieldType === 'textarea' && <Tooltip content={status === 'changes_pending' ? `Значення змінено з: ${initialValue}` : ''} className={cn('flex flex-col gap-[4px] items-end', parentClassName)}>
+    {fieldType === 'textarea' && <StyledTooltip content={status === 'changes_pending' ? `Значення змінено з: ${initialValue}` : ''} className={cn('flex flex-col gap-[4px] items-end', parentClassName)}>
       <textarea
         className={cn(
           'ui-input',
@@ -185,6 +185,6 @@ export const UIField: NextPage<UIFieldProps> = ({ state, stateSetter, className,
         {...props}
       />
       {symbolsLimited !== undefined && <p className={cn('duration-200 text-[12px]', value?.length > symbolsLimited ? 'text-info-error' : 'text-grey-new')}>{value?.length} / {symbolsLimited}</p>}
-    </Tooltip>}
+    </StyledTooltip>}
   </>;
 };

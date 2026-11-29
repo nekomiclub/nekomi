@@ -4,9 +4,9 @@ import { FC } from 'react';
 import MaterialClockLoader40 from '@nekomi/icons/MaterialClockLoader40.js';
 import MaterialUpdate from '@nekomi/icons/MaterialUpdate.js';
 import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 
 import { IcoSocialInstagram, IcoSocialTelegram, IcoSocialTiktok, IcoSocialYoutube, IcoSupportByMeACoffee, IcoSupportDiaka, IcoSupportMonobank, IcoSupportPatreon } from '~/shared/components/Icons';
-import Tooltip from '~/shared/components/Tooltip';
 import { UIField, UIFieldState } from '~/shared/components/UI/Input';
 import { TTeam } from '~/shared/lib/api/api-types';
 import { cn } from '~/shared/utilities/classnames';
@@ -76,7 +76,7 @@ export const TSettingLink: FC<ITSettingsLinkProps> = (props) => {
 export const TSettingsControls: FC<ITSettingsControlsProps> = (props) => {
   const isDisabled = props.isSaving || !props.isSomethingChanged;
 
-  return <Tooltip content={!props.isSomethingChanged ? 'Відсутні зміни' : props.isSaving ? 'Зберігаємо..' : ''} className="flex gap-[8px] max-md:w-full">
+  return <StyledTooltip content={!props.isSomethingChanged ? 'Відсутні зміни' : props.isSaving ? 'Зберігаємо..' : ''} className="flex gap-[8px] max-md:w-full">
     <button className={cn('p-[8px] border border-dark-light duration-200 rounded-[4px] hover:bg-dark-light focus-visible:bg-dark-light max-md:w-full', isDisabled && 'cursor-not-allowed')} disabled={isDisabled} onClick={props.resetChanges}>
       <p className={cn(' duration-200 whitespace-nowrap', !isDisabled ? 'text-white' : 'text-grey-new')}>Відхилити</p>
     </button>
@@ -92,7 +92,7 @@ export const TSettingsControls: FC<ITSettingsControlsProps> = (props) => {
         {!props.isSaving && 'Зберегти зміни'}
       </p>
     </button>
-  </Tooltip>;
+  </StyledTooltip>;
 };
 
 

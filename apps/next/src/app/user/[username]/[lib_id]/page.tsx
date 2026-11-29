@@ -3,10 +3,10 @@ import MaterialExtensionOff from '@nekomi/icons/MaterialExtensionOff.js';
 import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
 import { AnimeItem } from '@nekomi/ui/features/AnimeItem';
 import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 import { notFound } from 'next/navigation';
 
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
-import Tooltip from '~/shared/components/Tooltip';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUserLib } from '~/shared/lib/cached-api';
 import DTS from '~/shared/lib/DTS';
@@ -69,9 +69,9 @@ export default async function ULibPageRSC(props: PagePropsType) {
     <div className="wrapper pt-[24px] gap-[24px]">
       {/* Title */}
       <div className="flex items-center gap-[16px]">
-        {is_owner && !lib.is_public && <Tooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
+        {is_owner && !lib.is_public && <StyledTooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
           <MaterialVisibilityLock size={20} color="#555" />
-        </Tooltip>}
+        </StyledTooltip>}
 
         <div className="flex items-center gap-[8px]">
           <Text2XL tag="h2" text={UserListNameMap[lib.type]} bold className="flex-shrink-0 whitespace-nowrap" />

@@ -3,10 +3,10 @@ import './styles.scss';
 import { Metadata } from 'next';
 import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 import { TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
-import Tooltip from '~/shared/components/Tooltip';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUser } from '~/shared/lib/cached-api';
 import siteMetadata from '~/shared/lib/site-metadata';
@@ -104,9 +104,9 @@ export default async function UserPageRSC(props: IRSCProps<IUserPageProps>) {
       <div className="flex items-center gap-[8px]">
         <MaterialCalendarMonth size={16} color="#555555" />
 
-        <Tooltip content={`Акаунт зареєстровано: ${timestampToDayMonth(getUTC(user.created_at).timestamp)}`}>
+        <StyledTooltip content={`Акаунт зареєстровано: ${timestampToDayMonth(getUTC(user.created_at).timestamp)}`}>
           <TextMD text={`${daysOnNekomi} ${wordDeclination(daysOnNekomi, ['день', 'дні', 'днів'])} на nekomi!`} className="text-[12px]" color="var(--colors-text-muted)" />
-        </Tooltip>
+        </StyledTooltip>
       </div>
     </div>
   </>;

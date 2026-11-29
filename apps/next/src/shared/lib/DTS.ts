@@ -100,6 +100,7 @@ function getEpisodesTitle(input: TAnime | TAnimeMinified | TAnimeSearchResult) {
   if (input.type?.slug === 'movie') return 'Фільм';
   if ('status' in input && input.status?.slug === 'announced') return undefined;
   if (typeof input.episodes_released === 'number' && input.episodes_released === input.episodes_total) return `${input.episodes_total} ${episodesDeclination(input.episodes_total)}`;
+  if (!input.episodes_released && !input.episodes_total) return undefined;
 
   return joinStrings(input.episodes_released ?? '—', `/ ${input.episodes_total ?? '?'}`, 'серій');
 }

@@ -69,13 +69,13 @@ const HomeScheduleSection: FC<IProps> = (props) => {
         <Heading glyph="予" title="РОЗКЛАД ВИХОДУ СЕРІЙ" size="sm" className="nk-h-schedule_heading" />
 
         <div className="nk-h-schedule-tabs">
-          <DayTab index={0} label="ПН"{...{ selectedDayIndex }} />
-          <DayTab index={1} label="ВТ"{...{ selectedDayIndex }} />
-          <DayTab index={2} label="СР"{...{ selectedDayIndex }} />
-          <DayTab index={3} label="ЧТ"{...{ selectedDayIndex }} />
-          <DayTab index={4} label="ПТ"{...{ selectedDayIndex }} />
-          <DayTab index={5} label="СБ"{...{ selectedDayIndex }} />
-          <DayTab index={6} label="НД"{...{ selectedDayIndex }} />
+          <DayTab index={1} label="ПН"{...{ selectedDayIndex }} />
+          <DayTab index={2} label="ВТ"{...{ selectedDayIndex }} />
+          <DayTab index={3} label="СР"{...{ selectedDayIndex }} />
+          <DayTab index={4} label="ЧТ"{...{ selectedDayIndex }} />
+          <DayTab index={5} label="ПТ"{...{ selectedDayIndex }} />
+          <DayTab index={6} label="СБ"{...{ selectedDayIndex }} />
+          <DayTab index={0} label="НД"{...{ selectedDayIndex }} />
         </div>
       </div>
 

@@ -6,10 +6,10 @@ import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
 import { StyledIcon } from '@nekomi/ui/shared/ui/StyledIcon';
 import { Text3XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 import Link from 'next/link';
 
 import Routes from '~/routes';
-import Tooltip from '~/shared/components/Tooltip';
 import { useAppSelector } from '~/shared/hooks/redux';
 import { TTeam, TTeamMemberExtended, TUserLib, TUserMinified } from '~/shared/lib/api/api-types';
 import { UserListIconMap, UserListNameMap } from '~/shared/types/constants';
@@ -78,9 +78,9 @@ export const UserLibItem: FC<IUserLibItemProps> = (props) => {
       {icon !== 'Favorite' && <StyledIcon icon={icon} size={80} color="#fff" />}
 
       <div className="flex items-center gap-[16px]">
-        {isOwner && !isPublic && <Tooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
+        {isOwner && !isPublic && <StyledTooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
           <MaterialVisibilityLock size={20} color="#555" />
-        </Tooltip>}
+        </StyledTooltip>}
 
         <div className="flex items-center gap-[8px]">
           <TextMD text={title} bold />

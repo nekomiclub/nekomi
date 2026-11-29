@@ -11,14 +11,14 @@ import MaterialStat0 from '@nekomi/icons/MaterialStat0.js';
 import { EmitWarningNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { StyledAvatar } from '@nekomi/ui/shared/ui/StyledAvatar';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { IStyledSelectOption, IStyledSelectOptionContentProps, StyledSelect } from '@nekomi/ui/shared/ui/StyledSelect';
 import { TextMD, TextSM } from '@nekomi/ui/shared/ui/StyledText';
 
-import StyledSelect, { IStyledSelectOption, IStyledSelectOptionContentProps } from '~/shared/components/styled/StyledSelect';
 import { AnimeVODProviderList, TAnimeEpisode, TAnimePlayer, TAnimePlayerTeam, TAnimePlayerVOD, TAnimeVODProvider, TTeamMinified } from '~/shared/lib/api/api-types';
 import { AnimePlayerDataSchema } from '~/shared/types/schemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
-import { getUTC, hasItems, isEmpty } from '~/shared/utilities/utilities';
+import { getUTC, hasItems, isEmpty, setter, setterFn, state } from '~/shared/utilities/utilities';
 
 
 
@@ -84,6 +84,8 @@ const AnimePlayer: FC<IProps> = (props) => {
   const [selectedEpisode, setSelectedEpisode] = useState<number>();
   const [selectedProvider, setSelectedProvider] = useState<TAnimeVODProvider>();
   const [vodUrl, setVodUrl] = useState<string>();
+
+  const isMobileTeamSelectExpanded = useState(false);
 
 
 
@@ -211,6 +213,8 @@ const AnimePlayer: FC<IProps> = (props) => {
 
     setVodUrl(episode[provider]);
 
+    setter(isMobileTeamSelectExpanded, false);
+
     if (!synthetic) updateLocalPlayerData({ dubber_id: team.id, episode: episode.episode, provider });
   }
 
@@ -243,12 +247,22 @@ const AnimePlayer: FC<IProps> = (props) => {
           <div className="nk-wrapper nk-ap-settings--mobile">
             <div className="nk-ap-settings--mobile-group">
               <PlayerGroupTitle icon={<MaterialMovie />} title="Плеер:" />
-              <StyledSelect options={providerOptions} slug={selectedProvider ?? ''} setSlug={selectProvider} />
+              <StyledSelect options={providerOptions} slug={selectedProvider} setSlug={s => selectProvider(s as TAnimeVODProvider)} triggerClasname="nk-ap-settings--mobile_trigger" />
             </div>
 
             <div className="nk-ap-settings--mobile-group">
               <PlayerGroupTitle icon={<MaterialAdaptiveAudioMic />} title="Команда:" />
-              <StyledSelect className="nk-ap-settings--mobile-teams" options={teamOptions} slug={selectedTeamId ?? ''} setSlug={selectTeam} triggerContent={PlayerTeamSelectTrigger} optionContent={PlayerTeamSelectOption} />
+              <StyledSelect
+                className="nk-ap-settings--mobile-teams"
+                options={teamOptions}
+                slug={selectedTeamId}
+                setSlug={s => selectTeam(s as string)}
+                triggerContent={PlayerTeamSelectTrigger}
+                optionContent={PlayerTeamSelectOption}
+
+                isOpen={state(isMobileTeamSelectExpanded)}
+                setIsOpen={setterFn(isMobileTeamSelectExpanded)}
+              />
             </div>
           </div>
         </div>
@@ -259,7 +273,7 @@ const AnimePlayer: FC<IProps> = (props) => {
             {/* Player select */}
             <div className="nk-ap-settings-provider">
               <PlayerGroupTitle icon={<MaterialMovie />} title="Плеер:" />
-              <StyledSelect options={providerOptions} slug={selectedProvider ?? ''} setSlug={selectProvider} />
+              <StyledSelect options={providerOptions} slug={selectedProvider} setSlug={s => selectProvider(s as TAnimeVODProvider)} />
             </div>
 
             {/* Divider */}
@@ -492,7 +506,7 @@ const PlayerTeamSelectTrigger: FC = () => {
     <div className="nk-ap-tst_info">
       <PlayerTeamAvatars team={team} />
 
-      <TextMD text={team.name} />
+      <TextMD text={team.name} lineClamp={1} className="nk-ap-tst_name" />
     </div>
 
     <TextSM text={team.subbed ? 'SUB' : 'DUB'} fontWeight={600} color="var(--colors-brand-500)" className="nk-ap-team-info_item nk-ap-team_subbed" />

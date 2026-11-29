@@ -4,13 +4,12 @@ import { FC } from 'react';
 import MaterialFlag from '@nekomi/icons/MaterialFlag.js';
 import { ModalButton, ModalWindow } from '@nekomi/ui/shared/ui/Modal';
 import { StyledButton } from '@nekomi/ui/shared/ui/StyledButton';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 import Link from 'next/link';
 
 import { conf } from '~/conf';
 import { IcoSocialGithub, IcoSocialTelegram } from '~/shared/components/Icons';
 import { cn } from '~/shared/utilities/classnames';
-
-import Tooltip from './Tooltip';
 
 
 
@@ -63,11 +62,11 @@ export const ReportButton: FC<IReportButtonProps> = (props) => {
 
 
   return <>
-    {props.type === 'icon' && <Tooltip content={text} className={cn(`z-[5] w-fit h-fit`, props.className)}>
+    {props.type === 'icon' && <StyledTooltip content={text} className={cn(`z-[5] w-fit h-fit`, props.className)}>
       <ModalButton popupId={REPORT_MODAL_ID}>
         <StyledButton size="md" color="default" icon as="div" iconLeading={<MaterialFlag />} className={cn('w-[40px] h-[40px] flex justify-center items-center rounded-[4px]')} />
       </ModalButton>
-    </Tooltip>}
+    </StyledTooltip>}
 
     {props.type === 'text' && <ModalButton className={cn('flex justify-center items-center gap-[8px]')} popupId={REPORT_MODAL_ID}>
       <MaterialFlag size={24} color="#555" />
