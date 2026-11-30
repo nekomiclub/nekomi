@@ -3,6 +3,7 @@
   "ui": "tui",
   "tasks": {
     "load:openapi": {
+      "cache": false,
       "env": [
         "NEXT_PUBLIC_NEKOMI_API_URL"
       ],

@@ -17,7 +17,7 @@ env:
   # Implicitly provide env variables for tests
   API_KEY_SK: ${{ secrets.API_KEY_SK }}
 
-  NEXT_PUBLIC_NEKOMI_API_URL: ${{ vars.NEXT_PUBLIC_NEKOMI_API_URL }} # Required for build
+  NEXT_PUBLIC_NEKOMI_API_URL: ${{ vars.NEXT_PUBLIC_NEKOMI_API_URL }}
 
 jobs:
   test-and-build:
