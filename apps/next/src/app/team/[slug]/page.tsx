@@ -1,30 +1,16 @@
-import '~/styles/pages/team-page.scss';
+import './styles.scss';
 
 import { Metadata } from 'next';
-import { cache } from 'react';
+import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 
-import StyledIcon from '~/shared/components/styled/StyledIcon';
-import UserLayout from '~/shared/components/UserLayout';
-import API from '~/shared/lib/api';
+import { getCachedTeam } from '~/shared/lib/cached-api';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, ITeamPageParams } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC, isEmpty, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import { TeamAboutLink, TeamMember } from './_components/TeamUI';
-
-
-
-const getCachedTeam = cache(async (query: string) => {
-  return await API.Team.getTeam({
-    params: {
-      qr: query
-    },
-    searchParams: {
-      is_extended: true
-    }
-  });
-});
 
 
 
@@ -72,7 +58,7 @@ export default async function TeamPageRSC({ params, searchParams }: IRSCProps<IT
 
 
   return <>
-    <UserLayout type="dubber_profile" dubber={team} />
+    <EntityLayout type="dubber_profile" dubber={team} />
 
     <section className="wrapper gap-[40px] pt-[24px] relative">
       {/* About */}
@@ -117,7 +103,7 @@ export default async function TeamPageRSC({ params, searchParams }: IRSCProps<IT
       </div>}
 
       <div className="flex items-center gap-[8px]">
-        <StyledIcon icon="CalendarMonth" size={16} color="#555555" />
+        <MaterialCalendarMonth size={16} color="#555555" />
 
         <p className="text-grey-new text-[12px] ">На nekomi з: {timestampToDayMonth(getUTC(team.created_at).timestamp)}</p>
       </div>

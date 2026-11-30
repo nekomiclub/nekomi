@@ -1,18 +1,20 @@
 import { Metadata } from 'next';
+import MaterialExtensionOff from '@nekomi/icons/MaterialExtensionOff.js';
+import MaterialVisibilityLock from '@nekomi/icons/MaterialVisibilityLock.js';
+import { AnimeItem } from '@nekomi/ui/features/AnimeItem';
+import { Text2XL, TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 import { notFound } from 'next/navigation';
 
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
-import AnimeItem from '~/shared/components/AnimeItem';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
-import { StyledH2, StyledH3, StyledM } from '~/shared/components/styled/StyledText';
-import Tooltip from '~/shared/components/Tooltip';
-import UserLayout from '~/shared/components/UserLayout';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUserLib } from '~/shared/lib/cached-api';
+import DTS from '~/shared/lib/DTS';
+import siteMetadata from '~/shared/lib/site-metadata';
+import { UserListNameMap } from '~/shared/types/constants';
 import { IRSCProps, IUserLibPageProps } from '~/shared/types/PagesParams';
-import { parseLibTitle } from '~/shared/utilities/data-mappers';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 
 
@@ -33,7 +35,7 @@ export async function generateMetadata(props: PagePropsType): Promise<Metadata> 
   if (!lib) return notFound(); // Throw not found if target user lib is not found
 
   return siteMetadata({
-    overwriteTitle: `${parseLibTitle(lib.type)} ― тека @${user.username} на nekomi`,
+    overwriteTitle: `${UserListNameMap[lib.type]} ― тека @${user.username} на nekomi`,
     description: `Список аніме @${user.username}`,
     robots: ['nofollow', 'noindex']
   });
@@ -62,35 +64,35 @@ export default async function ULibPageRSC(props: PagePropsType) {
 
 
   return <>
-    <UserLayout type="user_lib" user={user} />
+    <EntityLayout type="user_lib" user={user} />
 
     <div className="wrapper pt-[24px] gap-[24px]">
       {/* Title */}
       <div className="flex items-center gap-[16px]">
-        {is_owner && !lib.is_public && <Tooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
-          <StyledIcon icon="VisibilityLock" size={20} color="#555" />
-        </Tooltip>}
+        {is_owner && !lib.is_public && <StyledTooltip content="Прихована тека, вона доступна тільки вам" className="flex items-center">
+          <MaterialVisibilityLock size={20} color="#555" />
+        </StyledTooltip>}
 
         <div className="flex items-center gap-[8px]">
-          <StyledH2 text={parseLibTitle(lib.type)} bold className="text-[24px] flex-shrink-0 whitespace-nowrap" />
-          {lib.anime_ids.length !== 0 && <StyledM text={`(${lib.anime_ids.length})`} className="text-[24px] flex-shrink-0" color="text-muted" />}
+          <Text2XL tag="h2" text={UserListNameMap[lib.type]} bold className="flex-shrink-0 whitespace-nowrap" />
+          {lib.anime_ids.length !== 0 && <TextMD text={`(${lib.anime_ids.length})`} className="text-[24px] flex-shrink-0" color="var(--colors-text-muted)" />}
         </div>
 
         <div className="w-full h-[2px] bg-dark-light"></div>
       </div>
 
       {catalog.length === 0 && <div className="w-full flex justify-center items-center gap-[16px] py-[24px]">
-        <StyledIcon icon="ExtensionOff" size={64} color="#fff" />
+        <MaterialExtensionOff size={64} color="#fff" />
 
         <div className="flex flex-col gap-[8px]">
-          <StyledH3 text={`Ця тека порожня`} className="text-[24px]" bold />
-          <StyledM text={`Вона оновиться після того як сюди буде додане аніме`} color="text-muted" />
+          <Text2XL tag="h3" text={`Ця тека порожня`} bold />
+          <TextMD text={`Вона оновиться після того як сюди буде додане аніме`} color="var(--colors-text-muted)" />
         </div>
       </div>}
 
-      {catalog.length !== 0 && <div className="grid gap-[16px] grid-cols-6 max-[1470px]:grid-cols-5 max-[1250px]:grid-cols-4 max-[940px]:grid-cols-3 max-[720px]:grid-cols-2">
+      {catalog.length !== 0 && <div className="grid gap-[16px] grid-cols-7 max-[1645px]:grid-cols-6 max-[1470px]:grid-cols-5 max-[1250px]:grid-cols-4 max-[940px]:grid-cols-3 max-[720px]:grid-cols-2">
         {catalog.toReversed().map((anime, i) => {
-          return <AnimeItem className="max-[720px]:!min-w-[160px]" anime={anime} key={`userlib-${lib.id}--${i}`} libControls />;
+          return <AnimeItem {...DTS.toAnimeItem(anime)} className="max-[720px]:!min-w-[160px]" key={`userlib-${lib.id}--${i}`} />;
         })}
       </div>}
 

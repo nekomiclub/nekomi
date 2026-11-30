@@ -1,0 +1,668 @@
+// Anime page styles
+
+@use "@nekomi/ui/tokens" as *;
+@use "@nekomi/ui/variables-old" as *;
+
+// AnimePageRSC
+.nk-a {
+  &-page {
+    gap: $spacings-spacing-400;
+    padding-top: $spacings-spacing-150;
+  }
+
+  &-movie {
+    display: flex;
+    gap: $spacings-spacing-200;
+
+    @media only screen and (max-width: $break-lg) {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    &-poster {
+      max-width: 500px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-050;
+      position: sticky;
+      top: calc(var(--header-height) + #{$spacings-spacing-150});
+      height: fit-content;
+
+      @media only screen and (max-width: $break-lg) {
+        position: relative;
+        top: 0;
+        align-items: center;
+      }
+
+      &_lists {
+        width: 100%;
+      }
+    }
+
+    &-container {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-150;
+      width: 100%;
+    }
+
+    &_divider {
+      border: none;
+      background: $colors-dark-900;
+      height: 1px;
+    }
+
+    &-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacings-spacing-100;
+    }
+
+    &-titles {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-050;
+    }
+
+    &-score {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: $spacings-spacing-025;
+      flex-shrink: 0;
+
+      &-value {
+        display: flex;
+        align-items: center;
+        gap: $spacings-spacing-050;
+      }
+    }
+
+    &-links {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-100;
+
+      &_watch {
+        width: 100%;
+        max-width: 300px;
+
+        .nkb-button {
+          width: 100%;
+        }
+      }
+
+      &_divider {
+        border: none;
+        background: $colors-dark-900;
+        width: 1px;
+        height: 30px;
+
+        @media only screen and (max-width: $break-sm) {
+          display: none;
+        }
+      }
+
+      &-3rds {
+        display: flex;
+        align-items: center;
+        gap: $spacings-spacing-050;
+      }
+    }
+
+    &-overview {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      flex-wrap: wrap;
+
+      &-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: $spacings-spacing-050;
+      }
+
+      &_status {
+        --nkb-ao-fg-color: #{$colors-brand-500} !important;
+        --nkb-ao-glyph-color: #{$colors-brand-500} !important;
+        --nkb-ao-background: #{$colors-brand-500-10} !important;
+        --nkb-ao-borer-color: #{$colors-brand-500-20} !important;
+      }
+
+      &-genres {
+        border: 0 !important;
+      }
+
+      &_genres {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4em;
+      }
+
+      &_hint {
+        text-decoration: underline dashed;
+        text-underline-offset: 6px;
+
+        text-decoration-color: $colors-dark-700;
+      }
+    }
+
+    &-section {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-100;
+    }
+
+    &-adapt {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      flex-wrap: wrap;
+    }
+  }
+
+  // Player not available
+  &-pna {
+    width: 100%;
+    height: 50vh;
+
+    &-container {
+      width: 100%;
+      height: 100%;
+      border-radius: $radius-radius-025;
+      border: 1px dashed $colors-dark-700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: $spacings-spacing-100;
+    }
+  }
+}
+
+// AnimeOverviewItem
+.nk-ao {
+  --nkb-ao-fg-color: #{$colors-text};
+  --nkb-ao-glyph-color: #{$colors-dark-900};
+  --nkb-ao-background: transparent;
+  --nkb-ao-borer-color: #{$colors-dark-900};
+
+  display: flex;
+  align-items: center;
+  gap: $spacings-spacing-150;
+  padding: $spacings-spacing-100;
+  background: var(--nkb-ao-background);
+  border: 1px solid var(--nkb-ao-borer-color);
+  flex: 1;
+  min-width: 180px;
+  position: relative;
+
+  &-glyphPos {
+    &--left {
+      padding-left: 80px;
+
+      .nk-ao_glyph {
+        left: $spacings-spacing-100;
+      }
+    }
+
+    &--right {
+      .nk-ao_glyph {
+        right: $spacings-spacing-100;
+      }
+    }
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-025;
+    z-index: 2;
+  }
+
+  &_glyph {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    color: var(--nkb-ao-glyph-color);
+    position: absolute;
+    top: 18.5px;
+    line-height: 1;
+  }
+}
+
+// AnimeDescriptionSection
+.nk-ad {
+  &-locale {
+    display: flex;
+
+    &_button {
+      padding: $spacings-spacing-012 $spacings-spacing-025;
+      border-radius: 0;
+
+      &:first-child {
+        border-radius: $radius-radius-025 0 0 $radius-radius-025;
+      }
+
+      &:last-child {
+        border-radius: 0 $radius-radius-025 $radius-radius-025 0;
+      }
+    }
+  }
+
+  &-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-100;
+
+    &_truncate {
+      &:active {
+        transform: scale(1) !important;
+      }
+
+      .nkb-button_label {
+        color: $colors-text-secondary;
+      }
+
+      .nkb-button-icon_leading {
+        transition: 0.1s ease-in-out;
+
+        svg {
+          fill: $colors-text-secondary;
+        }
+      }
+
+      &--expanded {
+        .nkb-button-icon_leading {
+          rotate: 180deg;
+        }
+      }
+    }
+  }
+
+  &-synopsis {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-100;
+  }
+}
+
+// AnimeScreenshotSection
+.nk-as {
+  &_image {
+    max-width: 386px;
+    aspect-ratio: 16/9;
+  }
+}
+
+// AnimePlayer styles
+.nk-ap {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacings-spacing-150;
+
+  &-layer {
+    display: flex;
+    flex-direction: column;
+    gap: $spacings-spacing-150;
+
+    @media only screen and (max-width: $break-lg) {
+      gap: $spacings-spacing-100;
+    }
+  }
+
+  &-video {
+    aspect-ratio: 16/9;
+    background: #000;
+
+    &-layer {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-100;
+      width: 100%;
+
+      @media only screen and (max-width: $break-sm) {
+        flex-direction: column-reverse !important;
+      }
+    }
+  }
+
+  &-settings {
+    position: relative;
+    width: 412px;
+    display: block;
+    flex-shrink: 0;
+    min-height: 200px;
+
+    @media only screen and (max-width: $break-2xl) {
+      gap: $spacings-spacing-050;
+    }
+
+    &-inner {
+      position: absolute;
+      inset: 0;
+
+      padding-right: $spacings-spacing-200;
+
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-100;
+    }
+
+    @media only screen and (min-width: $break-2xl) {
+      width: 500px;
+    }
+
+    @media only screen and (max-width: $break-xl) {
+      display: none;
+    }
+
+    &--mobile {
+      display: flex;
+      gap: $spacings-spacing-075;
+      flex-direction: row;
+
+      @media only screen and (min-width: calc(#{$break-xl} + 1px)) {
+        display: none;
+      }
+
+      @media only screen and (max-width: $break-sm) {
+        flex-direction: column;
+      }
+
+      &-group {
+        display: flex;
+        flex-direction: column;
+        gap: $spacings-spacing-025;
+        width: 100%;
+      }
+
+      &_trigger {
+        height: 100%;
+
+        .nkb-button {
+          height: 100%;
+        }
+      }
+
+      &-teams {
+        .nkb-select-menu_option {
+          padding: 0;
+        }
+
+        .nkb-select-menu_option--selected {
+          background: $color-dark-medium;
+        }
+      }
+    }
+
+    &-teams {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-200;
+      overflow-y: auto;
+      height: 100%;
+
+      &::-webkit-scrollbar {
+        width: 1px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      @media only screen and (max-width: $break-2xl) {
+        gap: inherit;
+      }
+
+      &-subtitles {
+        display: flex;
+        flex-direction: column;
+        gap: $spacings-spacing-100;
+      }
+    }
+
+    &-provider {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-050;
+    }
+  }
+
+  &-next {
+    display: flex;
+    gap: 1rem;
+    height: 113px;
+
+    &--mobile {
+      flex-direction: column;
+      height: fit-content;
+
+      .nk-ap-next_screenshot {
+        width: 100%;
+        aspect-ratio: 20/9;
+        max-height: 350px;
+      }
+    }
+
+    &-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: $spacings-spacing-100;
+
+      &--mobile {
+        @media only screen and (min-width: calc(#{$break-xl} + 1px)) {
+          display: none;
+        }
+      }
+    }
+
+    &_screenshot {
+      position: relative;
+      background: $colors-dark-900;
+      width: 200px;
+      aspect-ratio: 16/9;
+      border-radius: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    &_rate {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+
+      &--large {
+        gap: 0.5rem;
+      }
+    }
+
+    &_content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.5rem;
+    }
+
+    &_titles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    &_button {
+      height: 38px;
+      width: 100%;
+    }
+  }
+
+  &-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    overflow: hidden;
+
+    &_icon svg {
+      width: 18px;
+      height: 18px;
+      fill: $colors-text-muted;
+    }
+
+    &-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    &_line {
+      width: 100%;
+      height: 1px;
+      background: $colors-dark-900;
+      flex-shrink: 0;
+
+      &--start {
+        width: 30px;
+      }
+    }
+  }
+
+  &_teams {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  &-team {
+    justify-content: space-between;
+    border: none;
+    border-radius: 0;
+    padding-inline: $spacings-spacing-075;
+    background: transparent;
+    width: 100%;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    &:active {
+      transform: scale(1);
+    }
+
+    &:hover {
+      background: $colors-dark-900;
+    }
+
+    &--selected {
+      background: $colors-dark-900;
+    }
+
+    &_about {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      width: 100%;
+    }
+
+    &-info {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+      flex-shrink: 0;
+
+      &_item {
+        padding: 0.125rem $spacings-spacing-050;
+        border-radius: 0.25rem;
+        flex-shrink: 0;
+      }
+    }
+
+    &_subbed {
+      background: var(--color-accent-10);
+      border: 1px solid var(--color-accent-50);
+    }
+
+    &_episodesReleased {
+      background: var(--color-accent-20);
+    }
+
+    &_avatars {
+      display: flex;
+      justify-content: center;
+      width: 44px;
+
+      .nkb-avatar:nth-child(2) {
+        margin-left: -12px;
+      }
+    }
+
+    &_name {
+      text-align: left;
+      width: 100%;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &_episodes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.75rem;
+  }
+
+  &-episode {
+    width: 100%;
+
+    &_button {
+      width: 100%;
+
+      &:not(.nkb-button--primary) {
+        background: transparent;
+
+        &:hover {
+          background: $colors-dark-900;
+        }
+
+        .nkb-text {
+          color: var(--color-text-secondary) !important;
+        }
+      }
+    }
+  }
+
+  &-tst {
+    display: flex;
+    align-items: center;
+    gap: $spacings-spacing-075;
+
+    &_name {
+      text-align: left;
+    }
+
+    &_info {
+      display: flex;
+      align-items: center;
+      gap: $spacings-spacing-050;
+    }
+  }
+
+  &-gt {
+    display: flex;
+    align-items: center;
+    gap: $spacings-spacing-050;
+    flex-shrink: 0;
+
+    &_icon svg {
+      width: 16px;
+      height: 16px;
+      fill: $color-text;
+    }
+  }
+}

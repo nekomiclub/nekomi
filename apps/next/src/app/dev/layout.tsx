@@ -1,18 +1,20 @@
 import { notFound } from 'next/navigation';
 
-import { IsDevelopment } from '~/conf';
+import { isDevelopment } from '~/conf';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { ILayoutProps } from '~/shared/types/PagesParams';
-import siteMetadata from '~/shared/utilities/site-metadata';
 
 
 
-// eslint-disable-next-line react-refresh/only-export-components
-export const metadata = siteMetadata({ robots: ['nofollow', 'noindex'] });
+/* eslint-disable-next-line */
+export const metadata = siteMetadata({
+  robots: ['nofollow', 'noindex']
+});
 
 
 
-export default async function DevLayout({ children }: ILayoutProps) {
-  if (!IsDevelopment) return notFound();
+export default async function Layout(props: ILayoutProps) {
+  if (!isDevelopment) return notFound();
 
-  return children;
+  return props.children;
 }

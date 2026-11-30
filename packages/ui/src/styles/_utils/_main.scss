@@ -1,0 +1,24 @@
+@layer normalize, pckg, base, utilities, features, widgets;
+
+// Normalize
+@import "./normalize.css" layer(normalize);
+
+// Packages
+@import "neko-popup/css" layer(pckg);
+@import "react-loading-skeleton/dist/skeleton.css" layer(pckg);
+
+// Base (zero-deps styles, e.g: Typography)
+@import "./token-variables.scss" layer(base);
+@import "../base.scss" layer(base);
+@import "../ui.scss" layer(base);
+@import "../components/common-ui.scss" layer(base);
+
+// Utilities (global classes, e.g: .wrapper)
+@import "../utilities.scss" layer(utilities);
+@import "./tailwind.css" layer(utilities);
+
+// Features
+@import "../features.scss" layer(features);
+
+// Sections
+@import "../widgets.scss" layer(widgets);

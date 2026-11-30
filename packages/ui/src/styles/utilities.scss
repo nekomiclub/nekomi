@@ -1,0 +1,16 @@
+@use "./tokens.scss" as *;
+
+/*
+
+  === Utilities must be prefixed with nku
+
+*/
+
+.nku-squish {
+  transition: 0.1s linear;
+
+  &:active,
+  &:focus-visible {
+    scale: 0.98;
+  }
+}

@@ -1,35 +1,21 @@
-import '~/styles/pages/user-page.scss';
+import './styles.scss';
 
 import { Metadata } from 'next';
-import { cache } from 'react';
+import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
+import { TextMD } from '@nekomi/ui/shared/ui/StyledText';
+import { StyledTooltip } from '@nekomi/ui/shared/ui/StyledTooltip';
 
 import { conf } from '~/conf';
 import Routes from '~/routes';
-import StyledIcon from '~/shared/components/styled/StyledIcon';
-import { StyledM } from '~/shared/components/styled/StyledText';
-import Tooltip from '~/shared/components/Tooltip';
-import UserLayout from '~/shared/components/UserLayout';
-import API from '~/shared/lib/api';
 import { TUserLib } from '~/shared/lib/api/api-types';
+import { getCachedUser } from '~/shared/lib/cached-api';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, IUserPageProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
+import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import { UserLibItem, UserTitle } from './_components/UserUI';
-
-
-
-const getCachedUser = cache(async (query: string) => {
-  return await API.User.getUserByQuery({
-    params: {
-      qr: query
-    },
-    searchParams: {
-      is_extended: true
-    }
-  });
-});
 
 
 
@@ -97,7 +83,7 @@ export default async function UserPageRSC(props: IRSCProps<IUserPageProps>) {
 
 
   return <>
-    <UserLayout type="user_profile" user={user} />
+    <EntityLayout type="user_profile" user={user} />
 
     <div className="wrapper pt-[24px] gap-[24px]">
       {/* <div className="flex gap-[8px] w-full overflow-x-auto ui-hideScroll">
@@ -116,11 +102,11 @@ export default async function UserPageRSC(props: IRSCProps<IUserPageProps>) {
       </div>}
 
       <div className="flex items-center gap-[8px]">
-        <StyledIcon icon="CalendarMonth" size={16} color="#555555" />
+        <MaterialCalendarMonth size={16} color="#555555" />
 
-        <Tooltip content={`Акаунт зареєстровано: ${timestampToDayMonth(getUTC(user.created_at).timestamp)}`}>
-          <StyledM text={`${daysOnNekomi} ${wordDeclination(daysOnNekomi, ['день', 'дні', 'днів'])} на nekomi!`} className="text-[12px]" color="text-muted" />
-        </Tooltip>
+        <StyledTooltip content={`Акаунт зареєстровано: ${timestampToDayMonth(getUTC(user.created_at).timestamp)}`}>
+          <TextMD text={`${daysOnNekomi} ${wordDeclination(daysOnNekomi, ['день', 'дні', 'днів'])} на nekomi!`} className="text-[12px]" color="var(--colors-text-muted)" />
+        </StyledTooltip>
       </div>
     </div>
   </>;

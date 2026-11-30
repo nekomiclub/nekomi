@@ -1,21 +1,20 @@
-import '~/styles/_main.scss';
+import '~/styles/styles.scss';
+import '@nekomi/ui/styles';
 
-import axios from 'axios';
-import { Manrope } from 'next/font/google';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { SkeletonTheme } from 'react-loading-skeleton';
-import { ToastContainer } from 'react-toastify';
 
+import CSRProvider from '~/app/CSRProvider';
 import conf from '~/conf';
-import { ErrorNoConnection } from '~/shared/components/Errors';
-import Footer from '~/shared/components/Footer';
-import NavMenu from '~/shared/components/nav_menu/NavMenu';
-import StateProvider from '~/shared/components/StateProvider';
 import { getAuthorizationToken } from '~/shared/lib/auth-lib';
 import { getCachedUser } from '~/shared/lib/cached-api';
+import siteMetadata from '~/shared/lib/site-metadata';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { ILayoutProps } from '~/shared/types/PagesParams';
 import { NoConnectionTypeErrorCodes, SessionTimeoutErrorCodes } from '~/shared/types/types';
-import siteMetadata from '~/shared/utilities/site-metadata';
+import { NoConnectionErrorWidget } from '~/widgets/ErrorWidget';
+import { FooterWidget } from '~/widgets/FooterWidget';
+import { NavigationWidget } from '~/widgets/NavigationWidget';
 
 
 
@@ -24,11 +23,18 @@ export const metadata = siteMetadata({});
 
 
 
-const manrope = Manrope({
+const fontManrope = Manrope({
   weight: ['400', '700'],
   fallback: ['system-ui'],
   subsets: ['cyrillic', 'latin'],
   variable: '--font-manrope'
+});
+
+const fontCG = Cormorant_Garamond({
+  weight: ['700'],
+  fallback: ['system-ui'],
+  subsets: ['cyrillic', 'latin'],
+  variable: '--font-cormorant'
 });
 
 
@@ -70,10 +76,12 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
     }
   }
 
-  // Ping API
+  // Check API's health
   if (!authToken) {
     try {
-      await axios.options(`${conf.URL.nekomiApi}/ping`);
+      const res = await fetch(`${conf.variables.api_url}/healthcheck`);
+      if (!res.ok) throw new Error('API is not healthy');
+
       isServerAlive = true;
     } catch (e) { /*  */ }
   }
@@ -81,20 +89,16 @@ export default async function RootLayout({ children, params }: ILayoutProps) {
 
 
   return <html lang="uk">
-    <body className={`bg-[var(--color-dark)] ${manrope.variable}`}>
-      {isServerAlive ? <StateProvider user={user} isSessionExpired={isSessionExpired}>
-        <SkeletonTheme baseColor="#181818" highlightColor="#222">
-          <NavMenu />
+    <body className={`${fontManrope.variable} ${fontCG.variable}`}>
+      <SkeletonTheme baseColor="var(--colors-dark-900)" highlightColor="var(--colors-dark-800)">
+        {isServerAlive ? <CSRProvider user={user} isSessionExpired={isSessionExpired}>
+          <NavigationWidget />
 
           {children}
 
-          <Footer />
-
-
-
-          <ToastContainer />
-        </SkeletonTheme>
-      </StateProvider> : <ErrorNoConnection />}
+          <FooterWidget />
+        </CSRProvider> : <NoConnectionErrorWidget />}
+      </SkeletonTheme>
     </body>
   </html>;
 }

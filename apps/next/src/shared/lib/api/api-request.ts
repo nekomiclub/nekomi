@@ -1,10 +1,10 @@
 'use server';
 
 import conf from '~/conf';
-import Log from '~/shared/utilities/console-utils';
+import Log from '~/shared/lib/logger';
+import { IDv7 } from '~/shared/utilities/create-id';
 import env from '~/shared/utilities/env';
 import normalizeError from '~/shared/utilities/normalize-error';
-import { IDv7 } from '~/shared/utilities/utilities';
 
 import { APIOptionsType, APISchemaType, NormalizedResponseType } from './api-types';
 
@@ -60,7 +60,7 @@ export default async function APIRequest<TSchema>(url: string, payload: APIReque
     Log.debug(`[api]: Request ${schema.method.toUpperCase()} ${finalUrl}. traceId=${traceId}`);
 
     // Execute the request
-    const request = await fetch(`${conf.URL.nekomiApi}${finalUrl}`, {
+    const request = await fetch(`${conf.variables.api_url}${finalUrl}`, {
       method: schema.method.toUpperCase(),
       headers,
       body: payload.body ? JSON.stringify(payload.body) : undefined,

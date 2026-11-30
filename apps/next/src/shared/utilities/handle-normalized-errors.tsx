@@ -1,10 +1,10 @@
+import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { notFound } from 'next/navigation';
 
-import { IsDevelopment, IsProduction } from '~/conf';
-import { ErrorNoConnection, ErrorWentWrong } from '~/shared/components/Errors';
-import { NotifyError } from '~/shared/components/nofity/NotifyStatus';
+import { isDevelopment, isProduction } from '~/conf';
+import { ErrorWentWrongMetadata } from '~/shared/lib/site-metadata';
 import { NoConnectionTypeErrorCodes, NotFoundErrorStatuses } from '~/shared/types/types';
-import { ErrorWentWrongMetadata } from '~/shared/utilities/site-metadata';
+import { NoConnectionErrorWidget, WentWrongErrorWidget } from '~/widgets/ErrorWidget';
 
 import { NormalizedErrorType } from './normalize-error';
 
@@ -17,11 +17,11 @@ import { NormalizedErrorType } from './normalize-error';
  * Emit server log on fatal errors (>=500) only in production mode
  */
 export async function HandleServerNormalizedError(e: NormalizedErrorType) {
-  if (IsDevelopment) console.error(e);
+  if (isDevelopment) console.error(e);
 
   // Handle no connection errors
   if (e.code && NoConnectionTypeErrorCodes.includes(e.code)) {
-    return <ErrorNoConnection code={e.code} />;
+    return <NoConnectionErrorWidget code={e.code} />;
   }
 
   // Treat Unauthorized, Forbidden, Not Found as not found
@@ -31,12 +31,12 @@ export async function HandleServerNormalizedError(e: NormalizedErrorType) {
 
   // Handle server errors
   if (e.status && e.status >= 500) {
-    if (IsProduction) console.error(e);
+    if (isProduction) console.error(e);
 
-    return <ErrorWentWrong code={e.code} />;
+    return <WentWrongErrorWidget code={e.code} />;
   }
 
-  return <ErrorWentWrong />;
+  return <WentWrongErrorWidget />;
 }
 
 
@@ -45,10 +45,7 @@ export async function HandleServerNormalizedError(e: NormalizedErrorType) {
 export function HandleClientNormalizedError(e: NormalizedErrorType) {
   console.error(e);
 
-  NotifyError({
-    title: `Щось пішло не так ...`,
-    message: e.message
-  });
+  EmitErrorNotification({ title: `Щось пішло не так ...` });
 }
 
 

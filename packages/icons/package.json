@@ -1,6 +1,7 @@
 {
   "name": "@nekomi/icons",
   "private": true,
+  "sideEffects": false,
   "exports": {
     "./types": "./_icons/index.d.ts",
     "./*.js": "./_icons/*.tsx"

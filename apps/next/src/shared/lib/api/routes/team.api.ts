@@ -18,6 +18,7 @@ import { NormalizedResponseType } from '../api-types';
 
 
 
+/** @deprecated rework into CSR */
 export const getSearch = APIMethodFactory(`/team/search`, APIOptionsSchemaFactory({
   method: 'get',
   searchParams: OpenAPI.GetTeamSearchQueryParams,
@@ -31,7 +32,12 @@ export const getTeam = APIMethodFactory(`/team/:qr`, APIOptionsSchemaFactory({
   params: OpenAPI.GetTeamQrParams,
   searchParams: OpenAPI.GetTeamQrQueryParams,
   response: OpenAPI.GetTeamQrResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60 * 6
+  }
+});
 
 
 

@@ -1,0 +1,7 @@
+{
+  "name": "@nekomi/configs",
+  "type": "module",
+  "exports": {
+    "./nextjs-eslint": "./nextjs-eslint.mjs"
+  }
+}

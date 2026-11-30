@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
+import { StyledMarkdown } from '@nekomi/ui/shared/ui/StyledMarkdown';
 
+import siteMetadata from '~/shared/lib/site-metadata';
+import { getDocumentMarkdown } from '~/shared/lib/ssr-lib';
 import { ILegalPagesQueryParams, IRSCProps } from '~/shared/types/PagesParams';
-import { getServerDocumentMarkdown } from '~/shared/utilities/server-utils';
-import siteMetadata from '~/shared/utilities/site-metadata';
 
-import LegalMarkdown from '../_components/LegalMarkdown';
-import { LegalArticle, LegalHeader, LegalWrapper } from '../_components/LegalUI';
+import { LegalArticle, LegalHeader, LegalWrapper } from '../_ui/LegalUI';
 
 
 
@@ -33,13 +33,13 @@ export default async function PrivacyPolicyRSC(props: PageParamsType) {
   let { lang } = await props.searchParams;
   if (!lang) lang = 'uk';
 
-  const markdown = await getServerDocumentMarkdown(lang === 'uk' ? 'privacy_policy.uk.md' : 'privacy_policy.md');
+  const markdown = await getDocumentMarkdown(lang === 'uk' ? 'privacy_policy.uk.md' : 'privacy_policy.md');
 
   return <LegalWrapper>
     <LegalHeader />
 
     <LegalArticle>
-      <LegalMarkdown {...{ markdown }} />
+      <StyledMarkdown {...{ markdown }} />
     </LegalArticle>
   </LegalWrapper >;
 }

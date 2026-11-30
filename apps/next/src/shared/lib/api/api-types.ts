@@ -71,9 +71,12 @@ export type TFeedHydrated = z.infer<typeof OpenAPI.FeedHydrated>
 // === Anime entity ===
 export type TAnime = z.infer<typeof OpenAPI.Anime>
 export type TAnimeMinified = z.infer<typeof OpenAPI.AnimeMinified>
+export type TAnimeMinifiedSchedule = z.infer<typeof OpenAPI.AnimeMinifiedSchedule>
 // export type TAnimeExtended = z.infer<typeof OpenAPI.AnimeExtended>
 export type TAnimeSearchResult = z.infer<typeof OpenAPI.AnimeSearchResult>
 
+export type TAnimeSchedule = z.infer<typeof OpenAPI.AnimeSchedule>
+export type TAnimeScreenshot = z.infer<typeof OpenAPI.AnimeScreenshot>
 export type TAnimeStudio = z.infer<typeof OpenAPI.AnimeStudio>
 export type TAnimeType = z.infer<typeof OpenAPI.AnimeType>
 export type TAnimeSeason = z.infer<typeof OpenAPI.AnimeSeason>
@@ -111,7 +114,7 @@ export const AnimeVODProviderList = {
   moonanime_vod: 'Moonanime',
   ashdi_vod: 'Ashdi',
   tortuga_vod: 'Tortuga',
-};
+} as const;
 export type TAnimeVODProvider = keyof typeof AnimeVODProviderList
 
 

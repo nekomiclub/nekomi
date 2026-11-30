@@ -1,0 +1,44 @@
+@use "./variables-old.scss" as *;
+
+/*
+
+  === DEPRECATED
+
+*/
+
+.ui {
+  &-input {
+    padding: 8px;
+    background: transparent;
+    color: $color-text;
+    border-radius: 4px;
+    border: 1px solid $color-border;
+    font-size: 16px;
+    font-family: var(--font-manrope);
+    transition: 0.2s ease-in-out border-color;
+    width: 100%;
+    position: relative;
+    max-height: 500px;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &--pending {
+      border-color: rgba($color: $color-info-warning, $alpha: 0.5) !important;
+    }
+
+    &--error {
+      border-color: $color-info-danger !important;
+    }
+
+    &--success {
+      border-color: $color-info-success !important;
+    }
+
+    &--disabled {
+      color: $color-text-muted;
+      cursor: not-allowed !important;
+    }
+  }
+}

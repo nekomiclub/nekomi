@@ -25,11 +25,14 @@
       }
     ],
     "paths": {
+      "~/*": [
+        "./src/*"
+      ],
       "~/assets/*": [
         "./src/assets/*"
       ],
-      "~/*": [
-        "./src/*"
+      "~/tokens": [
+        "./src/styles/tokens.scss"
       ]
     }
   },
@@ -38,11 +41,10 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "src/app/patcher/.old/Patcher.tsx",
-    "src/app/patcher/.old/PatcherStack.ts",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
+    ".next",
     "node_modules"
   ]
 }

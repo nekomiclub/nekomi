@@ -11,11 +11,29 @@ import * as OpenAPI from '~/shared/lib/api/routes/@generated.schema';
 
 
 
-export const getSearch = APIMethodFactory(`/anime/search`, APIOptionsSchemaFactory({
+export const getContinueWatch = APIMethodFactory(`/anime/continue-watch`, APIOptionsSchemaFactory({
   method: 'get',
-  searchParams: OpenAPI.GetAnimeSearchQueryParams,
-  response: OpenAPI.GetAnimeSearchResponse,
-}));
+  searchParams: OpenAPI.GetAnimeContinueWatchQueryParams,
+  response: OpenAPI.GetAnimeContinueWatchResponse,
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60 * 24
+  }
+});
+
+
+
+export const getSchedule = APIMethodFactory(`/anime/schedule`, APIOptionsSchemaFactory({
+  method: 'get',
+  searchParams: OpenAPI.GetAnimeScheduleQueryParams,
+  response: OpenAPI.GetAnimeScheduleResponse,
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60 * 24
+  }
+});
 
 
 
@@ -24,7 +42,12 @@ export const getAnime = APIMethodFactory(`/anime/:qr`, APIOptionsSchemaFactory({
   params: OpenAPI.GetAnimeQrEpisodesParams,
   searchParams: OpenAPI.GetAnimeQrQueryParams,
   response: OpenAPI.GetAnimeQrResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60
+  }
+});
 
 
 
@@ -32,7 +55,12 @@ export const getEpisodes = APIMethodFactory(`/anime/:qr/episodes`, APIOptionsSch
   method: 'get',
   params: OpenAPI.GetAnimeQrEpisodesParams,
   response: OpenAPI.GetAnimeQrEpisodesResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 15
+  }
+});
 
 
 

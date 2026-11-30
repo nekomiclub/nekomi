@@ -1,0 +1,40 @@
+@use "../variables-old.scss" as *;
+
+/*
+
+  === DEPRECATED
+
+*/
+
+// UserBanner
+.cui-ub {
+  &-upload {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba($color: $color-dark, $alpha: 0.5);
+    transition: 0.2s ease-in-out;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    z-index: 4;
+
+    @media only screen and (max-width: $break-md) {
+      opacity: 0 !important;
+    }
+
+    &--visible {
+      opacity: 100;
+    }
+
+    &:hover,
+    &:focus-visible {
+      @extend .cui-ub-upload--visible;
+    }
+  }
+}

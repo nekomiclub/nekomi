@@ -1,50 +1,4 @@
-import * as uuid from 'uuid';
-
 import { StateSetter, StateTuple } from '../types/types';
-
-
-
-/** Get uuid v4 */
-export const IDv4 = () => uuid.v4();
-
-
-
-/** Get uuid v7 */
-export const IDv7 = () => uuid.v7();
-
-
-
-export const isUserAgentMobile = (userAgent: string) => /android.+mobile|ip(hone|[oa]d)/i.test(userAgent);
-
-
-/** Copy given text to clipboard */
-export function copyToClipboard(textToCopy: string) {
-  if (typeof window === 'undefined') return;
-
-  // Navigator clipboard api needs a secure context (https)
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(textToCopy);
-  } else {
-    // Use the 'out of viewport hidden text area' trick
-    const textArea = document.createElement('textarea');
-    textArea.value = textToCopy;
-
-    // Move textarea out of the viewport so it's not visible
-    textArea.style.position = 'absolute';
-    textArea.style.left = '-999999px';
-
-    document.body.prepend(textArea);
-    textArea.select();
-
-    try {
-      document.execCommand('copy');
-    } catch (error) {
-      console.error(error);
-    } finally {
-      textArea.remove();
-    }
-  }
-}
 
 
 
@@ -141,8 +95,20 @@ export const isEmpty = (arr?: any[]) => Boolean(arr?.length === 0);
 
 
 
-/** Join strings with space & filter foolish */
-export const joinStrings = (...values: (string | boolean | undefined | null)[]) => values.filter(Boolean).join(' ');
+/** Ensure that provided array is array and has items in it */
+export const hasItems = <T>(arr?: T[]): arr is T[] => Array.isArray(arr) && arr.length > 0;
+
+
+
+type FilterStringsInputType = string | number | boolean | undefined | null
+
+/** Filter nullish strings */
+export const filterStrings = (...values: FilterStringsInputType[]) => values.filter(Boolean);
+
+
+
+/** Join strings with space & filter nullish */
+export const joinStrings = (...values: FilterStringsInputType[]) => filterStrings(...values).join(' ');
 
 
 
@@ -163,3 +129,40 @@ export const setterFn = <T>(tuple: StateTuple<T>): StateSetter<T> => tuple[1];
 
 /** State setter alias for tuples */
 export const setter = <T>(tuple: StateTuple<T>, value: React.SetStateAction<T>) => setterFn<T>(tuple)(value);
+
+
+
+/** Await specified ammount of time */
+export const sleep = (ms: number) => new Promise(res => setTimeout(() => {
+  res(1);
+}, ms));
+
+
+
+export function stripMarkdown(text: string): string {
+  return text
+    // Remove code blocks
+    .replace(/```[\s\S]*?```/g, '')
+    // Remove inline code
+    .replace(/`([^`]+)`/g, '$1')
+    // Remove images
+    .replace(/!\[.*?\]\(.*?\)/g, '')
+    // Remove links but keep text
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    // Remove headings
+    .replace(/^#{1,6}\s+/gm, '')
+    // Remove bold & italic
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    // Remove strikethrough
+    .replace(/~~(.*?)~~/g, '$1')
+    // Remove blockquotes
+    .replace(/^>\s+/gm, '')
+    // Remove horizontal rules
+    .replace(/^(-{3,}|\*{3,}|_{3,})$/gm, '')
+    // Remove unordered/ordered list markers
+    .replace(/^(\s*[-+*]|\s*\d+\.)\s+/gm, '')
+    // Remove extra newlines
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}

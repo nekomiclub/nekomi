@@ -1,0 +1,44 @@
+{
+  "name": "@nekomi/ui",
+  "type": "module",
+  "imports": {
+    "#ui/*": "./src/*/index.ts",
+    "#ui/*.js": "./src/*.ts",
+    "#ui/*.jsx": "./src/*.tsx"
+  },
+  "exports": {
+    "./*": "./src/*/index.ts",
+    "./shared/*.js": "./src/shared/*.ts",
+    "./shared/*.jsx": "./src/shared/*.tsx",
+    "./shared/ui/*.js": "./src/shared/ui/*/index.ts",
+    "./shared/ui/*.jsx": "./src/shared/ui/*/index.tsx",
+    "./styles": "./src/styles/_utils/_main.scss",
+    "./tokens": "./src/styles/tokens.scss",
+    "./variables-old": "./src/styles/variables-old.scss"
+  },
+  "scripts": {},
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@nekomi/configs": "workspace:*",
+    "@nekomi/icons": "workspace:*",
+    "clsx": "^2.1.1",
+    "ldrs": "^1.1.9",
+    "neko-popup": "^3.1.1"
+  },
+  "peerDependencies": {
+    "@fullkekw/fkw-menu": "^1.1.1",
+    "@types/react": "^19",
+    "@types/react-dom": "19",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-loading-skeleton": "^3.3.1",
+    "embla-carousel-react": "^8.6.0",
+    "react-toastify": "^11.2.0",
+    "react-markdown": "^10.1.0",
+    "react-tooltip": "^5.25.1"
+  },
+  "devDependencies": {
+    "@storybook/nextjs-vite": "^10.6.7"
+  }
+}

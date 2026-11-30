@@ -1,5 +1,5 @@
-import { ErrorNotFound } from '~/shared/components/Errors';
-import siteMetadata from '~/shared/utilities/site-metadata';
+import siteMetadata from '~/shared/lib/site-metadata';
+import { NotFoundErrorWidget } from '~/widgets/ErrorWidget';
 
 
 
@@ -13,5 +13,5 @@ export const metadata = siteMetadata({
 
 
 export default async function NotFoundRSC() {
-  return <ErrorNotFound />;
+  return <NotFoundErrorWidget />;
 }

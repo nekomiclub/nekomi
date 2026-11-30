@@ -1,0 +1,805 @@
+@use "sass:map";
+
+@use "./tokens.scss" as *;
+@use "./variables-old.scss" as *;
+
+/*
+
+  === Base styles must be prefixed with nkb
+
+*/
+
+.wrapper {
+  --wrapper-side-padding: var(--wrapper-side-paddingLG);
+
+  width: 100%;
+  max-width: var(--wrapper-maxWidth);
+  min-width: calc(var(--wrapper-minWidth) + calc(var(--wrapper-side-padding) * 2));
+
+  padding-left: var(--wrapper-side-padding);
+  padding-right: var(--wrapper-side-padding);
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin: 0 auto;
+
+  @media only screen and (max-width: $break-md) {
+    --wrapper-side-padding: var(--wrapper-side-paddingMD);
+  }
+
+  @media only screen and (max-width: $break-sm) {
+    --wrapper-side-padding: var(--wrapper-side-paddingSM);
+  }
+}
+
+// react-loading-skeleton
+span:has(> .react-loading-skeleton) {
+  display: block;
+  line-height: 1;
+}
+
+$nkb-text-sizes: (
+  4xl: (
+    min: 1.5rem,
+    max: 2.5rem
+  ),
+  3xl: (
+    min: 1.25rem,
+    max: 2rem
+  ),
+  2xl: (
+    min: 1.125rem,
+    max: 1.5rem
+  ),
+  xl: (
+    min: 1rem,
+    max: 1.25rem
+  ),
+  lg: (
+    min: 1rem,
+    max: 1.125rem
+  ),
+  md: (
+    min: 0.9375rem,
+    max: 1rem
+  ),
+  sm: (
+    min: 0.8125rem,
+    max: 0.875rem
+  ),
+  xs: (
+    min: 0.6875rem,
+    max: 0.75rem
+  )
+);
+
+@function fluid($min, $max, $min-vw: $break-xsm, $max-vw: $break-3xl) {
+  $slope: calc(($max - $min) / ($max-vw - $min-vw));
+  $intercept: calc($min - $slope * $min-vw);
+  @return clamp(#{$min}, #{$intercept} + #{$slope * 100vw}, #{$max});
+}
+
+.nkb-text {
+  position: relative;
+  width: fit-content;
+  margin: 0;
+
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.4;
+  color: $colors-text;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+
+  transition: color 0.1s ease-in-out;
+
+  // Smoother glyph rendering on macOS / iOS (avoids subpixel clipping)
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @each $name, $range in $nkb-text-sizes {
+    &--#{$name} {
+      font-size: fluid(map.get($range, min), map.get($range, max));
+    }
+  }
+
+  &--h1,
+  &--h2,
+  &--h3 {
+    text-wrap: balance;
+  }
+
+  &--center {
+    text-align: center;
+  }
+
+  &--clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--nkb-line-clamp);
+    line-clamp: var(--nkb-line-clamp);
+    overflow: hidden;
+  }
+}
+
+// StyledCheckbox
+.nkb-checkbox {
+  --nkb-bg-color: #{$colors-dark-950};
+  --nkb-border-color: #{$colors-dark-800};
+  --nkb-label-color: #{$colors-text-secondary};
+  --nkb-check-fill: #{$colors-text};
+
+  display: flex;
+  align-items: center;
+  gap: $spacings-spacing-050;
+  cursor: pointer;
+  transition: 0.1s ease-in-out;
+  outline-offset: 2px;
+  width: fit-content;
+
+  &:not(&--disabled):not(&--checked):hover,
+  &:not(&--disabled):not(&--checked) span:focus-visible {
+    --nkb-bg-color: #{$colors-brand-500-20};
+    --nkb-border-color: #{$colors-brand-500-10};
+    --nkb-check-fill: #{$colors-brand-500};
+
+    .nkb-checkbox-indicator_check {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &--checked {
+    --nkb-bg-color: #{$colors-brand-500};
+    --nkb-border-color: #{$colors-brand-500};
+
+    .nkb-checkbox-indicator_check {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &--disabled {
+    --nkb-bg-color: #{$colors-dark-800};
+    --nkb-border-color: #{$colors-dark-800};
+    --nkb-label-color: #{$colors-text-muted};
+    --nkb-check-fill: #{$colors-text-muted};
+
+    cursor: not-allowed;
+  }
+
+  &--disabled:not(&--checked) {
+    .nkb-checkbox-indicator_close {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &-indicator {
+    width: 20px;
+    height: 20px;
+    display: block;
+    background-color: var(--nkb-bg-color);
+    border: 1px solid var(--nkb-border-color);
+    border-radius: $radius-radius-012;
+    position: relative;
+    transition: 0.1s ease-in-out;
+
+    &_svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: 0.1s ease-in-out;
+    }
+
+    &_check {
+      fill: var(--nkb-check-fill);
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    &_close {
+      fill: $colors-text-muted;
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  &_label {
+    user-select: none;
+    color: var(--nkb-label-color);
+    transition: 0.1s ease-in-out;
+  }
+}
+
+// StyledButton
+.nkb-button {
+  --nkb-bg-color: #{$colors-dark-900};
+  --nkb-loading-bg-color: #{$colors-dark-900};
+  --nkb-border-color: #{$colors-dark-800};
+  --nkb-paddings: #{$spacings-spacing-075} #{$spacings-spacing-125};
+  --nkb-gap: #{$spacings-spacing-075};
+  --nkb-fg-color: #{$colors-text};
+  --nkb-icon-size: 22px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nkb-gap);
+
+  width: fit-content;
+  padding: var(--nkb-paddings);
+  background-color: var(--nkb-bg-color);
+  border: 1px solid var(--nkb-border-color);
+  border-radius: $radius-radius-025;
+
+  cursor: pointer;
+  transition: 0.1s ease-in-out;
+
+  &--sm {
+    --nkb-paddings: #{$spacings-spacing-050} #{$spacings-spacing-100};
+    --nkb-gap: #{$spacings-spacing-050};
+    --nkb-icon-size: 14px;
+  }
+
+  &--default:not(&--inactive):hover {
+    --nkb-bg-color: #{$colors-dark-800};
+    --nkb-border-color: #{$colors-dark-800};
+  }
+
+  &--primary {
+    --nkb-bg-color: #{$colors-brand-500};
+    --nkb-border-color: #{$colors-brand-500};
+    --nkb-loading-bg-color: #{$colors-brand-500};
+  }
+
+  &--primary:not(&--inactive):hover {
+    --nkb-bg-color: #{$colors-brand-600};
+    --nkb-border-color: #{$colors-brand-600};
+  }
+
+  &--secondary {
+    --nkb-bg-color: #{$colors-brand-500-10};
+    --nkb-border-color: #{$colors-brand-500-50};
+    --nkb-fg-color: #{$colors-brand-500};
+    --nkb-loading-bg-color: #{$colors-brand-500};
+  }
+
+  &--secondary:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-text};
+    --nkb-bg-color: #{$colors-brand-600};
+    --nkb-border-color: #{$colors-brand-600};
+  }
+
+  &--transparent {
+    --nkb-bg-color: transparent;
+    --nkb-border-color: transparent;
+    --nkb-loading-bg-color: #{$colors-dark-900};
+  }
+
+  &--transparent:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-brand-500};
+    --nkb-bg-color: #{$colors-brand-500-20};
+    --nkb-border-color: transparent;
+  }
+
+  &--inline {
+    --nkb-bg-color: transparent;
+    --nkb-border-color: transparent;
+    --nkb-paddings: 0;
+    --nkb-loading-bg-color: #{$colors-dark-900};
+
+    &.nkb-button--disabled {
+      --nkb-bg-color: transparent;
+      --nkb-border-color: transparent;
+    }
+  }
+
+  &--inline:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-brand-500};
+  }
+
+  &--disabled {
+    --nkb-bg-color: #{$colors-dark-950};
+    --nkb-border-color: #{$colors-dark-950};
+    --nkb-fg-color: #{$colors-text-muted};
+
+    cursor: not-allowed;
+  }
+
+  &--loading {
+    cursor: wait;
+    border-color: var(--nkb-loading-bg-color);
+
+    .nkb-button--loading-overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      background: var(--nkb-loading-bg-color);
+      transition: 0.1s ease-in-out;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &--icon {
+    &.nkb-button--md {
+      padding: $spacings-spacing-075 !important;
+    }
+
+    &.nkb-button--sm {
+      padding: $spacings-spacing-050 !important;
+    }
+  }
+
+  &--keybind {
+    --nkb-fg-color: #{$colors-text-secondary};
+
+    padding: 0 $spacings-spacing-025 !important;
+  }
+
+  &--keybind:not(&--inactive):hover {
+    --nkb-fg-color: #{$colors-text};
+  }
+
+  &-icon {
+    svg {
+      fill: var(--nkb-fg-color);
+      width: var(--nkb-icon-size);
+      height: var(--nkb-icon-size);
+      transition: 0.1s ease-in-out;
+    }
+  }
+
+  &_label {
+    color: var(--nkb-fg-color);
+  }
+
+  // only press-scale when it's actually clickable
+  @media only screen and (min-width: $break-md) {
+    &:not(&--inactive):active {
+      transform: scale(0.97) translateZ(0);
+    }
+  }
+}
+
+// Tab
+.nkb-tab {
+  border-bottom: 1px solid $colors-dark-700;
+  border-radius: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 50%, rgba($colors-brand-500-10, 0.1) 100%);
+    transition: 0.2s ease-in-out;
+    opacity: 0;
+  }
+
+  &:active {
+    transform: scale(1) !important;
+  }
+
+  &:hover {
+    background: transparent;
+    border-bottom-color: $colors-brand-500;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &--active {
+    border-bottom-color: $colors-brand-500;
+
+    &::after {
+      opacity: 1;
+    }
+
+    .nkb-button_label {
+      color: $colors-brand-500;
+    }
+  }
+}
+
+// Modal
+.nkb-modal {
+  background: $colors-dark-950;
+  border: 1px solid $colors-dark-800;
+  border-radius: $radius-radius-025;
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  &-backdrop {
+    background: rgba($color: $colors-dark-950, $alpha: 0.4);
+    backdrop-filter: blur(8px);
+  }
+}
+
+// StyledImage
+.nkb-image {
+  width: 100%;
+  height: 100%;
+  transition: 0.1s ease-in-out;
+  border-radius: inherit;
+  display: block;
+  position: relative;
+  object-fit: cover;
+  user-select: none;
+
+  &--hide {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  &-wrapper {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+
+  &-skeleton,
+  &-error {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  &-error {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    background: $colors-dark-950;
+    border: 1px solid $colors-dark-800;
+
+    &_icon {
+      width: 40cqw;
+      height: 40cqw;
+
+      @container (width < 84px) {
+        width: 60cqw;
+        height: 60cqw;
+      }
+
+      @container (width > 384px) {
+        width: 128px;
+        height: 128px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &-skeleton,
+    &-error {
+      transition: none;
+    }
+  }
+}
+
+// StyledAvatar
+.nkb-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate; // fixes Safari/iOS radius clipping
+  user-select: none;
+
+  &--noImage {
+    background: $colors-dark-950;
+    border: 1px solid $colors-dark-800;
+  }
+
+  &_initials {
+    width: 100%;
+    height: 100%;
+    background-color: $colors-dark-900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    font-size: 25cqw;
+
+    @container (84px > width) {
+      font-size: 40cqw;
+    }
+  }
+
+  &_image {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+// Slider
+.nkb-slider {
+  &-viewport {
+    overflow: hidden;
+  }
+
+  &-container {
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+    margin-left: calc(var(--slide-spacing) * -1px);
+  }
+
+  &-slide {
+    flex: 0 0 calc(100% / var(--slides-per-view, 1));
+    min-width: 0;
+    padding-left: calc(var(--slide-spacing) * 1px);
+  }
+}
+
+// Notifications
+.nkb-notify {
+  --toastify-toast-padding: #{$spacings-spacing-050} #{$spacings-spacing-075};
+  --toastify-toast-width: 100%;
+  --toastify-toast-bd-radius: #{$radius-radius-025};
+  --toastify-toast-min-height: none;
+  --toastify-toast-max-height: none;
+  --toastify-toast-shadow: none;
+
+  display: flex;
+  justify-content: space-between;
+  max-width: var(--toastify-toast-max-width);
+  border: 1px solid var(--toastify-toast-bd-color);
+  color: var(--toastify-toast-fg-color) !important;
+
+  &-container {
+    --toastify-toast-bottom: 0;
+    --toastify-container-width: 100%;
+    --toastify-z-index: 99999;
+
+    --toastify-toast-max-width: 620px;
+
+    max-width: calc(var(--toastify-toast-max-width) - calc(#{$spacings-spacing-075} * 2));
+
+    @media only screen and (min-width: 481px) {
+      padding-left: 32px;
+    }
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+    gap: $spacings-spacing-075;
+
+    &_title {
+      flex-shrink: 0;
+    }
+
+    &_close {
+      .nkb-button-icon_leading svg {
+        fill: currentColor;
+      }
+    }
+
+    &_icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    &--default {
+      --toastify-toast-fg-color: #{$color-text-muted};
+      --toastify-toast-bd-color: #{$colors-dark-800};
+      --toastify-color-light: #{$colors-dark-950};
+    }
+
+    &--success {
+      --toastify-toast-fg-color: #{$colors-green};
+      --toastify-toast-bd-color: #{$colors-green-20};
+      --toastify-color-light: #{$colors-green-10};
+    }
+
+    &--warning {
+      --toastify-toast-fg-color: #{$colors-yellow};
+      --toastify-toast-bd-color: #{$colors-yellow-20};
+      --toastify-color-light: #{$colors-yellow-10};
+    }
+
+    &--error {
+      --toastify-toast-fg-color: #{$colors-red};
+      --toastify-toast-bd-color: #{$colors-red-20};
+      --toastify-color-light: #{$colors-red-10};
+    }
+  }
+}
+
+// Heading
+.nkb-heading {
+  --nkb-glyph-size: 48px;
+  --nkb-glyph-text-size: 28px;
+  --nkb-content-gap: #{$spacings-spacing-100};
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+
+  &--sm {
+    --nkb-glyph-size: 32px;
+    --nkb-glyph-text-size: 22px;
+    --nkb-content-gap: #{$spacings-spacing-075};
+  }
+
+  &-content {
+    display: flex;
+    align-items: center;
+    gap: var(--nkb-content-gap);
+  }
+
+  &-glyph {
+    width: var(--nkb-glyph-size);
+    height: var(--nkb-glyph-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &_text {
+      width: var(--nkb-glyph-text-size);
+      height: var(--nkb-glyph-text-size);
+      font-size: var(--nkb-glyph-text-size);
+      line-height: 1;
+    }
+  }
+
+  &-actions {
+    display: flex;
+    gap: $spacings-spacing-050;
+
+    @media only screen and (max-width: $break-sm) {
+      display: none;
+    }
+  }
+
+  &_action {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// StyledMarkdown
+.nkb-markdown {
+  &--h1,
+  &--h2,
+  &--h3 {
+    margin-top: $spacings-spacing-100;
+  }
+
+  &--p {
+    margin-bottom: $spacings-spacing-025;
+  }
+}
+
+// StyledMenu
+.nkb-menu {
+  background: $colors-dark-950;
+  border: 1px solid $colors-dark-800;
+  border-radius: $radius-radius-025;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  transform-origin: var(--transform-origin);
+  transition: 0.2s ease-in-out;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  &_positioner {
+    z-index: 99999;
+  }
+}
+
+// StyledTooltip
+.nkb-tooltip {
+  --rt-color-dark: #{$colors-dark-950};
+  --rt-color-whute: #{$colors-text};
+
+  position: relative;
+  z-index: 5;
+
+  &--fit {
+    width: fit-content;
+    text-align: center;
+  }
+
+  .react-tooltip-content-wrapper {
+    border: 1px solid $colors-dark-800;
+    border-radius: $spacings-spacing-025;
+  }
+}
+
+// StyledSelect
+.nkb-select {
+  &-trigger {
+    &_button {
+      width: 100%;
+      justify-content: space-between;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacings-spacing-150;
+
+      &:active {
+        transform: scale(0.99) !important;
+      }
+    }
+  }
+
+  &-menu {
+    display: flex;
+    flex-direction: column;
+    min-width: fit-content;
+    border: 1px solid $colors-dark-800;
+    border-radius: $spacings-spacing-025;
+    max-height: 60vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: $colors-dark-950;
+    width: var(--anchor-width);
+
+    &_option {
+      border-radius: 0;
+      border: none;
+      justify-content: start;
+      width: 100%;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      &:not(.nkb-select-menu_option--selected) {
+        background: transparent;
+
+        &:hover {
+          background: $colors-dark-900;
+        }
+      }
+
+      &:active {
+        transform: scale(1) !important;
+      }
+
+      .nkb-button_label {
+        text-align: left;
+      }
+    }
+  }
+}

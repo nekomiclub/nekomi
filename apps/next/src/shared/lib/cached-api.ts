@@ -50,3 +50,17 @@ export const getCachedTeam = cache(async (query: string) => {
     }
   });
 });
+
+
+
+export const getCachedAnime = cache(async (query: string) => {
+  return await API.Anime.getAnime({
+    params: {
+      qr: query
+    },
+    searchParams: {
+      is_extended: true,
+      get_episodes: true,
+    }
+  });
+});

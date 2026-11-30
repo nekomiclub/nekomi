@@ -3,11 +3,12 @@
 import { AxiosError } from 'axios';
 import z, { ZodError } from 'zod';
 
-import { IsDevelopment } from '~/conf';
-import { BaseResponseSchema } from '~/shared/lib/api/routes/@generated.schema';
+import { isDevelopment } from '~/conf';
+import { ErrorResponseSchema } from '~/shared/lib/api/routes/@generated.schema';
 
-import Log from './console-utils';
-import { IDv7 } from './utilities';
+import { IDv7 } from './create-id';
+
+import Log from '../lib/logger';
 
 
 
@@ -64,13 +65,13 @@ export default async function normalizeError(e: any, traceId?: string): Promise<
 
   // Handle axios error
   if (e instanceof AxiosError) {
-    const response = BaseResponseSchema.safeParse(e.response?.data);
+    const response = ErrorResponseSchema.safeParse(e.response?.data);
     const message = `❌ Internal Client Error: Axios request failed`;
 
     if (response.success) {
       const data = response.data;
 
-      if (IsDevelopment) console.log(e);
+      if (isDevelopment) console.log(e);
       Log.error(`[AxiosError]: ❌ Internal Client Error: Response failed with valid basic data structure: "${data.message ?? e.message}". traceId=${traceId}`, JSON.stringify(data.error, null, 2));
 
       return {
@@ -103,14 +104,14 @@ export default async function normalizeError(e: any, traceId?: string): Promise<
       } catch (e) {/*  */ }
     }
 
-    const response = BaseResponseSchema.safeParse(responseData);
+    const response = ErrorResponseSchema.safeParse(responseData);
     const status = e.status;
 
     if (response.success) {
       const data = response.data;
 
       Log.error(`[FetchError]: ❌ Internal Client Error: Response failed with valid basic data structure: "${data.message ?? e.statusText}". traceId=${traceId}`, JSON.stringify(data.error, null, 2));
-      if (IsDevelopment) console.error(e, response.data);
+      if (isDevelopment) console.error(e, response.data);
 
       return {
         traceId,

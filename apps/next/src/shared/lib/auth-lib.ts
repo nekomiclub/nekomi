@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers';
 
-import conf, { IsProduction } from '~/conf';
+import conf, { isProduction } from '~/conf';
 import { getCachedUser } from '~/shared/lib/cached-api';
 
 import API from './api';
@@ -16,10 +16,10 @@ export async function setAuthorizationCookie(token: string) {
   const cookie = await cookies();
 
   cookie.set({
-    name: conf.vars.authorization_cookie_name,
+    name: conf.variables.authorization_cookie_name,
     value: btoa(token),
     httpOnly: true,
-    secure: IsProduction,
+    secure: isProduction,
     sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 28, // 4 weeks
     path: '/',
@@ -32,7 +32,7 @@ export async function setAuthorizationCookie(token: string) {
 export async function removeAuthorizationCookie() {
   const cookie = await cookies();
 
-  cookie.delete(conf.vars.authorization_cookie_name);
+  cookie.delete(conf.variables.authorization_cookie_name);
 }
 
 
@@ -40,7 +40,7 @@ export async function removeAuthorizationCookie() {
 /** Get authorization token from cookies */
 export async function getAuthorizationToken() {
   const cookie = await cookies();
-  const token = cookie.get(conf.vars.authorization_cookie_name);
+  const token = cookie.get(conf.variables.authorization_cookie_name);
 
   if (!token?.value) return null;
 

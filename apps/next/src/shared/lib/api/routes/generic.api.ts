@@ -21,4 +21,9 @@ export const getHealthcheck = APIMethodFactory(`/healthcheck`, APIOptionsSchemaF
 export const getFeed = APIMethodFactory(`/feed`, APIOptionsSchemaFactory({
   method: 'get',
   response: OpenAPI.GetFeedResponse,
-}));
+}), {
+  cache: 'force-cache',
+  next: {
+    revalidate: 60 * 60 * 12
+  }
+});
