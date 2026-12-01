@@ -7,10 +7,8 @@ on:
     branches: [main]
 
 env:
-  # Implicitly provide env variables for tests
-  API_KEY_SK: ${{ secrets.API_KEY_SK }}
-
-  INTERNAL_NEKOMI_API_URI: ${{ vars.INTERNAL_NEKOMI_API_URI }}
+  # Propagate required env variables for build
+  SKIP_ENV_VALIDATION: true
   NEXT_PUBLIC_NEKOMI_API_URL: ${{ vars.NEXT_PUBLIC_NEKOMI_API_URL }}
 
 concurrency:

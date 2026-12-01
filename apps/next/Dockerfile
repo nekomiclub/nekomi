@@ -27,8 +27,9 @@ RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store \
 COPY --from=pruner /repo/out/full/ .
 
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV SKIP_ENV_VALIDATION=true
 
-# Mount env variables TODO: rework hardcode
+# Inject client side variables in build
 ARG NEXT_PUBLIC_NEKOMI_API_URL
 ENV NEXT_PUBLIC_NEKOMI_API_URL=$NEXT_PUBLIC_NEKOMI_API_URL
 
