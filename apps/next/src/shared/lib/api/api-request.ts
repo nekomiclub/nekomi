@@ -8,6 +8,7 @@ import { APIOptionsType, APISchemaType, NormalizedResponseType } from './api-typ
 
 import env from '../../utilities/get-env';
 import { getAuthorizationToken } from '../auth-lib';
+import getClientIp from '../get-client-ip';
 
 
 
@@ -48,9 +49,10 @@ export default async function APIRequest<TSchema>(url: string, payload: APIReque
   // Append headers
   let headers = payload.headers ?? {};
 
-  headers['X-API-Key'] = env.API_KEY_SK;
   headers['Content-Type'] = 'application/json';
-  headers['X-Trace-ID'] = traceId;
+  headers['x-api-key'] = env.API_KEY_SK;
+  headers['x-trace-id'] = traceId;
+  headers['x-client-ip'] = await getClientIp();
 
   if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
 
