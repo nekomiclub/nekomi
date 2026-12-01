@@ -9,11 +9,11 @@ import { notFound } from 'next/navigation';
 import { UserLibItem } from '~/app/user/[username]/_components/UserUI';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUserLib } from '~/shared/lib/cached-api';
-import DTS from '~/shared/lib/DTS';
-import siteMetadata from '~/shared/lib/site-metadata';
+import DTS from '~/shared/services/DTS';
 import { UserListNameMap } from '~/shared/types/constants';
 import { IRSCProps, IUserLibPageProps } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import siteMetadata from '~/shared/utilities/site-metadata';
 import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 

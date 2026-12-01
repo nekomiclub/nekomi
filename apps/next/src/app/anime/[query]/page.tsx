@@ -21,10 +21,10 @@ import { IcoHikka, IcoIMDB, IcoMyAnimeList } from '~/shared/components/Icons';
 import API from '~/shared/lib/api';
 import { TAnimeSchedule } from '~/shared/lib/api/api-types';
 import { AnimeRatingEnum } from '~/shared/lib/api/routes/@generated.schema';
-import DTS from '~/shared/lib/DTS';
-import siteMetadata from '~/shared/lib/site-metadata';
+import DTS from '~/shared/services/DTS';
 import { IAnimePageParams, IRSCProps } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import siteMetadata from '~/shared/utilities/site-metadata';
 import { filterStrings, hasItems, joinStrings, stripMarkdown, wordDeclination } from '~/shared/utilities/utilities';
 
 import AnimePlayer from './_ui/AnimePlayer';

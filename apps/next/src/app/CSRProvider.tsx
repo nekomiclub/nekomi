@@ -10,6 +10,7 @@ import MaterialVisibility from '@nekomi/icons/MaterialVisibility.js';
 import { IStoreUserList, UIStoreContext } from '@nekomi/ui/shared/types/ui-store-context.js';
 import { ModalLayer } from '@nekomi/ui/shared/ui/Modal';
 import { EmitErrorNotification, EmitWarningNotification, NotificationsContainer } from '@nekomi/ui/shared/ui/Notifications';
+import chalk from 'chalk';
 import { Provider } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 
@@ -20,6 +21,7 @@ import { InvokeClientLogout } from '~/shared/lib/auth-lib';
 import { IUserState } from '~/shared/store/reducers/userSlice';
 import { setupStore } from '~/shared/store/store';
 import { UserListNameMap } from '~/shared/types/constants';
+import env from '~/shared/utilities/get-env';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';
 import { setter, state } from '~/shared/utilities/utilities';
 
@@ -97,6 +99,14 @@ const CSRProvider: FC<IProps> = ({ children, user, isSessionExpired }) => {
   }
 
 
+
+  // Console log build info
+  useEffect(() => {
+    console.log(chalk.white(`☉ Application: @nekomi/next`));
+    console.log(`${chalk.gray(`☉ Environment:`)} ${chalk.bgHex('#53a231').hex('#fff')(` ${process.env.NODE_ENV} `)}`);
+    console.log(chalk.blue(`☉ Version: ${env.NEXT_PUBLIC_APP_VERSION ?? 'unknown'}`));
+    console.log(chalk.magenta(`☉ Commit hash: ${env.NEXT_PUBLIC_GIT_SHA ?? 'unknown'}`));
+  }, []);
 
   // Handle user authorization
   useEffect(() => {

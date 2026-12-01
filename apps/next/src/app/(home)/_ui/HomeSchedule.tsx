@@ -9,7 +9,7 @@ import Skeleton from 'react-loading-skeleton';
 
 import API from '~/shared/lib/api';
 import { TAnimeMinifiedSchedule } from '~/shared/lib/api/api-types';
-import DTS from '~/shared/lib/DTS';
+import DTS from '~/shared/services/DTS';
 import { StateTuple } from '~/shared/types/types';
 import cn from '~/shared/utilities/classnames';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';

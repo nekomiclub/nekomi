@@ -3,7 +3,7 @@ import axios from 'axios';
 import { conf } from '~/conf';
 import { getUTC } from '~/shared/utilities/utilities';
 
-import env from './env';
+import env from './get-env';
 
 
 
@@ -19,7 +19,7 @@ export const $api = axios.create({
 
 $api.interceptors.request.use(async cfg => {
   cfg['timeStart'] = getUTC().timestamp;
-  cfg.headers.set('X-API-Key', env('API_KEY_SK'));
+  cfg.headers.set('X-API-Key', env.API_KEY_SK);
 
   return cfg;
 });
@@ -34,7 +34,7 @@ $api.interceptors.response.use(async cfg => {
 }, async e => {
   // Retry ECONNRESET & ECONNABORTED
   if ((e.code === 'ECONNRESET' || e.code === 'ECONNABORTED') && !e.config.__isRetryRequest) {
-    e.config.headers.set('X-API-Key', env('API_KEY_SK'));
+    e.config.headers.set('X-API-Key', env.API_KEY_SK);
     e.config.__isRetryRequest = true;
 
     return axios(e.config);

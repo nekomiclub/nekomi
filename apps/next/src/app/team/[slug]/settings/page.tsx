@@ -4,9 +4,9 @@ import { notFound } from 'next/navigation';
 import { TTeamMemberExtended, TUser } from '~/shared/lib/api/api-types';
 import { hasAnyPermission } from '~/shared/lib/auth-lib';
 import { getCachedTeam, getCachedUser } from '~/shared/lib/cached-api';
-import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, ITeamSettingsPageParams } from '~/shared/types/PagesParams';
 import { HandleMetadataNormalizedError, HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import siteMetadata from '~/shared/utilities/site-metadata';
 import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 
 import TSettingsPage from './TSettingsPage';

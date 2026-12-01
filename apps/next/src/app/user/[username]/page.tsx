@@ -9,9 +9,9 @@ import { conf } from '~/conf';
 import Routes from '~/routes';
 import { TUserLib } from '~/shared/lib/api/api-types';
 import { getCachedUser } from '~/shared/lib/cached-api';
-import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, IUserPageProps } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
 import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 

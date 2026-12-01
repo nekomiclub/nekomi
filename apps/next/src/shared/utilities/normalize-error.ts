@@ -8,7 +8,7 @@ import { ErrorResponseSchema } from '~/shared/lib/api/routes/@generated.schema';
 
 import { IDv7 } from './create-id';
 
-import Log from '../lib/logger';
+import Log from '../services/logger';
 
 
 

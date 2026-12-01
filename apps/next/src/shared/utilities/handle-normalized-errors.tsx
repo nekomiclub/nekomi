@@ -2,8 +2,8 @@ import { EmitErrorNotification } from '@nekomi/ui/shared/ui/Notifications';
 import { notFound } from 'next/navigation';
 
 import { isDevelopment, isProduction } from '~/conf';
-import { ErrorWentWrongMetadata } from '~/shared/lib/site-metadata';
 import { NoConnectionTypeErrorCodes, NotFoundErrorStatuses } from '~/shared/types/types';
+import { ErrorWentWrongMetadata } from '~/shared/utilities/site-metadata';
 import { NoConnectionErrorWidget, WentWrongErrorWidget } from '~/widgets/ErrorWidget';
 
 import { NormalizedErrorType } from './normalize-error';

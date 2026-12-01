@@ -1,7 +1,6 @@
 import { initializeApp } from 'firebase/app';
 
-import env from './shared/utilities/env';
-
+import env from './shared/utilities/get-env';
 
 
 export const isDevelopment = process.env.NODE_ENV === 'development';
@@ -25,19 +24,10 @@ export const conf = {
   variables: {
     authorization_cookie_name: 'nekomi:auth',
 
-    api_url: env('NEXT_PUBLIC_NEKOMI_API_URL'),
+    api_url: env.NEXT_PUBLIC_NEKOMI_API_URL,
     github_repository: 'https://github.com/nekomiclub',
     github_repository_client: 'https://github.com/nekomiclub/nekomi',
     telegram_channel: 'https://t.me/nekomiclub',
-
-    /** @deprecated rework to css media queries */
-    breakpoints: {
-      breakSM: 640,
-      breakMD: 768,
-      breakLG: 1024,
-      breakXL: 1280,
-      breakXXL: 1536,
-    }
   }
 };
 
