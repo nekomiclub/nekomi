@@ -28,6 +28,7 @@
       ],
       "env": [
         "API_KEY_SK",
+        "INTERNAL_NEKOMI_API_URI",
         "NEXT_PUBLIC_*",
       ]
     },

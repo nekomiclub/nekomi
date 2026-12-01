@@ -78,7 +78,7 @@ export function getUTC(ts?: string | number | Date) {
     secs: +secs,
     ms: +ms,
     timestamp: now.getTime(),
-    fulldate: `${date}.${month}.${year}`,
+    fulldate: `${date}.${String(+month + 1).padStart(2, '0')}.${year}`,
     time: `${hrs}:${mins}:${secs}`,
 
     /** Stringified values (with pads) */

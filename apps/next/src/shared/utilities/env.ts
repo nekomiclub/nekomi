@@ -8,7 +8,8 @@ import z, { ZodError } from 'zod';
 const EnvConfigSchema = z.object({
   API_KEY_SK: z.string().optional(),
 
-  NEXT_PUBLIC_NEKOMI_API_URL: z.string(),
+  INTERNAL_NEKOMI_API_URI: z.url().optional(),
+  NEXT_PUBLIC_NEKOMI_API_URL: z.url(),
 
   NEXT_PUBLIC_GIT_SHA: z.string().optional(),
   NEXT_PUBLIC_APP_VERSION: z.string().optional(),
@@ -25,6 +26,7 @@ function env<K extends keyof TEnvConfigSchema>(key: K): TEnvConfigSchema[K] {
     return EnvConfigSchema.parse({
       API_KEY_SK: process.env.API_KEY_SK,
 
+      INTERNAL_NEKOMI_API_URI: process.env.INTERNAL_NEKOMI_API_URI,
       NEXT_PUBLIC_NEKOMI_API_URL: process.env.NEXT_PUBLIC_NEKOMI_API_URL,
 
       NEXT_PUBLIC_GIT_SHA: process.env.NEXT_PUBLIC_GIT_SHA,
@@ -35,7 +37,7 @@ function env<K extends keyof TEnvConfigSchema>(key: K): TEnvConfigSchema[K] {
       console.log(e);
 
       /* eslint-disable-next-line preserve-caught-error */
-      throw new Error(`[Env]: Env parse is invalid. Errors: ${JSON.stringify(e, null, 2)}`);
+      throw new Error(`[Env]: Env parse is invalid. Errors: ${z.prettifyError(e)}`);
     } else throw e;
   }
 }
