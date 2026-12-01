@@ -1,15 +1,18 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  "globalEnv": [
+    "NEXT_PUBLIC_*"
+  ],
   "tasks": {
     "load:openapi": {
       "cache": false,
+      "inputs": [
+        "orval.config.ts"
+      ],
       "env": [
         "NEXT_PUBLIC_NEKOMI_API_URL"
       ],
-      "inputs": [
-        "orval.config.ts"
-      ]
     },
     "build": {
       "dependsOn": [
@@ -28,8 +31,8 @@
       ],
       "env": [
         "API_KEY_SK",
+        "SKIP_ENV_VALIDATION",
         "INTERNAL_NEKOMI_API_URI",
-        "NEXT_PUBLIC_*",
       ]
     },
     "lint": {
