@@ -9,7 +9,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 
 import API from '~/shared/lib/api';
 import { TAnimeMinified } from '~/shared/lib/api/api-types';
-import DTS from '~/shared/lib/DTS';
+import DTS from '~/shared/services/DTS';
 import { AnimePlayerDataSchema } from '~/shared/types/schemas';
 import { IAnimePlayerData, LOCAL_STORAGE_KEY } from '~/shared/types/types';
 import { HandleClientNormalizedError } from '~/shared/utilities/handle-normalized-errors';

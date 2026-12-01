@@ -4,9 +4,9 @@ import { Metadata } from 'next';
 import MaterialCalendarMonth from '@nekomi/icons/MaterialCalendarMonth.js';
 
 import { getCachedTeam } from '~/shared/lib/cached-api';
-import siteMetadata from '~/shared/lib/site-metadata';
 import { IRSCProps, ITeamPageParams } from '~/shared/types/PagesParams';
 import { HandleServerNormalizedError } from '~/shared/utilities/handle-normalized-errors';
+import siteMetadata from '~/shared/utilities/site-metadata';
 import { getUTC, isEmpty, timestampToDayMonth, wordDeclination } from '~/shared/utilities/utilities';
 import EntityLayout from '~/widgets/EntityLayoutWidget/EntityLayout.widget';
 

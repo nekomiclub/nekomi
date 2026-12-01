@@ -1,12 +1,12 @@
-'use server';
+'server-only';
 
-import Log from '~/shared/lib/logger';
+import Log from '~/shared/services/logger';
 import { IDv7 } from '~/shared/utilities/create-id';
-import env from '~/shared/utilities/env';
 import normalizeError from '~/shared/utilities/normalize-error';
 
 import { APIOptionsType, APISchemaType, NormalizedResponseType } from './api-types';
 
+import env from '../../utilities/get-env';
 import { getAuthorizationToken } from '../auth-lib';
 
 
@@ -24,7 +24,7 @@ export default async function APIRequest<TSchema>(url: string, payload: APIReque
   const authToken = await getAuthorizationToken();
   const traceId = IDv7();
 
-  // Replace dynamic path tokens (e.g., /api/agents/:id -> /api/agents/123)
+  // Replace dynamic path tokens (e.g., /anime/:id -> /anime/123)
   let finalUrl = url;
 
   if (payload.params) {
@@ -48,7 +48,7 @@ export default async function APIRequest<TSchema>(url: string, payload: APIReque
   // Append headers
   let headers = payload.headers ?? {};
 
-  headers['X-API-Key'] = env('API_KEY_SK');
+  headers['X-API-Key'] = env.API_KEY_SK;
   headers['Content-Type'] = 'application/json';
   headers['X-Trace-ID'] = traceId;
 
@@ -59,7 +59,7 @@ export default async function APIRequest<TSchema>(url: string, payload: APIReque
     Log.debug(`[api]: Request ${schema.method.toUpperCase()} ${finalUrl}. traceId=${traceId}`);
 
     // Execute the request
-    const request = await fetch(`${env('INTERNAL_NEKOMI_API_URI')}${finalUrl}`, {
+    const request = await fetch(`${env.INTERNAL_NEKOMI_API_URI}${finalUrl}`, {
       method: schema.method.toUpperCase(),
       headers,
       body: payload.body ? JSON.stringify(payload.body) : undefined,

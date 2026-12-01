@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
 import { StyledMarkdown } from '@nekomi/ui/shared/ui/StyledMarkdown';
 
-import siteMetadata from '~/shared/lib/site-metadata';
 import { getDocumentMarkdown } from '~/shared/lib/ssr-lib';
 import { ILegalPagesQueryParams, IRSCProps } from '~/shared/types/PagesParams';
+import siteMetadata from '~/shared/utilities/site-metadata';
 
 import { LegalArticle, LegalHeader, LegalWrapper } from '../_ui/LegalUI';
 

@@ -3,8 +3,7 @@ import { AnimeItemMinifiedDataType } from '@nekomi/ui/features/AnimeItemMinified
 
 import Routes from '~/routes';
 
-import { TAnime, TAnimeMinified, TAnimeMinifiedSchedule, TAnimeSearchResult } from './api/api-types';
-
+import { TAnime, TAnimeMinified, TAnimeMinifiedSchedule, TAnimeSearchResult } from '../lib/api/api-types';
 import { IAnimePlayerData } from '../types/types';
 import { filterStrings, getUTC, joinStrings, wordDeclination } from '../utilities/utilities';
 

@@ -1,4 +1,4 @@
-import siteMetadata from '~/shared/lib/site-metadata';
+import siteMetadata from '~/shared/utilities/site-metadata';
 import { NotFoundErrorWidget } from '~/widgets/ErrorWidget';
 
 
